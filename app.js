@@ -1,5 +1,5 @@
 /* حلقه وصل – منطق مشترک سایت */
-var API_URL = 'PASTE_HALGHEVASL_API_URL';   // آدرس وب‌اپ Apps Script حلقه وصل
+var API_URL = 'https://script.google.com/macros/s/AKfycbwbNCuXnyqKQECVikgn_THmzUqxG7VKLB4EobEAL53DZB5skCHYxCDZs6Y9jX8RY4Qi/exec';   // آدرس وب‌اپ Apps Script حلقه وصل
 var PLAN_APIS = {
   az: 'https://script.google.com/macros/s/AKfycbz8zLQvs6c29FmelQy9R9kz6EqBnG0mKYCCTrNgQV87kremyoz83VbRbtF4MIYbupo/exec',
   parcham: 'https://script.google.com/macros/s/AKfycbzIo4UmvU1tAWtJv_LWCjwFcRhmmlkhnLH_OhgpLQH6ary5MD0MtnYZnScoDeHq-Ro1/exec'
