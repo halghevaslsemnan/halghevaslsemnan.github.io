@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تماس با ما | حلقه وصل سمنان</title>
+<meta name="theme-color" content="#2f251b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&family=Vazirmatn:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="logo.png" alt=""><b>حلقه وصل</b></a>
+  <nav><a href="./">خانه</a><a href="./#plans">طرح‌ها</a><a href="./#about">درباره ما</a><a class="on" href="contact.html">تماس با ما</a></nav>
+</div></header>
+<div id="notice" class="notice" hidden></div>
+
+<main class="wrap">
+  <section class="blk">
+    <div class="head"><h2>تماس با ما</h2><span class="orn"></span><p id="cIntro"></p></div>
+    <div class="contact">
+      <div class="box"><h3>راه‌های ارتباط</h3><ul id="info" class="info"></ul></div>
+      <div class="box">
+        <h3>پیام بگذارید</h3>
+        <form id="form" novalidate>
+          <label for="name">نام (اختیاری)</label><input id="name" maxlength="80" autocomplete="name">
+          <label for="reach">شماره تماس یا آیدی (اختیاری، برای پاسخ)</label><input id="reach" maxlength="80" dir="auto">
+          <label for="topic">موضوع</label>
+          <select id="topic"><option>پیشنهاد و ایده</option><option>آمادگی همکاری</option><option>پرسش</option><option>انتقاد</option><option>سایر</option></select>
+          <label for="msg">متن پیام</label><textarea id="msg" maxlength="2000"></textarea>
+          <input id="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div id="err" class="err"></div>
+          <button id="send" class="btn dark" type="submit">ارسال پیام</button>
+        </form>
+        <div id="done" class="okmsg" hidden>پیام شما رسید. ممنون که با ما در میان گذاشتید.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span id="footText"></span><a href="./">بازگشت به خانه</a></div></footer>
+
+<script src="app.js"></script>
+<script>
+function render(site) {
+  renderChrome(site);
+  var c = site.contact || {};
+  $('cIntro').textContent = c.intro || '';
+  var rows = [];
+  var id = function (v) { return String(v || '').replace(/^@/, ''); };
+  if (c.phone) rows.push(['تلفن', '<a href="tel:' + esc(c.phone.replace(/[^\d+]/g, '')) + '" dir="ltr">' + esc(c.phone) + '</a>']);
+  if (c.eitaa) rows.push(['ایتا', '<a href="https://eitaa.com/' + esc(id(c.eitaa)) + '" target="_blank" dir="ltr">@' + esc(id(c.eitaa)) + '</a>']);
+  if (c.bale) rows.push(['بله', '<a href="https://ble.ir/' + esc(id(c.bale)) + '" target="_blank" dir="ltr">@' + esc(id(c.bale)) + '</a>']);
+  if (c.email) rows.push(['ایمیل', '<a href="mailto:' + esc(c.email) + '" dir="ltr">' + esc(c.email) + '</a>']);
+  if (c.address) rows.push(['نشانی', esc(c.address)]);
+  if (c.hours) rows.push(['ساعت پاسخ', esc(c.hours)]);
+  $('info').innerHTML = rows.map(function (r) { return '<li><span class="k">' + r[0] + '</span><span>' + r[1] + '</span></li>'; }).join('') || '<li>به‌زودی</li>';
+}
+loadSite(render);
+
+$('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = $('err'); err.textContent = '';
+  var text = $('msg').value.trim();
+  if (text.length < 5) { err.textContent = 'لطفاً متن پیام را بنویسید.'; return; }
+  var b = $('send'); b.disabled = true; b.textContent = 'در حال ارسال...';
+  api('sendMessage', { name: $('name').value.trim(), reach: $('reach').value.trim(), topic: $('topic').value, text: text, web: $('web').value })
+    .then(function () { $('form').hidden = true; $('done').hidden = false; })
+    .catch(function (x) { err.textContent = x.message || 'ارسال نشد. دوباره تلاش کنید.'; b.disabled = false; b.textContent = 'ارسال پیام'; });
+});
+</script>
+</body>
+</html>

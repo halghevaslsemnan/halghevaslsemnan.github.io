@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>پنل مدیریت | حلقه وصل</title>
+<meta name="theme-color" content="#2f251b">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 14px}
+.tabs button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--paper);color:var(--brown);border-radius:12px;padding:7px 16px;cursor:pointer}
+.tabs button.on{background:var(--brown);color:var(--gold-2);border-color:var(--brown)}
+.pane{display:none}.pane.on{display:block}
+.hint{color:var(--muted);font-size:13.5px;margin:2px 0 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.pl{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;background:#fff}
+.pl .bar{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.sm{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:3px 12px;cursor:pointer}
+.sm.del{color:var(--danger)}
+.save{position:sticky;bottom:0;background:var(--cream);padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;margin-top:16px}
+.msg{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;margin-bottom:10px}
+.msg.new{border-inline-start:4px solid var(--gold)}
+.msg .meta{color:var(--muted);font-size:13px;display:flex;gap:10px;flex-wrap:wrap}
+.msg p{margin:6px 0;white-space:pre-wrap}
+.links a{display:inline-block;margin:4px 0 4px 10px;font-weight:700;color:var(--brown-3)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="logo.png" alt=""><b>پنل مدیریت حلقه وصل</b></a>
+  <nav><a href="./" target="_blank">دیدن سایت</a><a href="#" id="out" hidden>خروج</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section id="login" class="blk" style="max-width:420px;margin:auto">
+    <div class="box">
+      <h3>ورود مسئول</h3>
+      <form id="lf"><label for="pass">رمز عبور</label><input id="pass" type="password" autocomplete="current-password">
+      <div id="lerr" class="err"></div><button class="btn dark" id="lbtn">ورود</button></form>
+    </div>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="tabs">
+      <button data-t="msgs" class="on">پیام‌ها <span id="newCount"></span></button>
+      <button data-t="texts">متن‌های سایت</button>
+      <button data-t="plans">طرح‌ها</button>
+      <button data-t="contact">اطلاعات تماس</button>
+      <button data-t="settings">تنظیمات</button>
+    </div>
+
+    <div class="pane on" id="p-msgs">
+      <div class="box"><h3>پیام‌های رسیده از صفحهٔ تماس</h3><div id="msgs">در حال بارگذاری...</div></div>
+      <div class="box" style="margin-top:16px"><h3>پنل طرح‌ها</h3><div id="planAdmins" class="links"></div></div>
+    </div>
+
+    <div class="pane" id="p-texts"><div class="box">
+      <label>اطلاعیهٔ بالای سایت (خالی = نمایش داده نمی‌شود)</label><input id="notice">
+      <div class="row2">
+        <div><label>عنوان اصلی</label><input id="heroTitle"></div>
+        <div><label>زیرعنوان</label><input id="heroSub"></div>
+      </div>
+      <label>متن معرفی</label><textarea id="heroText"></textarea>
+      <label>جملهٔ چشم‌انداز</label><input id="vision">
+      <label>توضیح چشم‌انداز</label><textarea id="visionText"></textarea>
+      <label>عرصه‌ها</label><textarea id="fields" style="min-height:90px"></textarea><p class="hint">هر عرصه در یک خط.</p>
+      <label>عنوان بخش «چه می‌کنیم؟»</label><input id="doTitle">
+      <label>کارها</label><textarea id="does"></textarea><p class="hint">هر کار در یک خط، به شکل: عنوان | توضیح</p>
+      <label>اصول ما</label><textarea id="values" style="min-height:180px"></textarea><p class="hint">هر اصل در یک خط، به شکل: عنوان | توضیح</p>
+      <label>متن پایین صفحه</label><input id="footer">
+    </div></div>
+
+    <div class="pane" id="p-plans">
+      <div id="planEd"></div>
+      <button class="btn ghost" id="addPlan" style="color:var(--brown)">+ افزودن طرح</button>
+    </div>
+
+    <div class="pane" id="p-contact"><div class="box">
+      <label>متن بالای صفحهٔ تماس</label><textarea id="c_intro" style="min-height:80px"></textarea>
+      <div class="row2">
+        <div><label>تلفن</label><input id="c_phone" dir="ltr"></div>
+        <div><label>آیدی ایتا</label><input id="c_eitaa" dir="ltr"></div>
+        <div><label>آیدی بله</label><input id="c_bale" dir="ltr"></div>
+        <div><label>ایمیل</label><input id="c_email" dir="ltr"></div>
+      </div>
+      <label>نشانی</label><input id="c_address">
+      <label>ساعت پاسخ‌گویی</label><input id="c_hours">
+      <p class="hint">هر کادری خالی بماند، در سایت نمایش داده نمی‌شود.</p>
+    </div></div>
+
+    <div class="pane" id="p-settings"><div class="box" style="max-width:460px">
+      <h3>تغییر رمز عبور</h3>
+      <label>رمز جدید (حداقل ۶ حرف)</label><input id="np" type="password" autocomplete="new-password">
+      <label>تکرار رمز جدید</label><input id="np2" type="password" autocomplete="new-password">
+      <div id="perr" class="err"></div><button class="btn dark" id="pbtn">ذخیرهٔ رمز</button>
+    </div></div>
+
+    <div class="save" id="saveBar"><button class="btn dark" id="saveBtn">ذخیرهٔ تغییرات</button><span id="saveMsg" class="hint"></span></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+<script>
+var PASS = '', SITE = null;
+try { PASS = sessionStorage.getItem('hv_pass') || ''; } catch (e) {}
+
+function lines(v) { return String(v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
+function pairs(v) { return lines(v).map(function (l) { var i = l.indexOf('|'); return i < 0 ? { t: l, d: '' } : { t: l.slice(0, i).trim(), d: l.slice(i + 1).trim() }; }); }
+function unpairs(a) { return (a || []).map(function (x) { return x.t + (x.d ? ' | ' + x.d : ''); }).join('\n'); }
+function when(s) { try { return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tehran' }).format(new Date(s)); } catch (e) { return s; } }
+
+if (!apiReady()) { $('lerr').textContent = 'آدرس سرور در فایل app.js هنوز تنظیم نشده است.'; }
+
+$('lf').onsubmit = function (e) {
+  e.preventDefault(); var p = $('pass').value; $('lerr').textContent = '';
+  $('lbtn').disabled = true;
+  api('adminLogin', p).then(function () { PASS = p; try { sessionStorage.setItem('hv_pass', p); } catch (x) {} open(); })
+    .catch(function (x) { $('lerr').textContent = x.message; }).then(function () { $('lbtn').disabled = false; });
+};
+$('out').onclick = function (e) { e.preventDefault(); try { sessionStorage.removeItem('hv_pass'); } catch (x) {} location.reload(); };
+
+function open() {
+  $('login').hidden = true; $('panel').hidden = false; $('out').hidden = false;
+  api('adminGetSite', PASS).then(function (s) {
+    SITE = merge(DEFAULT_SITE, s); SITE.contact = merge(DEFAULT_SITE.contact, SITE.contact); fill();
+  }).catch(fail);
+  loadMsgs();
+}
+function fail(x) {
+  if (/رمز/.test(x.message)) { try { sessionStorage.removeItem('hv_pass'); } catch (e) {} location.reload(); return; }
+  alert(x.message);
+}
+if (PASS && apiReady()) open();
+
+document.querySelectorAll('.tabs button').forEach(function (b) {
+  b.onclick = function () {
+    document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + b.dataset.t); });
+    $('saveBar').hidden = b.dataset.t === 'msgs' || b.dataset.t === 'settings';
+  };
+});
+$('saveBar').hidden = true;
+
+var TXT = ['notice', 'heroTitle', 'heroSub', 'heroText', 'vision', 'visionText', 'doTitle', 'footer'];
+var CON = ['intro', 'phone', 'eitaa', 'bale', 'email', 'address', 'hours'];
+function fill() {
+  TXT.forEach(function (k) { $(k).value = SITE[k] || ''; });
+  $('fields').value = (SITE.fields || []).join('\n');
+  $('does').value = unpairs(SITE.does); $('values').value = unpairs(SITE.values);
+  CON.forEach(function (k) { $('c_' + k).value = SITE.contact[k] || ''; });
+  drawPlans();
+}
+
+var PF = [['title', 'نام طرح'], ['tag', 'برچسب (مثلاً: در حال اجرا)'], ['desc', 'توضیح کوتاه', 1], ['url', 'آدرس صفحهٔ طرح'], ['logo', 'آدرس لوگو'], ['adminUrl', 'آدرس پنل مدیریت طرح']];
+function drawPlans() {
+  var box = $('planEd'); box.innerHTML = '';
+  (SITE.plans || []).forEach(function (p, i) {
+    var d = document.createElement('div'); d.className = 'pl';
+    var h = '<div class="bar"><button class="sm" data-a="up">↑ بالا</button><button class="sm" data-a="down">↓ پایین</button><button class="sm del" data-a="del">حذف</button></div>';
+    PF.forEach(function (f) {
+      h += '<label>' + f[1] + '</label>' + (f[2] ? '<textarea data-k="' + f[0] + '" style="min-height:70px"></textarea>' : '<input data-k="' + f[0] + '"' + (/url|logo|Url/.test(f[0]) ? ' dir="ltr"' : '') + '>');
+    });
+    h += '<div class="row2"><div><label>وضعیت</label><select data-k="status"><option value="live">فعال (لینک دارد)</option><option value="soon">به‌زودی (بدون لینک)</option><option value="hidden">پنهان</option></select></div>' +
+      '<div><label>اطلاعات زنده</label><select data-k="live"><option value="">ندارد</option><option value="az">از شما آموختم (پرسش هفته)</option><option value="parcham">قرار پرچم</option></select></div></div>';
+    d.innerHTML = h;
+    d.querySelectorAll('[data-k]').forEach(function (el) {
+      el.value = p[el.dataset.k] || (el.dataset.k === 'status' ? 'live' : '');
+      el.oninput = el.onchange = function () { p[el.dataset.k] = el.value; };
+    });
+    d.querySelectorAll('[data-a]').forEach(function (b) {
+      b.onclick = function () {
+        var a = b.dataset.a, L = SITE.plans;
+        if (a === 'del') { if (!confirm('این طرح حذف شود؟')) return; L.splice(i, 1); }
+        if (a === 'up' && i > 0) L.splice(i - 1, 0, L.splice(i, 1)[0]);
+        if (a === 'down' && i < L.length - 1) L.splice(i + 1, 0, L.splice(i, 1)[0]);
+        drawPlans();
+      };
+    });
+    box.appendChild(d);
+  });
+  $('planAdmins').innerHTML = (SITE.plans || []).filter(function (p) { return p.adminUrl; })
+    .map(function (p) { return '<a href="' + esc(p.adminUrl) + '" target="_blank">پنل ' + esc(p.title) + ' ←</a>'; }).join('') || '—';
+}
+$('addPlan').onclick = function () { SITE.plans.push({ id: 'p' + Date.now(), title: 'طرح جدید', status: 'soon', tag: 'به‌زودی' }); drawPlans(); };
+
+$('saveBtn').onclick = function () {
+  TXT.forEach(function (k) { SITE[k] = $(k).value.trim(); });
+  SITE.fields = lines($('fields').value); SITE.does = pairs($('does').value); SITE.values = pairs($('values').value);
+  CON.forEach(function (k) { SITE.contact[k] = $('c_' + k).value.trim(); });
+  var b = this; b.disabled = true; $('saveMsg').textContent = 'در حال ذخیره...';
+  api('adminSaveSite', PASS, SITE).then(function () {
+    $('saveMsg').textContent = 'ذخیره شد. سایت به‌روز است.'; try { localStorage.removeItem('hv_site'); } catch (e) {} drawPlans();
+  }).catch(function (x) { $('saveMsg').textContent = ''; fail(x); }).then(function () { b.disabled = false; });
+};
+
+function loadMsgs() {
+  api('adminMessages', PASS).then(function (list) {
+    var n = list.filter(function (m) { return !m.read; }).length;
+    $('newCount').textContent = n ? '(' + fa(n) + ' تازه)' : '';
+    $('msgs').innerHTML = list.length ? '' : 'هنوز پیامی نرسیده است.';
+    list.forEach(function (m) {
+      var d = document.createElement('div'); d.className = 'msg' + (m.read ? '' : ' new');
+      d.innerHTML = '<div class="meta"><b>' + esc(m.topic || '') + '</b><span>' + esc(m.name || 'بی‌نام') + '</span>' +
+        (m.reach ? '<span dir="ltr">' + esc(m.reach) + '</span>' : '') + '<span>' + esc(when(m.time)) + '</span></div>' +
+        '<p>' + esc(m.text) + '</p><div class="bar" style="display:flex;gap:6px">' +
+        (m.read ? '' : '<button class="sm" data-a="read">خوانده شد</button>') + '<button class="sm del" data-a="del">حذف</button></div>';
+      d.querySelectorAll('[data-a]').forEach(function (b) {
+        b.onclick = function () {
+          if (b.dataset.a === 'del' && !confirm('این پیام حذف شود؟')) return;
+          api(b.dataset.a === 'del' ? 'adminDeleteMessage' : 'adminMarkRead', PASS, m.id).then(loadMsgs).catch(fail);
+        };
+      });
+      $('msgs').appendChild(d);
+    });
+  }).catch(fail);
+}
+
+$('pbtn').onclick = function () {
+  var a = $('np').value, b = $('np2').value; $('perr').textContent = '';
+  if (a.length < 6) { $('perr').textContent = 'رمز باید دست‌کم ۶ حرف باشد.'; return; }
+  if (a !== b) { $('perr').textContent = 'دو رمز یکسان نیستند.'; return; }
+  api('adminChangePassword', PASS, a).then(function () {
+    PASS = a; try { sessionStorage.setItem('hv_pass', a); } catch (e) {} $('np').value = $('np2').value = ''; $('perr').textContent = 'رمز تغییر کرد.';
+  }).catch(fail);
+};
+</script>
+</body>
+</html>
