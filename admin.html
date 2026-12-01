@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>پنل مدیریت | حلقه وصل</title>
+<title>ورود مدیر | حلقه وصل</title>
 <meta name="theme-color" content="#2f251b">
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap">
@@ -38,24 +38,40 @@
 <main class="wrap">
   <section id="login" class="blk" style="max-width:420px;margin:auto">
     <div class="box">
-      <h3>ورود مسئول</h3>
-      <form id="lf"><label for="pass">رمز عبور</label><input id="pass" type="password" autocomplete="current-password">
+      <h3>ورود مدیر</h3>
+      <form id="lf"><label for="user">نام کاربری</label><input id="user" autocomplete="username" dir="ltr"><label for="pass">رمز عبور</label><input id="pass" type="password" autocomplete="current-password">
       <div id="lerr" class="err"></div><button class="btn dark" id="lbtn">ورود</button></form>
     </div>
   </section>
 
   <section id="panel" hidden>
     <div class="tabs">
-      <button data-t="msgs" class="on">پیام‌ها <span id="newCount"></span></button>
+      <button data-t="tools" class="on">ابزارهای طرح‌ها</button>
+      <button data-t="msgs">پیام‌ها <span id="newCount"></span></button>
       <button data-t="texts">متن‌های سایت</button>
       <button data-t="plans">طرح‌ها</button>
       <button data-t="contact">اطلاعات تماس</button>
       <button data-t="settings">تنظیمات</button>
     </div>
 
-    <div class="pane on" id="p-msgs">
+    <div class="pane on" id="p-tools">
+      <div class="box">
+        <h3>از شما آموختم</h3>
+        <div class="btns" style="justify-content:flex-start">
+          <button class="btn dark" id="azPanelBtn">پنل مدیریت نوبت‌ها</button>
+          <a class="btn" href="poster.html" target="_blank">پوستر (نمایش روی وال)</a>
+          <a class="btn" href="timer.html" target="_blank">پوستر تایمردار ⏱</a>
+        </div>
+        <p class="hint" id="azHint"></p>
+        <iframe id="azFrame" title="پنل از شما آموختم" hidden style="width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;margin-top:14px;background:#fff"></iframe>
+      </div>
+      <div class="box" style="margin-top:16px"><h3>قرار پرچم</h3>
+        <div class="btns" style="justify-content:flex-start"><a class="btn dark" href="/gharar-parcham/?page=admin" target="_blank">پنل مدیریت قرار پرچم</a></div>
+      </div>
+    </div>
+
+    <div class="pane" id="p-msgs">
       <div class="box"><h3>پیام‌های رسیده از صفحهٔ تماس</h3><div id="msgs">در حال بارگذاری...</div></div>
-      <div class="box" style="margin-top:16px"><h3>پنل طرح‌ها</h3><div id="planAdmins" class="links"></div></div>
     </div>
 
     <div class="pane" id="p-texts"><div class="box">
@@ -93,7 +109,14 @@
     </div></div>
 
     <div class="pane" id="p-settings"><div class="box" style="max-width:460px">
-      <h3>تغییر رمز عبور</h3>
+      <h3>رمز پنل از شما آموختم</h3>
+      <p class="hint">رمز پنل نوبت‌های «از شما آموختم» را یک بار اینجا بنویسید تا با ورود به همین صفحه، آن پنل هم خودکار باز شود.</p>
+      <input id="azKey" type="password" autocomplete="off">
+      <div id="kerr" class="err"></div><button class="btn dark" id="kbtn">ذخیره</button>
+    </div>
+    <div class="box" style="max-width:460px;margin-top:16px">
+      <h3>تغییر نام کاربری و رمز</h3>
+      <label>نام کاربری</label><input id="nu" dir="ltr" autocomplete="off">
       <label>رمز جدید (حداقل ۶ حرف)</label><input id="np" type="password" autocomplete="new-password">
       <label>تکرار رمز جدید</label><input id="np2" type="password" autocomplete="new-password">
       <div id="perr" class="err"></div><button class="btn dark" id="pbtn">ذخیرهٔ رمز</button>
@@ -105,8 +128,8 @@
 
 <script src="app.js"></script>
 <script>
-var PASS = '', SITE = null;
-try { PASS = sessionStorage.getItem('hv_pass') || ''; } catch (e) {}
+var PASS = null, SITE = null;
+try { PASS = JSON.parse(sessionStorage.getItem('hv_cred') || 'null'); } catch (e) {}
 
 function lines(v) { return String(v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
 function pairs(v) { return lines(v).map(function (l) { var i = l.indexOf('|'); return i < 0 ? { t: l, d: '' } : { t: l.slice(0, i).trim(), d: l.slice(i + 1).trim() }; }); }
@@ -116,12 +139,12 @@ function when(s) { try { return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'm
 if (!apiReady()) { $('lerr').textContent = 'آدرس سرور در فایل app.js هنوز تنظیم نشده است.'; }
 
 $('lf').onsubmit = function (e) {
-  e.preventDefault(); var p = $('pass').value; $('lerr').textContent = '';
+  e.preventDefault(); var p = { u: $('user').value.trim(), p: $('pass').value }; $('lerr').textContent = '';
   $('lbtn').disabled = true;
-  api('adminLogin', p).then(function () { PASS = p; try { sessionStorage.setItem('hv_pass', p); } catch (x) {} open(); })
+  api('adminLogin', p).then(function () { PASS = p; try { sessionStorage.setItem('hv_cred', JSON.stringify(p)); } catch (x) {} open(); })
     .catch(function (x) { $('lerr').textContent = x.message; }).then(function () { $('lbtn').disabled = false; });
 };
-$('out').onclick = function (e) { e.preventDefault(); try { sessionStorage.removeItem('hv_pass'); } catch (x) {} location.reload(); };
+$('out').onclick = function (e) { e.preventDefault(); try { sessionStorage.removeItem('hv_cred'); localStorage.removeItem('adm'); } catch (x) {} location.reload(); };
 
 function open() {
   $('login').hidden = true; $('panel').hidden = false; $('out').hidden = false;
@@ -129,9 +152,22 @@ function open() {
     SITE = merge(DEFAULT_SITE, s); SITE.contact = merge(DEFAULT_SITE.contact, SITE.contact); fill();
   }).catch(fail);
   loadMsgs();
+  $('nu').value = PASS.u;
+  api('adminGetKeys', PASS).then(function (k) {
+    $('azKey').value = k.az || '';
+    if (k.az) { try { localStorage.setItem('adm', k.az); } catch (e) {} $('azHint').textContent = ''; }
+    else $('azHint').textContent = 'رمز پنل از شما آموختم هنوز در «تنظیمات» ذخیره نشده؛ پنل یک بار رمز می‌خواهد.';
+  }).catch(function () {});
 }
+$('azPanelBtn').onclick = function () {
+  var f = $('azFrame'); if (f.hidden) { f.src = 'az-admin.html'; f.hidden = false; this.textContent = 'بستن پنل'; } else { f.hidden = true; f.src = 'about:blank'; this.textContent = 'پنل مدیریت نوبت‌ها'; }
+};
+$('kbtn').onclick = function () {
+  var v = $('azKey').value; $('kerr').textContent = '';
+  api('adminSetKeys', PASS, { az: v }).then(function () { try { localStorage.setItem('adm', v); } catch (e) {} $('kerr').textContent = 'ذخیره شد.'; }).catch(fail);
+};
 function fail(x) {
-  if (/رمز/.test(x.message)) { try { sessionStorage.removeItem('hv_pass'); } catch (e) {} location.reload(); return; }
+  if (/اشتباه/.test(x.message)) { try { sessionStorage.removeItem('hv_cred'); } catch (e) {} location.reload(); return; }
   alert(x.message);
 }
 if (PASS && apiReady()) open();
@@ -140,7 +176,7 @@ document.querySelectorAll('.tabs button').forEach(function (b) {
   b.onclick = function () {
     document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
     document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + b.dataset.t); });
-    $('saveBar').hidden = b.dataset.t === 'msgs' || b.dataset.t === 'settings';
+    $('saveBar').hidden = /msgs|settings|tools/.test(b.dataset.t);
   };
 });
 $('saveBar').hidden = true;
@@ -182,8 +218,6 @@ function drawPlans() {
     });
     box.appendChild(d);
   });
-  $('planAdmins').innerHTML = (SITE.plans || []).filter(function (p) { return p.adminUrl; })
-    .map(function (p) { return '<a href="' + esc(p.adminUrl) + '" target="_blank">پنل ' + esc(p.title) + ' ←</a>'; }).join('') || '—';
 }
 $('addPlan').onclick = function () { SITE.plans.push({ id: 'p' + Date.now(), title: 'طرح جدید', status: 'soon', tag: 'به‌زودی' }); drawPlans(); };
 
@@ -223,8 +257,9 @@ $('pbtn').onclick = function () {
   var a = $('np').value, b = $('np2').value; $('perr').textContent = '';
   if (a.length < 6) { $('perr').textContent = 'رمز باید دست‌کم ۶ حرف باشد.'; return; }
   if (a !== b) { $('perr').textContent = 'دو رمز یکسان نیستند.'; return; }
-  api('adminChangePassword', PASS, a).then(function () {
-    PASS = a; try { sessionStorage.setItem('hv_pass', a); } catch (e) {} $('np').value = $('np2').value = ''; $('perr').textContent = 'رمز تغییر کرد.';
+  var nu = $('nu').value.trim();
+  api('adminChangePassword', PASS, a, nu).then(function () {
+    PASS = { u: nu, p: a }; try { sessionStorage.setItem('hv_cred', JSON.stringify(PASS)); } catch (e) {} $('np').value = $('np2').value = ''; $('perr').textContent = 'نام کاربری و رمز تغییر کرد.';
   }).catch(fail);
 };
 </script>

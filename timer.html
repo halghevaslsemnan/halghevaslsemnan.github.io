@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تایمر | از شما آموختم</title>
+<script src="guard.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--c:#3fd6e8;--glow:#3fd6e866}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 35%,#0d2d55 0%,#061a36 45%,#010d1f 100%);color:#fff;font-family:Vazirmatn,Tahoma,sans-serif;overflow:hidden;user-select:none;cursor:default}
+body.warn{--c:#f2c14e;--glow:#f2c14e66}
+body.danger{--c:#ff5d5d;--glow:#ff5d5d77}
+body.hidecur{cursor:none}
+.stage{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:4vw;padding:4vh 5vw}
+@media(orientation:portrait){.stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:3vh;text-align:center}}
+.side{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2.2vh}
+.logo{width:min(30vh,26vw);border-radius:4vh;box-shadow:0 0 6vh #3fd6e833}
+.label{color:#9fd8e4;font-size:clamp(14px,2.2vh,26px);letter-spacing:.02em}
+.q{font-size:clamp(18px,3.6vh,44px);font-weight:800;line-height:1.7;max-width:42vw;text-wrap:balance}
+@media(orientation:portrait){.q{max-width:90vw}}
+.when{font-size:clamp(16px,3vh,36px);font-weight:800;color:var(--c);border:1px solid #ffffff22;background:#ffffff0d;border-radius:99px;padding:.15em 1em;transition:color .6s}
+.today{font-size:clamp(14px,2.4vh,28px);color:#a9cbd6}
+
+.ringWrap{position:relative;width:min(78vh,48vw);aspect-ratio:1;margin:auto}
+@media(orientation:portrait){.ringWrap{width:min(82vw,55vh)}}
+svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.track{stroke:#ffffff12}
+.ticks line{stroke:#ffffff2a}
+.prog{stroke:var(--c);filter:drop-shadow(0 0 1.4vh var(--glow));transition:stroke .6s,stroke-dashoffset .25s linear}
+.dot{fill:#fff;filter:drop-shadow(0 0 1vh var(--c))}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.time{font-size:min(19vh,11.5vw);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.02em;text-shadow:0 0 4vh var(--glow);transition:color .6s}
+body.danger .time{color:#ffd7d7}
+.sub{margin-top:2vh;font-size:clamp(14px,2.4vh,28px);color:#a9cbd6}
+body.done .time{animation:blink 1s steps(2) infinite}
+body.done .ringWrap{animation:shake .5s ease-in-out 3}
+body.danger:not(.paused) .ringWrap{animation:pulse 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@keyframes pulse{50%{transform:scale(1.025)}}
+@keyframes shake{25%{transform:translateX(-1.2vh)}75%{transform:translateX(1.2vh)}}
+
+.bar{position:fixed;z-index:5;bottom:2.5vh;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#ffffff10;backdrop-filter:blur(10px);border:1px solid #ffffff1f;border-radius:18px;padding:8px;transition:opacity .4s}
+body.hidecur .bar{opacity:0;pointer-events:none}
+.bar button{font:inherit;font-weight:700;font-size:15px;color:#fff;background:#ffffff14;border:1px solid #ffffff22;border-radius:12px;padding:8px 16px;cursor:pointer;min-width:52px}
+.bar button:hover{background:#ffffff26}
+.bar button.main{background:var(--c);color:#04162d;border-color:transparent;min-width:120px}
+.keys{position:fixed;top:2vh;left:2vw;font-size:12px;color:#ffffff40}
+body.hidecur .keys{opacity:0}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="side">
+    <img class="logo" src="/az-shoma-amookhtam/logo.png" alt="از شما آموختم">
+    <div class="label">پرسش این هفته</div>
+    <div class="q" id="q">…</div>
+    <div class="when">دوشنبه‌ها · ساعت ۲۰:۰۰</div>
+    <div class="today" id="today"></div>
+  </div>
+  <div class="ringWrap">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="track" cx="100" cy="100" r="88" fill="none" stroke-width="10"/>
+      <g class="ticks" id="ticks"></g>
+      <circle class="prog" id="prog" cx="100" cy="100" r="88" fill="none" stroke-width="10" stroke-linecap="round"/>
+      <circle class="dot" id="dot" r="4.5" cx="188" cy="100"/>
+    </svg>
+    <div class="center"><div class="time" id="time">۰۴:۳۰</div><div class="sub" id="sub">آماده</div></div>
+  </div>
+</div>
+
+<div class="keys">فاصله: شروع/توقف · R: از نو · F: تمام‌صفحه · M: صدا</div>
+<div class="bar">
+  <button id="minus">−۳۰</button>
+  <button class="main" id="play">▶ شروع</button>
+  <button id="plus">+۳۰</button>
+  <button id="reset">↺ از نو</button>
+  <button id="mute">🔊</button>
+  <button id="full">⛶</button>
+</div>
+
+<script>
+var TOTAL = 270, left = TOTAL, running = false, endAt = 0, raf = 0, sound = true, lastSec = null, warned = false;
+var p = new URLSearchParams(location.search); if (+p.get('t') > 0) TOTAL = left = +p.get('t');
+var R = 88, C = 2 * Math.PI * R, prog = document.getElementById('prog'), dot = document.getElementById('dot');
+prog.style.strokeDasharray = C;
+var tk = ''; for (var i = 0; i < 60; i++) { var a = i * 6 * Math.PI / 180, r1 = i % 5 ? 77 : 74; tk += '<line x1="' + (100 + r1 * Math.cos(a)) + '" y1="' + (100 + r1 * Math.sin(a)) + '" x2="' + (100 + 80 * Math.cos(a)) + '" y2="' + (100 + 80 * Math.sin(a)) + '" stroke-width="' + (i % 5 ? .8 : 1.6) + '"/>'; }
+document.getElementById('ticks').innerHTML = tk;
+function fa(s) { return String(s).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+function fmt(s) { s = Math.max(0, Math.ceil(s)); return fa(String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')); }
+
+/* ---------- صدا ---------- */
+var ac = null;
+function ctx() { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
+function tone(f, dur, vol, when, type) {
+  if (!sound) return; var c = ctx(), t = c.currentTime + (when || 0);
+  var o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || .3, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .05);
+}
+function bell(f, when) { tone(f, 2.2, .28, when); tone(f * 2.76, 1.2, .08, when); tone(f * 5.4, .6, .04, when); }
+var SFX = {
+  start: function () { tone(660, .25, .2); tone(990, .5, .22, .12); },
+  minute: function () { bell(880); },
+  tick: function (n) { tone(n <= 3 ? 1320 : 1050, .12, n <= 3 ? .3 : .18, 0, 'triangle'); },
+  end: function () { bell(523, 0); bell(659, .35); bell(784, .7); bell(1046, 1.05); }
+};
+
+/* ---------- نمایش ---------- */
+function draw() {
+  var frac = Math.max(0, left / TOTAL);
+  prog.style.strokeDashoffset = C * (1 - frac);
+  var a = 2 * Math.PI * frac; dot.setAttribute('cx', 100 + R * Math.cos(a)); dot.setAttribute('cy', 100 + R * Math.sin(a));
+  document.getElementById('time').textContent = fmt(left);
+  var b = document.body.classList;
+  b.toggle('warn', left <= 60 && left > 20); b.toggle('danger', left <= 20 && left > 0); b.toggle('done', left <= 0);
+  b.toggle('paused', !running);
+  document.getElementById('sub').textContent = left <= 0 ? 'زمان تمام شد' : running ? (left <= 60 ? 'دقیقهٔ پایانی' : 'در حال صحبت') : (left === TOTAL ? 'آماده' : 'متوقف');
+  document.getElementById('play').textContent = running ? '❚❚ توقف' : (left <= 0 ? '▶ دوباره' : '▶ شروع');
+}
+function loop() {
+  left = (endAt - Date.now()) / 1000;
+  var s = Math.ceil(left);
+  if (s !== lastSec) {
+    if (s === 60 && !warned) { warned = true; SFX.minute(); }
+    if (s <= 10 && s > 0) SFX.tick(s);
+    lastSec = s;
+  }
+  if (left <= 0) { left = 0; running = false; SFX.end(); draw(); return; }
+  draw(); raf = requestAnimationFrame(loop);
+}
+function play() {
+  ctx();
+  if (running) { running = false; cancelAnimationFrame(raf); left = Math.max(0, (endAt - Date.now()) / 1000); draw(); return; }
+  if (left <= 0) reset();
+  if (left === TOTAL) SFX.start();
+  running = true; endAt = Date.now() + left * 1000; lastSec = Math.ceil(left); loop();
+}
+function reset() { running = false; cancelAnimationFrame(raf); left = TOTAL; warned = false; lastSec = null; draw(); }
+function shift(d) {
+  if (running) { endAt += d * 1000; left = (endAt - Date.now()) / 1000; } else left = Math.max(0, left + d);
+  if (left > TOTAL) { TOTAL = Math.ceil(left); } if (left > 60) warned = false; draw();
+}
+document.getElementById('play').onclick = play;
+document.getElementById('reset').onclick = reset;
+document.getElementById('plus').onclick = function () { shift(30); };
+document.getElementById('minus').onclick = function () { shift(-30); };
+document.getElementById('mute').onclick = function () { sound = !sound; this.textContent = sound ? '🔊' : '🔇'; };
+document.getElementById('full').onclick = function () { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(function () {}); };
+document.addEventListener('keydown', function (e) {
+  var k = e.key.toLowerCase();
+  if (e.code === 'Space') { e.preventDefault(); play(); }
+  else if (k === 'r' || k === 'ق') reset();
+  else if (k === 'f' || k === 'ب') document.getElementById('full').click();
+  else if (k === 'm' || k === 'پ') document.getElementById('mute').click();
+  else if (e.key === 'ArrowUp') shift(30); else if (e.key === 'ArrowDown') shift(-30);
+});
+var idle; function wake() { document.body.classList.remove('hidecur'); clearTimeout(idle); idle = setTimeout(function () { document.body.classList.add('hidecur'); }, 3000); }
+document.addEventListener('mousemove', wake); document.addEventListener('touchstart', wake); wake();
+draw();
+function showToday() {
+  try {
+    var o = {}; new Intl.DateTimeFormat('fa-IR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Tehran' })
+      .formatToParts(new Date()).forEach(function (x) { o[x.type] = x.value; });
+    document.getElementById('today').textContent = 'امروز ' + o.weekday + ' ' + o.day + ' ' + o.month + ' ' + String(o.year).replace(/\s*ه\.?\s*ش\.?/, '');
+  } catch (e) {}
+}
+showToday(); setInterval(showToday, 60000);
+
+/* پرسش هفته از سامانهٔ از شما آموختم */
+fetch('https://script.google.com/macros/s/AKfycbz8zLQvs6c29FmelQy9R9kz6EqBnG0mKYCCTrNgQV87kremyoz83VbRbtF4MIYbupo/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'getStatus', args: [''] }) })
+  .then(function (r) { return r.json(); }).then(function (s) { document.getElementById('q').textContent = (s && s.question) || ''; })
+  .catch(function () { document.getElementById('q').textContent = ''; });
+</script>
+</body>
+</html>

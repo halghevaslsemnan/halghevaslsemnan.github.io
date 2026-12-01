@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>از شما آموختم</title>
+  <base target="_top">
+  <meta charset="utf-8">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* صفحه مخصوص نمایشگر: خودش با هر اندازه صفحه تنظیم می‌شود (نیازی به F11 یا زوم نیست) */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    body { font-family: "Vazirmatn", Tahoma, sans-serif; color: #f4f1ea;
+      background: #0a1a3f radial-gradient(ellipse at 30% 20%, #173a75 0, #0a1a3f 60%, #071330 100%); }
+    .wrap { height: 100vh; width: 100vw; display: flex; align-items: center; gap: 4vw; padding: 4vh 5vw; }
+    .right { flex: 1.35; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .logo { height: 34vh; border-radius: 2vh; }
+    .lbl { color: #2ec4b6; font-size: 3vh; font-weight: 700; margin-top: 3vh; }
+    .q { font-size: 5.6vh; font-weight: 900; line-height: 1.6; margin-top: 1vh; max-width: 52vw; }
+    .meta { margin-top: 3.5vh; display: flex; gap: 1.5vw; flex-wrap: wrap; justify-content: center; }
+    .meta span { background: rgba(27,44,85,.85); border: .25vh solid #2a3b66; border-radius: 4vh; padding: 1vh 2vw; font-size: 2.6vh; }
+    .left { flex: 1; display: flex; flex-direction: column; align-items: center; }
+    .qr { background: #fff; border-radius: 3vh; padding: 2.2vh; box-shadow: 0 0 0 .9vh #2ec4b6, 0 3vh 8vh rgba(0,0,0,.5); }
+    .qr img { height: 52vh; width: 52vh; display: block; }
+    .cta { font-size: 4.6vh; font-weight: 900; margin-top: 4vh; }
+    .cta b { color: #2ec4b6; }
+    .hint { font-size: 2.6vh; color: #9aa6c4; margin-top: 1vh; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="right">
+      <img class="logo" src="/az-shoma-amookhtam/logo.png" alt="">
+      <div class="lbl">پرسش این هفته</div>
+      <div class="q" id="q">...</div>
+      <div class="meta"><span id="d">...</span><span id="t">...</span><span id="l">...</span></div>
+    </div>
+    <div class="left">
+      <div class="qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAAGkAQAAAABWN2yYAAADTUlEQVR4Xu1cW46jMBB0j/Y/3GDuf6y5AZzAq34bFKKJJwEC1UIRiYIMuKh29QOq5Xmbvp4/ppSCo1rD3ZhZHfNrrbXcqn7yVgp/Hf3TrY64h0DUmvVh418pxShxGpp9KhPxV/lUa/7WNxaOAnofonciIseb7jsNMvxqVUw2fwOigKjX8uEdRLEjVjIUj1wmYijizr//zv/CzsoA7Jdbo1vlTVaGpL6Yf2kWkWxnvRu4rl15XrWJeF6TLbeqnpqGQkT1R/xy/A3zte98PW3Hf76YD1OKMBSHOpFsg2y8o9fd/O3414Uz3JXZnjemwtZG+UX9cMRwRK2kIW7zYbN8/KeSxYgFDO/tW0RRBYvAUlB6/OvCGX4eH2rIWiEWMjmIkXdaemS4YpY/a5aPP1+GsUCaRQ41bKgcqIQpppgEDuGX160P855P0eDMRLVo6GbkoI1EEUk2BuI0kCb7OsfqO0McdQXuTQFiHJik5x5ZcysiW2yJCL98CWxsyQCNX/baBtPLUeqgWA1YYn24tC3n66xjZb2NieJGsLSrRFsfakEO+BB8uGq9T4qLEfqWVPLICRRTzcX2w1mThbR7x+oxjHWV9aGt/TxwnRWJpkpCJnuBIvjwEtjYkgE8bOgaJGM1Wv7qQUVbLhp5bnmGGOtafHg3oxf5FM+kqI8GNq6AjS1nOfN6kd0LaxsEomUAcWzo5YfWh16TyVnp6jm+cNDZopKJv76xcBRYdM2+FGY0ZJlNNAK0LVTcFDBYnTbyKdApr47bJB+29QyL/pS26gZ+GX75LX5Z6xkWFYbRQCo2i+Qgjr00rDf+vt7I2CBbVhjOKnBmygV6GTh8ZH1P5aLQ2gYwSRKaxVPMVgYGnfICBuibr7MetXyfg5XChjS2hHJWw6IeG3z4Bj7k5ytj1Novr+k8LT4ke7FDcKNkn8/6VOK6/r7S67uHDdF53XVSoq8SFxln+GX45XXrw+H8KO9f1qobDhhKQpm+s/5QUPqKsX5rGGsvjtryzs/f56BvctDWAHbQolu0nVmctTQLDHXTM9zybmCsvTBv+WWruG7eOJf7Uf0VBr2823yd9UmZ62XVxd5H37bstd3NwCFw+Or1ITfoPW14Hyz4cNX6GPs/Sl7k1ebCfdoAAAAASUVORK5CYII=" alt="QR"></div>
+      <div class="cta">برای <b>نوبت صحبت</b> اسکن کنید</div>
+      <div class="hint">یا به میز مسئول برنامه مراجعه کنید</div>
+    </div>
+  </div>
+  <script src="guard.js"></script>
+<meta name="robots" content="noindex">
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbz8zLQvs6c29FmelQy9R9kz6EqBnG0mKYCCTrNgQV87kremyoz83VbRbtF4MIYbupo/exec';
+window.google = { script: { get run() {
+  var ok = function(){}, fail = function(){};
+  var call = function(fn){ return function(){
+    var args = Array.prototype.slice.call(arguments);
+    fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})})
+      .then(function(r){return r.json();})
+      .then(function(j){ if(j && j.__error){ fail({message:j.__error}); } else { ok(j); } })
+      .catch(function(e){ fail({message:'خطا در اتصال'}); });
+  };};
+  var o = { withSuccessHandler:function(f){ok=f;return o;}, withFailureHandler:function(f){fail=f;return o;} };
+  ["getStatus", "register", "suggest", "adminLogin", "adminGetData", "adminAddWalkIn", "adminUpdate", "adminDelete", "adminSetOpen", "adminSaveSettings", "adminSetCapacity", "adminResetCounter"].forEach(function(n){ o[n]=call(n); });
+  return o;
+} } };
+</script>
+<script>
+    function faDate(iso) {
+      try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z')); }
+      catch (e) { return iso; }
+    }
+    function load() {
+      google.script.run.withSuccessHandler(function (s) {
+        document.getElementById('q').textContent = s.question;
+        document.getElementById('d').textContent = '📅 ' + (s.dateText || faDate(s.eventDate));
+        document.getElementById('t').textContent = '🕗 ' + s.timeText;
+        document.getElementById('l').textContent = '📍 ' + s.location;
+        // اندازه متن پرسش بر اساس طولش
+        var n = (s.question || '').length;
+        document.getElementById('q').style.fontSize = (n > 110 ? 4.2 : n > 70 ? 4.9 : 5.6) + 'vh';
+      }).getStatus('');
+    }
+    load();
+    setInterval(load, 60000); // هر یک دقیقه، تغییرات پنل خودکار نمایش داده می‌شود
+  </script>
+</body>
+</html>

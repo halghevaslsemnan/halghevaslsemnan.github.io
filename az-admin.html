@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پنل مسئول – از شما آموختم</title>
+  <base target="_top">
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #0a1a3f; --card: #142347; --card2: #1b2c55; --line: #2a3b66;
+      --text: #f4f1ea; --muted: #9aa6c4; --gold: #2ec4b6; --gold-dim: #0f3a45; --link: #7fb6ff;
+      --err: #ff6b6b; --ok: #5fc48a; --blue: #8cc0ff;
+    }
+    body { background-image: radial-gradient(circle at 50% 0%, #143a6e 0, #0a1a3f 55%); background-attachment: fixed; margin: 0; padding: 12px; font-family: "Vazirmatn", Tahoma, sans-serif; background: var(--bg); color: var(--text); }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+    h1 { font-size: 20px; margin: 0 0 4px; color: var(--gold); text-align: center; }
+    h2 { font-size: 16px; margin: 0 0 12px; color: var(--gold); }
+    .muted { color: var(--muted); font-size: 13px; }
+    label.f { display: block; font-size: 13px; margin: 10px 0 5px; color: var(--muted); }
+    input, select, textarea {
+      width: 100%; padding: 10px; font-size: 15px; font-family: inherit;
+      background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 9px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--gold); }
+    button {
+      padding: 10px 14px; font-size: 14px; font-weight: 700; font-family: inherit;
+      border: 0; border-radius: 9px; background: linear-gradient(135deg,#5fe0d3,#1ea89c); color: #04262a; cursor: pointer;
+    }
+    button.sec { background: var(--card2); color: var(--text); border: 1px solid var(--line); }
+    button.danger { background: #3a1c1c; color: var(--err); border: 1px solid #5c2a2a; }
+    button:disabled { opacity: .5; }
+    .full { width: 100%; margin-top: 14px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row > * { flex: 1; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .stat { background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
+    .stat b { display: block; font-size: 22px; color: var(--gold); }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .radio { display: flex; gap: 8px; }
+    .radio label { flex: 1; padding: 9px; text-align: center; background: var(--card2); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; font-size: 14px; }
+    .radio input { display: none; }
+    .radio label:has(input:checked) { border-color: var(--gold); background: var(--gold-dim); color: var(--gold); font-weight: 700; }
+    .item { background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .item.done { opacity: .55; }
+    .item-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .code { font-size: 24px; font-weight: 800; color: var(--gold); direction: ltr; }
+    .badge { font-size: 12px; padding: 2px 9px; border-radius: 20px; border: 1px solid var(--line); }
+    .b-main { color: var(--ok); border-color: #2d5a40; }
+    .b-res { color: var(--gold); border-color: #25707a; }
+    .b-src { color: var(--blue); border-color: #2f5aa8; }
+    .b-state { color: var(--muted); }
+    .item-body { font-size: 14px; line-height: 1.9; margin-top: 6px; }
+    .item-body a { color: var(--blue); }
+    .edit { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .error { color: var(--err); font-size: 14px; margin-top: 8px; text-align: center; }
+    .bigcode { text-align: center; margin-top: 14px; }
+    .bigcode b { display: block; font-size: 52px; color: var(--gold); direction: ltr; }
+    .hint { font-size: 12px; color: var(--muted); line-height: 1.9; background: var(--card2); border-right: 3px solid var(--gold); border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+    textarea { min-height: 70px; resize: vertical; }
+    details.help { margin-bottom: 12px; }
+    details.help summary { cursor: pointer; font-weight: 700; color: var(--gold); font-size: 15px; }
+    details.help h4 { color: var(--gold); margin: 14px 0 4px; font-size: 14px; }
+    details.help p, details.help li { font-size: 13px; line-height: 2; margin: 0; }
+    details.help ul { margin: 0; padding-right: 18px; }
+    .hidden { display: none; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tabs button { flex: 1; }
+    .tabs button.on { background: var(--gold); color: #04262a; }
+    .tabs button:not(.on) { background: var(--card2); color: var(--text); border: 1px solid var(--line); }
+    @media (max-width: 480px) { .stats { grid-template-columns: repeat(2, 1fr); } .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ورود -->
+  <div id="loginBox" class="card" style="max-width:380px;margin:40px auto">
+    <h1>پنل مسئول برنامه</h1>
+    <div class="muted" style="text-align:center">از شما آموختم</div>
+    <label class="f">رمز ورود</label>
+    <input type="password" id="pass" onkeydown="if (event.key === 'Enter') login()">
+    <button class="full" onclick="login()">ورود</button>
+    <div id="loginErr" class="error"></div>
+  </div>
+
+  <div id="panel" class="hidden">
+    <details class="card help" id="helpBox">
+      <summary>📘 راهنمای پنل (برای باز شدن بزنید)</summary>
+
+      <h4>این پنل برای چیست؟</h4>
+      <p>ثبت نوبت افرادی که حضوری مراجعه می‌کنند، دیدن لیست همه‌ی ثبت‌نام‌ها (آنلاین و حضوری)، ویرایش نوبت‌ها و تنظیم اطلاعات برنامه‌ی هر هفته.</p>
+
+      <h4>کارهای اول هر هفته</h4>
+      <ul>
+        <li>در بخش «اطلاعات برنامه این هفته» پرسش جدید را بنویسید و تاریخ، زمان و مکان را بررسی کنید، سپس «ذخیره» بزنید.</li>
+        <li>لازم نیست کاری برای شروع هفته انجام دهید: از پنجشنبه، سامانه خودکار سراغ چهارشنبه‌ی بعد می‌رود و کدها از A-1 شروع می‌شوند. دیتای هفته‌های قبل پاک نمی‌شود.</li>
+        <li>اگر «تاریخ» را دستی نوشته‌اید، آن را برای هفته‌ی جدید عوض کنید یا خالی بگذارید تا خودکار نوشته شود.</li>
+        <li>اگر نوبتی را حذف کنید، کد آن آزاد می‌شود و به نفر بعدی که ثبت‌نام کند داده می‌شود.</li>
+        <li>اگر ثبت‌نام آنلاین بسته است، «باز کردن ثبت‌نام آنلاین» را بزنید.</li>
+      </ul>
+
+      <h4>ثبت نوبت حضوری</h4>
+      <ul>
+        <li>فقط جنسیت اجباری است. نام، شماره و خلاصه مطلب اختیاری‌اند.</li>
+        <li>بعد از ثبت، کد بزرگ نمایش داده می‌شود. آن را روی کارت بنویسید و به فرد بدهید.</li>
+        <li>کدهای حضوری و آنلاین از یک شمارنده‌اند و هیچ‌وقت تکراری نمی‌شوند.</li>
+        <li>وقتی ظرفیت نوبت اصلی پر شود، نفرات بعدی خودکار «رزرو» می‌شوند. برای رزرو حتماً شماره تماس بگیرید تا اگر کسی نیامد خبرش کنید.</li>
+      </ul>
+
+      <h4>شب برنامه</h4>
+      <ul>
+        <li>لیست «نوبت‌ها» به ترتیب نوبت مرتب است و هر ۳۰ ثانیه خودکار به‌روز می‌شود.</li>
+        <li>بعد از صحبت هر نفر «✓ صحبت کرد» را بزنید. اگر حاضر نبود «غایب» را بزنید.</li>
+        <li>اگر نفر اصلی غایب بود، از لیست رزرو با او تماس بگیرید (روی شماره بزنید تا تماس برقرار شود).</li>
+        <li>برای جابه‌جا کردن نوبت‌ها، در «ویرایش» عدد «ترتیب نوبت» را عوض کنید. عدد کمتر = زودتر.</li>
+      </ul>
+
+      <h4>سؤال‌های رایج</h4>
+      <ul>
+        <li><b>کسی کدش را گم کرده؟</b> با نام یا شماره‌اش در لیست پیدایش کنید.</li>
+        <li><b>کسی دو بار ثبت‌نام کرده؟</b> یکی از دو مورد را «ویرایش ← حذف» کنید.</li>
+        <li><b>کسی منصرف شد؟</b> حالتش را «لغو» بگذارید تا در آمار حساب نشود.</li>
+        <li><b>ثبت‌نام‌های جدید دیده نمی‌شوند؟</b> دکمه‌ی «↻ بروزرسانی» را بزنید.</li>
+        <li><b>متن‌های ارسالی کجاست؟</b> تب «متن‌های ارسالی» پایین صفحه.</li>
+        <li><b>هفته‌های قبل را ببینم؟</b> از لیست کشویی تاریخ، هفته‌ی مورد نظر را انتخاب کنید.</li>
+        <li><b>همه‌ی دیتا یک‌جا؟</b> لینک «باز کردن شیت کامل دیتا».</li>
+      </ul>
+    </details>
+
+    <div class="card">
+      <h2>اطلاعات برنامه این هفته</h2>
+      <label class="f">پرسش این هفته</label>
+      <textarea id="setQuestion" maxlength="500"></textarea>
+      <div class="grid2">
+        <div><label class="f">تاریخ</label><input id="setDate" maxlength="100" placeholder="مثلاً: چهارشنبه ۱۳ آبان ۱۴۰۵"></div>
+        <div><label class="f">زمان</label><input id="setTime" maxlength="100" placeholder="مثلاً: ساعت ۲۰:۰۰"></div>
+      </div>
+      <label class="f">مکان</label>
+      <input id="setLoc" maxlength="200">
+      <button class="full" onclick="saveSettings()">ذخیره اطلاعات برنامه</button>
+      <div id="setMsg" class="error"></div>
+      <div class="hint">هر چه اینجا بنویسید، دقیقاً همان در صفحه‌ی ثبت‌نام مردم و روی عکس کد هویتی نمایش داده می‌شود. اگر «تاریخ» را خالی بگذارید، تاریخ چهارشنبه‌ی پیش رو خودکار نوشته می‌شود.</div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h1 style="text-align:right;flex:2">پنل مسئول برنامه</h1>
+        <button class="sec" style="flex:0" onclick="loadData()">↻ بروزرسانی</button>
+        <button class="sec" style="flex:0" onclick="logout()">خروج</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <select id="dateSel" dir="rtl" onchange="loadData(this.value)"></select>
+      </div>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><b id="sMain">0</b><span>نوبت اصلی</span></div>
+        <div class="stat"><b id="sRes">0</b><span>رزرو</span></div>
+        <div class="stat"><b id="sDone">0</b><span>صحبت کرده</span></div>
+        <div class="stat"><b id="sText">0</b><span>متن ارسالی</span></div>
+      </div>
+      <div class="muted" style="margin-top:10px" id="counterInfo"></div>
+      <div class="grid2" style="margin-top:10px">
+        <div><label class="f">ظرفیت نوبت اصلی</label><input id="capMain" type="number" min="1"></div>
+        <div><label class="f">سقف کل (اصلی + رزرو)</label><input id="capTotal" type="number" min="1"></div>
+      </div>
+      <button class="sec full" style="margin-top:8px" onclick="saveCapacity()">ذخیره ظرفیت</button>
+      <div id="capErr" class="error"></div>
+      <div class="hint">ظرفیت نوبت اصلی: تعداد کسانی که نوبت قطعی می‌گیرند. سقف کل: تعداد نوبت اصلی + رزرو. بعد از پر شدن سقف کل، ثبت‌نام آنلاین متوقف می‌شود.</div>
+      <div class="row" style="margin-top:10px">
+        <button class="sec" id="openBtn" onclick="toggleOpen()"></button>
+      </div>
+      <div class="muted" style="margin-top:8px"><a id="sheetLink" target="_blank" style="color:var(--blue)">باز کردن شیت کامل دیتا</a></div>
+    </div>
+
+    <!-- ثبت حضوری -->
+    <div class="card">
+      <h2>ثبت نوبت حضوری</h2>
+      <label class="f">جنسیت *</label>
+      <div class="radio">
+        <label><input type="radio" name="wg" value="male"><span>آقا</span></label>
+        <label><input type="radio" name="wg" value="female"><span>خانم</span></label>
+      </div>
+      <div class="grid2">
+        <div><label class="f">نام و نام خانوادگی</label><input id="wName" maxlength="60"></div>
+        <div><label class="f">شماره تماس</label><input id="wPhone" maxlength="15" dir="ltr" type="tel"></div>
+      </div>
+      <label class="f">خلاصه مطلب</label>
+      <input id="wSummary" maxlength="300">
+      <button class="full" id="wBtn" onclick="addWalkIn()">ثبت و دریافت کد</button>
+      <div id="wErr" class="error"></div>
+      <div class="hint">فقط جنسیت اجباری است. اگر ظرفیت اصلی پر باشد، فرد «رزرو» ثبت می‌شود؛ در این حالت حتماً شماره تماس بگیرید.</div>
+      <div id="wResult" class="bigcode hidden"><span id="wStatus" class="muted"></span><b id="wCode"></b>
+        <div class="muted">این کد را روی کارت بنویسید و به فرد بدهید.</div></div>
+    </div>
+
+    <!-- لیست -->
+    <div class="card">
+      <div class="tabs">
+        <button id="tabS" class="on" onclick="tab('S')">نوبت‌ها</button>
+        <button id="tabT" onclick="tab('T')">متن‌های ارسالی</button>
+        <button id="tabP" onclick="tab('P')">پیشنهادها</button>
+      </div>
+      <div class="hint" style="margin:0 0 10px">«✓ صحبت کرد» و «غایب» برای ثبت سریع وضعیت شب برنامه است. برای تغییر کد، ترتیب یا حذف، «✎ ویرایش» را بزنید.</div>
+      <div id="listS"></div>
+      <div id="listT" class="hidden"></div>
+      <div id="listP" class="hidden"></div>
+    </div>
+  </div>
+</div>
+
+<script src="guard.js"></script>
+<meta name="robots" content="noindex">
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbz8zLQvs6c29FmelQy9R9kz6EqBnG0mKYCCTrNgQV87kremyoz83VbRbtF4MIYbupo/exec';
+window.google = { script: { get run() {
+  var ok = function(){}, fail = function(){};
+  var call = function(fn){ return function(){
+    var args = Array.prototype.slice.call(arguments);
+    fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})})
+      .then(function(r){return r.json();})
+      .then(function(j){ if(j && j.__error){ fail({message:j.__error}); } else { ok(j); } })
+      .catch(function(e){ fail({message:'خطا در اتصال'}); });
+  };};
+  var o = { withSuccessHandler:function(f){ok=f;return o;}, withFailureHandler:function(f){fail=f;return o;} };
+  ["getStatus", "register", "suggest", "adminLogin", "adminGetData", "adminAddWalkIn", "adminUpdate", "adminDelete", "adminSetOpen", "adminSaveSettings", "adminSetCapacity", "adminResetCounter"].forEach(function(n){ o[n]=call(n); });
+  return o;
+} } };
+</script>
+<script>
+  var PASS = '';
+  var DATA = null;
+  var SETTINGS_LOADED = false;
+  var STATES = ['در انتظار', 'صحبت کرد', 'غایب', 'لغو'];
+
+  function $(id) { return document.getElementById(id); }
+  function show(id) { $(id).classList.remove('hidden'); }
+  function hide(id) { $(id).classList.add('hidden'); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // خروجی: چهارشنبه ۶ آبان سال ۱۴۰۵
+  function faDate(iso) {
+    try {
+      var p = {};
+      new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-arabext', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+        .formatToParts(new Date(iso + 'T12:00:00Z'))
+        .forEach(function (x) { p[x.type] = x.value; });
+      var y = String(p.year || '').replace(/\s*(ه‍\.ش\.|ه\.ش\.)\s*/g, '');
+      return p.weekday + ' ' + p.day + ' ' + p.month + ' سال ' + y;
+    } catch (e) { return iso; }
+  }
+  function run(fn, args, ok, fail) {
+    var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) {
+      var m = (e && e.message) || 'خطا';
+      if (m.indexOf('رمز') > -1) { logout(); }
+      (fail || alertErr)(m);
+    });
+    r[fn].apply(r, args);
+  }
+  function alertErr(m) { $('wErr').textContent = m; }
+
+  // ورود
+  try { PASS = localStorage.getItem('adm') || ''; } catch (e) {}
+  if (PASS) { hide('loginBox'); show('panel'); loadData(); }
+
+  function login() {
+    var p = $('pass').value;
+    $('loginErr').textContent = '';
+    run('adminLogin', [p], function () {
+      PASS = p;
+      try { localStorage.setItem('adm', p); } catch (e) {}
+      hide('loginBox'); show('panel'); loadData();
+    }, function (m) { $('loginErr').textContent = m; });
+  }
+  function logout() {
+    PASS = '';
+    try { localStorage.removeItem('adm'); } catch (e) {}
+    hide('panel'); show('loginBox');
+  }
+
+  // دریافت دیتا
+  function loadData(ev) {
+    run('adminGetData', [PASS, ev || (DATA && DATA.eventDate) || ''], function (d) {
+      DATA = d; render();
+    });
+  }
+
+  function render() {
+    var d = DATA;
+    var sel = $('dateSel');
+    sel.innerHTML = d.dates.map(function (x) {
+      return '<option value="' + x + '"' + (x === d.eventDate ? ' selected' : '') + '>' + faDate(x) + ' ' + (d.timeText || '') + '</option>';
+    }).join('');
+
+    var active = d.speakers.filter(function (o) { return o.state !== 'لغو'; });
+    $('sMain').textContent = active.filter(function (o) { return o.status === 'اصلی'; }).length;
+    $('sRes').textContent = active.filter(function (o) { return o.status === 'رزرو'; }).length;
+    $('sDone').textContent = d.speakers.filter(function (o) { return o.state === 'صحبت کرد'; }).length;
+    $('sText').textContent = d.texts.length;
+    $('counterInfo').textContent = 'نوبت‌های فعال این هفته: ' + d.counter + ' | ظرفیت اصلی: ' + d.mainCapacity + ' | سقف کل: ' + d.maxTotal;
+    var st = d.settings || {};
+    if (!SETTINGS_LOADED) {
+      $('setQuestion').value = st.QUESTION || '';
+      $('setDate').value = st.DATE_TEXT || '';
+      $('setTime').value = st.TIME_TEXT || '';
+      $('setLoc').value = st.LOCATION || '';
+      SETTINGS_LOADED = true;
+    }
+    if (document.activeElement !== $('capMain')) $('capMain').value = d.mainCapacity;
+    if (document.activeElement !== $('capTotal')) $('capTotal').value = d.maxTotal;
+    $('openBtn').textContent = d.open ? '🔒 بستن ثبت‌نام آنلاین' : '🔓 باز کردن ثبت‌نام آنلاین';
+    $('sheetLink').href = d.sheetUrl;
+
+    $('listS').innerHTML = d.speakers.length ? d.speakers.map(itemHtml).join('') : '<div class="muted">هنوز نوبتی ثبت نشده است.</div>';
+    $('listT').innerHTML = d.texts.length ? d.texts.map(function (o) {
+      return '<div class="item"><div class="item-body">' +
+        '<b>' + esc(o.gender) + (o.name ? ' – ' + esc(o.name) : '') + '</b>' +
+        (o.phone ? ' | <a href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a>' : '') +
+        (o.summary ? '<br>موضوع: ' + esc(o.summary) : '') +
+        '<br><span style="white-space:pre-wrap">' + esc(o.message) + '</span>' +
+        '<br><span class="muted">' + esc(o.createdAt) + '</span></div>' +
+        '<div class="row" style="margin-top:8px"><button class="danger" style="flex:0" onclick="del(\'' + o.id + '\')">حذف</button></div></div>';
+    }).join('') : '<div class="muted">متنی ارسال نشده است.</div>';
+    var sg = d.suggestions || [];
+    $('listP').innerHTML = (sg.length ? '<div class="muted" style="margin-bottom:8px">همه‌ی پیشنهادهای پرسش و موضوع (جدیدترین بالا)</div>' + sg.map(function (o) {
+      return '<div class="item"><div class="item-body"><span style="white-space:pre-wrap">' + esc(o.message) + '</span>' +
+        '<br><span class="muted">' + (o.name ? esc(o.name) + ' | ' : '') + esc(o.createdAt) + '</span></div>' +
+        '<div class="row" style="margin-top:8px"><button class="danger" style="flex:0" onclick="del(\'' + o.id + '\')">حذف</button></div></div>';
+    }).join('') : '<div class="muted">پیشنهادی ثبت نشده است.</div>');
+  }
+
+  function itemHtml(o) {
+    var done = o.state === 'صحبت کرد' || o.state === 'لغو';
+    return '<div class="item' + (done ? ' done' : '') + '" id="it-' + o.id + '">' +
+      '<div class="item-head">' +
+        '<span class="muted">#' + esc(o.order) + '</span>' +
+        '<span class="code">' + esc(o.code) + '</span>' +
+        '<span class="badge ' + (o.status === 'رزرو' ? 'b-res' : 'b-main') + '">' + esc(o.status) + '</span>' +
+        '<span class="badge b-src">' + esc(o.source) + '</span>' +
+        '<span class="badge b-state">' + esc(o.state) + '</span>' +
+      '</div>' +
+      '<div class="item-body">' + esc(o.gender) + (o.name ? ' – <b>' + esc(o.name) + '</b>' : '') +
+        (o.phone ? ' | <a href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a>' : '') +
+        (o.summary ? '<br>خلاصه: ' + esc(o.summary) : '') +
+        '<br><span class="muted">' + esc(o.createdAt) + '</span></div>' +
+      '<div class="row" style="margin-top:8px">' +
+        '<button class="sec" onclick="quickState(\'' + o.id + '\',\'صحبت کرد\')">✓ صحبت کرد</button>' +
+        '<button class="sec" onclick="quickState(\'' + o.id + '\',\'غایب\')">غایب</button>' +
+        '<button class="sec" onclick="toggleEdit(\'' + o.id + '\')">✎ ویرایش</button>' +
+      '</div>' +
+      '<div class="edit hidden" id="ed-' + o.id + '">' +
+        '<div class="grid2">' +
+          '<div><label class="f">کد</label><input id="e-code-' + o.id + '" value="' + esc(o.code) + '" dir="ltr"></div>' +
+          '<div><label class="f">ترتیب نوبت</label><input id="e-order-' + o.id + '" type="number" value="' + esc(o.order) + '"></div>' +
+          '<div><label class="f">وضعیت</label><select id="e-status-' + o.id + '">' + opt(['اصلی', 'رزرو'], o.status) + '</select></div>' +
+          '<div><label class="f">حالت</label><select id="e-state-' + o.id + '">' + opt(STATES, o.state) + '</select></div>' +
+          '<div><label class="f">جنسیت</label><select id="e-gender-' + o.id + '">' + opt(['آقا', 'خانم'], o.gender) + '</select></div>' +
+          '<div><label class="f">نام و نام خانوادگی</label><input id="e-name-' + o.id + '" value="' + esc(o.name) + '"></div>' +
+          '<div><label class="f">شماره تماس</label><input id="e-phone-' + o.id + '" value="' + esc(o.phone) + '" dir="ltr"></div>' +
+          '<div><label class="f">خلاصه مطلب</label><input id="e-summary-' + o.id + '" value="' + esc(o.summary) + '"></div>' +
+        '</div>' +
+        '<div class="row" style="margin-top:10px">' +
+          '<button onclick="saveEdit(\'' + o.id + '\')">ذخیره</button>' +
+          '<button class="danger" onclick="del(\'' + o.id + '\')">حذف</button>' +
+        '</div>' +
+        '<div class="error" id="e-err-' + o.id + '"></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function opt(list, val) {
+    return list.map(function (x) { return '<option' + (x === val ? ' selected' : '') + '>' + x + '</option>'; }).join('');
+  }
+
+  function toggleEdit(id) { $('ed-' + id).classList.toggle('hidden'); }
+
+  function quickState(id, state) {
+    run('adminUpdate', [PASS, id, { state: state }], function (r) { if (r.ok) loadData(); });
+  }
+
+  function saveEdit(id) {
+    var d = {
+      code: $('e-code-' + id).value, order: $('e-order-' + id).value,
+      status: $('e-status-' + id).value, state: $('e-state-' + id).value,
+      gender: $('e-gender-' + id).value, name: $('e-name-' + id).value,
+      phone: $('e-phone-' + id).value, summary: $('e-summary-' + id).value
+    };
+    run('adminUpdate', [PASS, id, d], function (r) {
+      if (r.ok) loadData(); else $('e-err-' + id).textContent = r.msg;
+    }, function (m) { $('e-err-' + id).textContent = m; });
+  }
+
+  function del(id) {
+    if (!confirm('این مورد حذف شود؟')) return;
+    run('adminDelete', [PASS, id], function () { loadData(); });
+  }
+
+  // ثبت حضوری
+  function addWalkIn() {
+    var g = document.querySelector('input[name=wg]:checked');
+    $('wErr').textContent = '';
+    hide('wResult');
+    if (!g) { $('wErr').textContent = 'جنسیت را مشخص کنید.'; return; }
+    $('wBtn').disabled = true;
+    run('adminAddWalkIn', [PASS, { gender: g.value, name: $('wName').value, phone: $('wPhone').value, summary: $('wSummary').value }],
+      function (r) {
+        $('wBtn').disabled = false;
+        if (!r.ok) { $('wErr').textContent = r.msg; return; }
+        $('wCode').textContent = r.code;
+        $('wStatus').textContent = r.reserve ? 'رزرو' : 'نوبت اصلی';
+        show('wResult');
+        $('wName').value = ''; $('wPhone').value = ''; $('wSummary').value = '';
+        g.checked = false;
+        loadData();
+      },
+      function (m) { $('wBtn').disabled = false; $('wErr').textContent = m; });
+  }
+
+  function saveSettings() {
+    var m = $('setMsg');
+    m.style.color = ''; m.textContent = '';
+    run('adminSaveSettings', [PASS, {
+      QUESTION: $('setQuestion').value, DATE_TEXT: $('setDate').value,
+      TIME_TEXT: $('setTime').value, LOCATION: $('setLoc').value
+    }], function () {
+      m.style.color = 'var(--ok)'; m.textContent = 'ذخیره شد. صفحه‌ی مردم از همین حالا اطلاعات جدید را نشان می‌دهد.';
+    }, function (e) { m.textContent = e; });
+  }
+
+  function saveCapacity() {
+    $('capErr').textContent = '';
+    run('adminSetCapacity', [PASS, $('capMain').value, $('capTotal').value], function (r) {
+      if (r.ok) { $('capErr').style.color = 'var(--ok)'; $('capErr').textContent = 'ذخیره شد.'; loadData(); }
+      else { $('capErr').style.color = ''; $('capErr').textContent = r.msg; }
+    }, function (m) { $('capErr').textContent = m; });
+  }
+
+  // بروزرسانی خودکار لیست هر ۳۰ ثانیه
+  setInterval(function () { if (PASS && document.visibilityState === 'visible') loadData(); }, 30000);
+
+  function toggleOpen() {
+    run('adminSetOpen', [PASS, !DATA.open], function () { loadData(); });
+  }
+
+  function resetCounter() {
+    if (!confirm('شمارنده صفر شود و کدهای جدید از A-1 شروع شوند؟ (دیتای قبلی پاک نمی‌شود)')) return;
+    run('adminResetCounter', [PASS], function () { loadData(); });
+  }
+
+  function tab(t) {
+    $('tabS').classList.toggle('on', t === 'S');
+    $('tabT').classList.toggle('on', t === 'T');
+    $('tabP').classList.toggle('on', t === 'P');
+    ['S', 'T', 'P'].forEach(function (k) { if (k === t) show('list' + k); else hide('list' + k); });
+  }
+</script>
+</body>
+</html>
