@@ -38,7 +38,7 @@ var DEFAULT_SITE = {
   ],
   contact: {
     intro: 'پیشنهاد، ایده یا آمادگی همکاری دارید؟ خوشحال می‌شویم از شما بشنویم.',
-    phone: '', eitaa: '@halghevasl_semnan', bale: '', email: '', address: 'سمنان', hours: ''
+    phone: '', eitaa: 'halghevaslsemnan', aparat: 'halghevaslsemnan', bale: '', email: '', address: 'سمنان', hours: ''
   },
   footer: 'حلقه وصل · سمنان'
 };
@@ -51,7 +51,7 @@ function fa(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳
 function chrome(active) {
   var links = [['/', 'خانه', 'home'], ['/#plans', 'طرح‌ها', 'plans'], ['/about.html', 'درباره ما', 'about'], ['/contact.html', 'تماس با ما', 'contact']];
   var nav = links.map(function (l) { return '<a href="' + l[0] + '"' + (l[2] === active ? ' aria-current="page"' : '') + '>' + l[1] + '</a>'; }).join('') +
-    '<a class="login" href="/admin.html">ورود مدیران</a>';
+    '<a class="login" href="/admin.html">' + (session() ? 'پنل مدیریت' : 'ورود مدیران') + '</a>';
   var h = document.getElementById('top');
   if (h) {
     h.className = 'top';
@@ -61,7 +61,24 @@ function chrome(active) {
     b.onclick = function () { var o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); };
   }
   var f = document.getElementById('foot');
-  if (f) f.innerHTML = '<div class="wrap"><span id="footText"></span><nav><a href="/about.html">درباره ما</a><a href="/contact.html">تماس با ما</a><a href="/admin.html">ورود مدیران</a></nav></div>';
+  if (f) f.innerHTML = '<div class="wrap"><span id="footText"></span><nav><a href="https://eitaa.com/halghevaslsemnan" target="_blank" rel="noopener">کانال ایتا</a><a href="https://www.aparat.com/halghevaslsemnan" target="_blank" rel="noopener">آپارات</a><a href="/about.html">درباره ما</a><a href="/contact.html">تماس با ما</a></nav></div>';
+}
+// ---------- نشست مدیر (مشترک همهٔ صفحه‌ها و طرح‌ها) ----------
+var PLAN_ADMIN = { az: '/az-admin.html', parcham: '/gharar-parcham/?page=admin' };
+function session() { try { return JSON.parse(localStorage.getItem('hv_me') || 'null'); } catch (e) { return null; } }
+function canDo(perm) { var m = session(); return !!(m && (m.super || (m.perms || []).indexOf(perm) > -1)); }
+// ورود خودکار به پنل طرح‌ها با اطلاعاتی که مدیر کل ذخیره کرده
+function planAuth() {
+  var cred; try { cred = JSON.parse(localStorage.getItem('hv_cred') || 'null'); } catch (e) {}
+  if (!cred || !canDo('parcham')) return Promise.resolve();
+  return fetch(PLAN_APIS.parcham, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'adminLogin', args: [cred.u, cred.p, true] }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (j && j.ok && j.data && j.data.token) { try { localStorage.setItem('parcham-admin-v17', j.data.token); } catch (e) {} } })
+    .catch(function () {});
+}
+function openPlanAdmin(key) {
+  var w = window.open('about:blank', '_blank');
+  planAuth().then(function () { if (w) w.location = PLAN_ADMIN[key]; else location.href = PLAN_ADMIN[key]; });
 }
 function planLink(p) { return '/plan.html?id=' + encodeURIComponent(p.id || ''); }
 

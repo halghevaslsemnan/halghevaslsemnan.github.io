@@ -49,7 +49,8 @@ function render(site) {
   var rows = [];
   var id = function (v) { return String(v || '').replace(/^@/, ''); };
   if (c.phone) rows.push(['تلفن', '<a href="tel:' + esc(c.phone.replace(/[^\d+]/g, '')) + '" dir="ltr">' + esc(c.phone) + '</a>']);
-  if (c.eitaa) rows.push(['ایتا', '<a href="https://eitaa.com/' + esc(id(c.eitaa)) + '" target="_blank" dir="ltr">@' + esc(id(c.eitaa)) + '</a>']);
+  if (c.eitaa) rows.push(['کانال ایتا', '<a href="https://eitaa.com/' + esc(id(c.eitaa)) + '" target="_blank" dir="ltr">eitaa.com/' + esc(id(c.eitaa)) + '</a>']);
+  if (c.aparat) rows.push(['آپارات', '<a href="https://www.aparat.com/' + esc(id(c.aparat)) + '" target="_blank" dir="ltr">aparat.com/' + esc(id(c.aparat)) + '</a>']);
   if (c.bale) rows.push(['بله', '<a href="https://ble.ir/' + esc(id(c.bale)) + '" target="_blank" dir="ltr">@' + esc(id(c.bale)) + '</a>']);
   if (c.email) rows.push(['ایمیل', '<a href="mailto:' + esc(c.email) + '" dir="ltr">' + esc(c.email) + '</a>']);
   if (c.address) rows.push(['نشانی', esc(c.address)]);

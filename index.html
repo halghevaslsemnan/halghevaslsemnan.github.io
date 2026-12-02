@@ -64,7 +64,8 @@ function render(site) {
       '<div><h3>' + esc(p.title) + '</h3>' + (p.tag ? '<span class="state' + (on ? '' : ' soon') + '">' + esc(p.tag) + '</span>' : '') +
       '<p class="short">' + esc(p.desc || '') + '</p></div>' +
       '<div class="acts">' + (on ? '<a class="btn tile" href="' + esc(p.url) + '" target="_blank" rel="noopener">ورود به طرح ↗</a>' : '') +
-      '<a class="btn line" href="' + planLink(p) + '">دربارهٔ طرح</a></div></article>';
+      '<a class="btn line" href="' + planLink(p) + '">دربارهٔ طرح</a>' +
+      (p.live && PLAN_ADMIN[p.live] && canDo(p.live) ? '<button class="btn dark" onclick="openPlanAdmin(\'' + p.live + '\')">مدیریت طرح ↗</button>' : '') + '</div></article>';
   }).join('');
 }
 loadSite(render);

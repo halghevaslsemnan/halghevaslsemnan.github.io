@@ -53,7 +53,7 @@
       <button data-t="texts" data-perm="texts">متن‌های سایت</button>
       <button data-t="plans" data-perm="plans">طرح‌ها</button>
       <button data-t="contact" data-perm="contact">اطلاعات تماس</button>
-      <button data-t="users" data-perm="super">کاربران و دسترسی‌ها</button>
+      <button data-t="users" data-perm="manage">ادمین‌ها و دسترسی‌ها</button>
       <button data-t="settings">حساب من</button>
     </div>
 
@@ -103,7 +103,8 @@
       <label>متن بالای صفحهٔ تماس</label><textarea id="c_intro" style="min-height:80px"></textarea>
       <div class="row2">
         <div><label>تلفن</label><input id="c_phone" dir="ltr"></div>
-        <div><label>آیدی ایتا</label><input id="c_eitaa" dir="ltr"></div>
+        <div><label>آیدی کانال ایتا</label><input id="c_eitaa" dir="ltr"></div>
+        <div><label>آیدی کانال آپارات</label><input id="c_aparat" dir="ltr"></div>
         <div><label>آیدی بله</label><input id="c_bale" dir="ltr"></div>
         <div><label>ایمیل</label><input id="c_email" dir="ltr"></div>
       </div>
@@ -114,20 +115,10 @@
 
     <div class="pane" id="p-users">
       <div class="box">
-        <h3>کاربران پنل</h3>
-        <p class="hint">مدیر کل به همهٔ بخش‌ها دسترسی دارد. برای بقیه، بخش‌هایی را که می‌توانند ببینند تیک بزنید.</p>
+        <h3>ادمین‌ها</h3>
+        <p class="hint">برای هر ادمین بخش‌هایی را که می‌تواند ببیند تیک بزنید. حسابی که غیرفعال شود، دیگر نمی‌تواند وارد شود.</p>
         <div id="userList">در حال بارگذاری...</div>
-        <button class="btn ghost" id="addUser" style="color:var(--brown);margin-top:8px">+ تعریف کاربر جدید</button>
-      </div>
-      <div class="box" style="margin-top:16px;max-width:560px">
-        <h3>ورود خودکار به پنل طرح‌ها</h3>
-        <p class="hint">پنل هر طرح ورود جداگانه دارد. اطلاعات ورودش را یک بار اینجا بنویسید تا هر کاربری که به آن بخش دسترسی دارد، پنل برایش خودکار باز شود.</p>
-        <label>رمز پنل «از شما آموختم»</label><input id="kAz" type="password" autocomplete="off">
-        <div class="row2">
-          <div><label>نام کاربری پنل «قرار پرچم»</label><input id="kPu" dir="ltr" autocomplete="off"></div>
-          <div><label>رمز پنل «قرار پرچم»</label><input id="kPp" type="password" autocomplete="off"></div>
-        </div>
-        <div id="kerr" class="err"></div><button class="btn dark" id="kbtn">ذخیره</button>
+        <button class="btn ghost" id="addUser" style="color:var(--brown);margin-top:8px">+ تعریف ادمین جدید</button>
       </div>
     </div>
 
@@ -148,12 +139,12 @@ var PASS = null, ME = null, SITE = null, KEYS = {};
 var PERM_NAMES = { az: 'از شما آموختم', parcham: 'قرار پرچم', msgs: 'پیام‌ها', texts: 'متن‌های سایت', plans: 'طرح‌ها', contact: 'اطلاعات تماس' };
 try { PASS = JSON.parse(localStorage.getItem('hv_cred') || 'null'); } catch (e) {}
 
-function can(p) { return ME && (ME.super || (p !== 'super' && ME.perms.indexOf(p) > -1)); }
+function can(p) { if (!ME) return false; if (ME.super) return true; if (p === 'manage') return (ME.manage || []).length > 0; return p !== 'super' && ME.perms.indexOf(p) > -1; }
 function lines(v) { return String(v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
 function pairs(v) { return lines(v).map(function (l) { var i = l.indexOf('|'); return i < 0 ? { t: l, d: '' } : { t: l.slice(0, i).trim(), d: l.slice(i + 1).trim() }; }); }
 function unpairs(a) { return (a || []).map(function (x) { return x.t + (x.d ? ' | ' + x.d : ''); }).join('\n'); }
 function when(s) { try { return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tehran' }).format(new Date(s)); } catch (e) { return s; } }
-function logout() { try { localStorage.removeItem('hv_cred'); localStorage.removeItem('adm'); localStorage.removeItem('parcham-admin-v17'); } catch (x) {} location.href = '/admin.html'; }
+function logout() { try { localStorage.removeItem('hv_me'); localStorage.removeItem('hv_cred'); localStorage.removeItem('adm'); localStorage.removeItem('parcham-admin-v17'); } catch (x) {} location.href = '/admin.html'; }
 function fail(x) { if (/اشتباه|غیرفعال/.test(x.message)) { logout(); return; } alert(x.message); }
 
 $('lf').onsubmit = function (e) {
@@ -166,7 +157,7 @@ $('out').onclick = function (e) { e.preventDefault(); logout(); };
 if (PASS && apiReady()) api('adminLogin', PASS).then(start).catch(function (x) { if (/اشتباه|غیرفعال/.test(x.message)) logout(); else $('lerr').textContent = x.message; });
 
 function start(me) {
-  ME = me;
+  ME = me; try { localStorage.setItem('hv_me', JSON.stringify(me)); } catch (e) {}
   $('login').hidden = true; $('panel').hidden = false; $('out').hidden = false;
   $('meLine').textContent = 'نام کاربری: ' + me.u + ' · ' + (me.super ? 'مدیر کل' : 'دسترسی: ' + me.perms.map(function (x) { return PERM_NAMES[x]; }).join('، '));
   var first = null;
@@ -178,8 +169,8 @@ function start(me) {
     SITE = merge(DEFAULT_SITE, s); SITE.contact = merge(DEFAULT_SITE.contact, SITE.contact); fill();
   }).catch(fail);
   if (can('msgs')) loadMsgs();
-  if (can('super')) loadUsers();
-  api('adminGetKeys', PASS).then(function (k) { KEYS = k || {}; }).catch(function () {}).then(function () { first.click(); });
+  if (can('manage')) loadUsers();
+  planAuth().then(function () { first.click(); });
 }
 
 /* ---------- تب‌ها ---------- */
@@ -195,28 +186,12 @@ document.querySelectorAll('.tabs button').forEach(function (b) {
 });
 $('saveBar').hidden = true;
 
-function openAz() {
-  var f = $('azFrame'), m = $('azNoKey');
-  if (!KEYS.az) {
-    f.hidden = true; m.hidden = false;
-    m.textContent = can('super') ? 'پنل نوبت‌ها هنوز وصل نشده است. در تب «کاربران و دسترسی‌ها»، بخش «ورود خودکار به پنل طرح‌ها»، رمز پنل از شما آموختم را یک بار ذخیره کنید.' : 'پنل نوبت‌ها هنوز وصل نشده است. از مدیر کل بخواهید آن را در تنظیمات وصل کند.';
-    return;
-  }
-  try { localStorage.setItem('adm', KEYS.az); } catch (e) {}
-  m.hidden = true; f.hidden = false; f.src = '/az-admin.html';
-}
-function openParcham() {
-  var f = $('pcFrame'), k = KEYS.parcham, url = '/gharar-parcham/?page=admin';
-  if (!k || !k.u) { f.src = url; return; }
-  fetch(PLAN_APIS.parcham, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'adminLogin', args: [k.u, k.p, true] }) })
-    .then(function (r) { return r.json(); })
-    .then(function (j) { if (j && j.ok && j.data && j.data.token) { try { localStorage.setItem('parcham-admin-v17', j.data.token); } catch (e) {} } })
-    .catch(function () {}).then(function () { f.src = url; });
-}
+function openAz() { $('azFrame').src = '/az-admin.html'; }
+function openParcham() { planAuth().then(function () { $('pcFrame').src = PLAN_ADMIN.parcham; }); }
 
 /* ---------- متن‌ها، طرح‌ها، تماس ---------- */
 var TXT = ['notice', 'heroTitle', 'heroSub', 'heroText', 'vision', 'visionText', 'doTitle', 'footer'];
-var CON = ['intro', 'phone', 'eitaa', 'bale', 'email', 'address', 'hours'];
+var CON = ['intro', 'phone', 'eitaa', 'aparat', 'bale', 'email', 'address', 'hours'];
 function fill() {
   TXT.forEach(function (k) { $(k).value = SITE[k] || ''; });
   $('fields').value = (SITE.fields || []).join('\n');
@@ -289,55 +264,53 @@ function loadMsgs() {
 /* ---------- کاربران ---------- */
 function loadUsers() {
   api('adminListUsers', PASS).then(drawUsers).catch(fail);
-  api('adminGetKeys', PASS).then(function (k) { $('kAz').value = k.az || ''; if (k.parcham) { $('kPu').value = k.parcham.u || ''; $('kPp').value = k.parcham.p || ''; } }).catch(function () {});
 }
 function userCard(x, isNew) {
   var d = document.createElement('div'); d.className = 'pl';
-  var self = x.u === ME.u;
+  var self = x.u === ME.u, mine = ME.super ? Object.keys(PERM_NAMES) : (ME.manage || []);
+  var locked = !isNew && !self && x.full === false;   // کاربری که بخش‌های دیگری هم دارد
+  var boxes = function (attr, list) {
+    return mine.map(function (k) { return '<label class="chk"><input type="checkbox" ' + attr + '="' + k + '"' + ((list || []).indexOf(k) > -1 ? ' checked' : '') + (self && !ME.super ? ' disabled' : '') + '> ' + PERM_NAMES[k] + '</label>'; }).join('');
+  };
   d.innerHTML =
     '<div class="row2"><div><label>نام کاربری (انگلیسی)</label><input data-f="u" dir="ltr"' + (isNew ? '' : ' disabled') + '></div>' +
     '<div><label>نام نمایشی</label><input data-f="name"></div></div>' +
-    '<label>' + (isNew ? 'رمز' : 'رمز جدید (خالی = بدون تغییر)') + '</label><input data-f="p" type="text" dir="ltr" autocomplete="off">' +
-    '<label>دسترسی‌ها</label><div class="chks">' +
-    '<label class="chk"><input type="checkbox" data-super' + (self ? ' disabled' : '') + '> مدیر کل (همهٔ بخش‌ها + مدیریت کاربران)</label>' +
-    Object.keys(PERM_NAMES).map(function (k) { return '<label class="chk"><input type="checkbox" data-p="' + k + '"> ' + PERM_NAMES[k] + '</label>'; }).join('') +
-    '</div><label class="chk" style="margin-top:8px"><input type="checkbox" data-active' + (self ? ' disabled' : '') + '> حساب فعال است</label>' +
-    '<div class="bar" style="margin-top:10px"><button class="sm" data-a="save" style="background:var(--brown);color:#fff">ذخیره</button>' +
-    (isNew || self ? '' : '<button class="sm del" data-a="del">حذف کاربر</button>') + '</div><div class="err"></div>';
+    (locked ? '' : '<label>' + (isNew ? 'رمز' : 'رمز جدید (خالی = بدون تغییر)') + '</label><input data-f="p" type="text" dir="ltr" autocomplete="off">') +
+    (ME.super ? '<label class="chk" style="margin-top:10px"><input type="checkbox" data-super' + (self ? ' disabled' : '') + (x.super ? ' checked' : '') + '> مدیر کل (همهٔ بخش‌ها و همهٔ ادمین‌ها)</label>' : '') +
+    '<div class="nsup"><label>دسترسی به بخش‌ها</label><div class="chks">' + boxes('data-p', x.perms) + '</div>' +
+    '<label>می‌تواند برای این بخش‌ها ادمین تعریف کند</label><div class="chks">' + boxes('data-m', x.manage) + '</div></div>' +
+    (self ? '' : '<label class="chk" style="margin-top:8px"><input type="checkbox" data-active' + (x.active !== false ? ' checked' : '') + (locked ? ' disabled' : '') + '> حساب فعال است</label>') +
+    '<div class="bar" style="margin-top:10px"><button class="sm" data-a="save" style="background:var(--brown);color:#fff">' + (isNew ? 'ساختن ادمین' : 'ذخیره') + '</button>' +
+    (isNew || self || locked ? '' : '<button class="sm del" data-a="del">حذف ادمین</button>') + '</div><div class="err"></div>';
   d.querySelector('[data-f=u]').value = x.u || '';
   d.querySelector('[data-f=name]').value = x.name || '';
-  d.querySelector('[data-super]').checked = !!x.super;
-  d.querySelector('[data-active]').checked = x.active !== false;
-  d.querySelectorAll('[data-p]').forEach(function (c) { c.checked = (x.perms || []).indexOf(c.dataset.p) > -1; });
-  var sync = function () { var sup = d.querySelector('[data-super]').checked; d.querySelectorAll('[data-p]').forEach(function (c) { c.disabled = sup; }); };
-  d.querySelector('[data-super]').onchange = sync; sync();
+  var sup = d.querySelector('[data-super]'), sync = function () { d.querySelector('.nsup').hidden = !!(sup && sup.checked); };
+  if (sup) sup.onchange = sync; sync();
   var err = d.querySelector('.err');
   d.querySelector('[data-a=save]').onclick = function () {
     err.textContent = '';
+    var pw = d.querySelector('[data-f=p]'), act = d.querySelector('[data-active]');
     var data = {
       u: d.querySelector('[data-f=u]').value.trim().toLowerCase(), name: d.querySelector('[data-f=name]').value.trim(),
-      p: d.querySelector('[data-f=p]').value, super: d.querySelector('[data-super]').checked, active: d.querySelector('[data-active]').checked,
-      perms: [].map.call(d.querySelectorAll('[data-p]:checked'), function (c) { return c.dataset.p; }), isNew: isNew
+      p: pw ? pw.value : '', super: !!(sup && sup.checked), active: act ? act.checked : true,
+      perms: [].map.call(d.querySelectorAll('[data-p]:checked'), function (c) { return c.dataset.p; }),
+      manage: [].map.call(d.querySelectorAll('[data-m]:checked'), function (c) { return c.dataset.m; }), isNew: isNew
     };
+    if (self && !ME.super) { data.perms = ME.perms; data.manage = ME.manage; }
     api('adminSaveUser', PASS, data).then(function () {
       if (self && data.p) { PASS.p = data.p; try { localStorage.setItem('hv_cred', JSON.stringify(PASS)); } catch (e) {} }
       loadUsers();
     }).catch(function (x) { err.textContent = x.message; });
   };
   var del = d.querySelector('[data-a=del]');
-  if (del) del.onclick = function () { if (confirm('کاربر «' + x.u + '» حذف شود؟')) api('adminDeleteUser', PASS, x.u).then(loadUsers).catch(fail); };
+  if (del) del.onclick = function () { if (confirm('ادمین «' + x.u + '» حذف شود؟')) api('adminDeleteUser', PASS, x.u).then(loadUsers).catch(fail); };
   return d;
 }
 function drawUsers(list) {
   var box = $('userList'); box.innerHTML = '';
   list.sort(function (a, b) { return (b.super - a.super) || a.u.localeCompare(b.u); }).forEach(function (x) { box.appendChild(userCard(x, false)); });
 }
-$('addUser').onclick = function () { var c = userCard({ active: true, perms: [] }, true); $('userList').appendChild(c); c.querySelector('[data-f=u]').focus(); };
-$('kbtn').onclick = function () {
-  $('kerr').textContent = '';
-  var k = { az: $('kAz').value, parcham: { u: $('kPu').value.trim(), p: $('kPp').value } };
-  api('adminSetKeys', PASS, k).then(function () { KEYS = k; $('kerr').textContent = 'ذخیره شد.'; loaded = {}; }).catch(fail);
-};
+$('addUser').onclick = function () { var c = userCard({ active: true, perms: (ME.super ? [] : ME.manage.slice()), manage: [] }, true); $('userList').appendChild(c); c.querySelector('[data-f=u]').focus(); };
 
 /* ---------- حساب من ---------- */
 $('pbtn').onclick = function () {

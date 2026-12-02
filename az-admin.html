@@ -211,7 +211,7 @@
   </div>
 </div>
 
-<script src="guard.js"></script>
+<script src="/guard.js" data-perm="az"></script>
 <meta name="robots" content="noindex">
 <script>
 var API_URL = 'https://script.google.com/macros/s/AKfycbz8zLQvs6c29FmelQy9R9kz6EqBnG0mKYCCTrNgQV87kremyoz83VbRbtF4MIYbupo/exec';
@@ -253,7 +253,7 @@ window.google = { script: { get run() {
   function run(fn, args, ok, fail) {
     var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) {
       var m = (e && e.message) || 'خطا';
-      if (m.indexOf('رمز') > -1) { logout(); }
+      if (m.indexOf('وارد شوید') > -1) { document.body.innerHTML = '<div style="max-width:520px;margin:60px auto;padding:24px;border-radius:16px;background:#ffffff14;color:#fff;font-family:Vazirmatn,sans-serif;text-align:center;line-height:2">' + m.replace(/</g, '&lt;') + '<br><a href="/admin.html" target="_top" style="color:#5fe0d0">بازگشت به پنل حلقه وصل</a></div>'; return; }
       (fail || alertErr)(m);
     });
     r[fn].apply(r, args);
@@ -261,8 +261,8 @@ window.google = { script: { get run() {
   function alertErr(m) { $('wErr').textContent = m; }
 
   // ورود
-  try { PASS = localStorage.getItem('adm') || ''; } catch (e) {}
-  if (PASS) { hide('loginBox'); show('panel'); loadData(); }
+  try { PASS = localStorage.getItem('hv_cred') || ''; } catch (e) {}
+  if (PASS) { hide('loginBox'); show('panel'); loadData(); } else { location.replace('/admin.html'); }
 
   function login() {
     var p = $('pass').value;
@@ -275,8 +275,7 @@ window.google = { script: { get run() {
   }
   function logout() {
     PASS = '';
-    try { localStorage.removeItem('adm'); } catch (e) {}
-    hide('panel'); show('loginBox');
+    location.href = (window.top !== window ? '/admin.html' : '/admin.html');
   }
 
   // دریافت دیتا
