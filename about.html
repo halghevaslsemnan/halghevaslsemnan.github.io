@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درباره ما | حلقه وصل سمنان</title>
+<meta name="theme-color" content="#261d15">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&family=Vazirmatn:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="top"></header>
+<div id="notice" class="notice" hidden></div>
+
+<section class="pagehead"><div class="wrap">
+  <h1>درباره ما</h1>
+  <p id="heroText"></p>
+</div></section>
+
+<main class="wrap">
+  <section class="sec">
+    <h2>چشم‌انداز</h2>
+    <div class="vision" style="grid-template-columns:1fr"><q id="vision" class="nast"></q><p id="visionText"></p></div>
+  </section>
+  <section class="sec">
+    <h2 id="doTitle">چه می‌کنیم؟</h2>
+    <div id="does" class="grid2"></div>
+  </section>
+  <section class="sec">
+    <h2>عرصه‌های کار</h2>
+    <div id="fields" class="chips"></div>
+  </section>
+  <section class="sec">
+    <h2>اصول ما</h2>
+    <ul id="values" class="principles"></ul>
+  </section>
+  <section class="sec"><div class="btns"><a class="btn dark" href="/#plans">دیدن طرح‌ها</a><a class="btn line" href="/contact.html" style="color:var(--walnut)">با ما تماس بگیرید</a></div></section>
+</main>
+
+<footer id="foot"></footer>
+
+<script src="/app.js"></script>
+<script>
+chrome('about');
+function render(site) {
+  renderChrome(site);
+  $('heroText').textContent = site.heroText;
+  $('vision').textContent = site.vision;
+  $('visionText').textContent = site.visionText;
+  $('doTitle').textContent = site.doTitle || 'چه می‌کنیم؟';
+  $('does').innerHTML = (site.does || []).map(function (x) { return '<div><b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p></div>'; }).join('');
+  $('fields').innerHTML = (site.fields || []).map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('');
+  $('values').innerHTML = (site.values || []).map(function (x) { return '<li><b>' + esc(x.t) + '.</b> ' + esc(x.d) + '</li>'; }).join('');
+}
+loadSite(render);
+</script>
+</body>
+</html>

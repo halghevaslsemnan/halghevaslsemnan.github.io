@@ -4,61 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حلقه وصل سمنان</title>
-<meta name="theme-color" content="#2f251b">
+<meta name="theme-color" content="#261d15">
 <meta name="description" content="حلقه وصل؛ پیوند ظرفیت‌های مردمی فرهنگی و اجتماعی استان سمنان. قرار پرچم، از شما آموختم و طرح‌های دیگر.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="حلقه وصل سمنان">
 <meta property="og:description" content="پیوند ظرفیت‌های مردمی فرهنگی و اجتماعی استان سمنان">
 <meta property="og:image" content="https://halghevaslsemnan.github.io/logo.png">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&family=Vazirmatn:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="./"><img src="logo.png" alt=""><b>حلقه وصل</b></a>
-  <nav><a class="on" href="./">خانه</a><a href="#plans">طرح‌ها</a><a href="#about">درباره ما</a><a href="contact.html">تماس با ما</a><a href="admin.html">ورود</a></nav>
-</div></header>
+<header id="top"></header>
 <div id="notice" class="notice" hidden></div>
 
 <section class="hero"><div class="wrap">
-  <img class="seal" src="logo.png" alt="نشان حلقه وصل">
   <div>
     <h1 id="heroTitle" class="nast">حلقه وصل</h1>
-    <div id="heroSub" class="sub"></div>
+    <p id="heroSub" class="lead"></p>
     <p id="heroText"></p>
-    <div class="btns"><a class="btn" href="#plans">دیدن طرح‌ها</a><a class="btn ghost" href="contact.html">با ما در تماس باشید</a></div>
+    <div class="btns"><a class="btn" href="#plans">طرح‌ها را ببینید</a><a class="btn line" href="/about.html">ما که هستیم؟</a></div>
   </div>
+  <img class="seal" src="/logo.png" alt="نشان حلقه وصل">
 </div></section>
 
 <main class="wrap">
-  <section class="blk" id="plans">
-    <div class="head"><h2>طرح‌ها</h2><span class="orn"></span><p>روی هر طرح بزنید تا وارد صفحهٔ آن شوید.</p></div>
+  <section class="sec" id="plans">
+    <h2>طرح‌ها</h2>
+    <p class="sub">هر طرح سایت خودش را دارد. با «ورود به طرح» سایتش در صفحهٔ تازه باز می‌شود.</p>
     <div id="planList" class="plans"></div>
   </section>
 
-  <section class="blk" id="about">
-    <div class="head"><h2>چشم‌انداز</h2><span class="orn"></span></div>
-    <div class="vision"><q id="vision" class="nast"></q><p id="visionText"></p><div id="fields" class="chips"></div></div>
-  </section>
-
-  <section class="blk">
-    <div class="head"><h2 id="doTitle">چه می‌کنیم؟</h2><span class="orn"></span></div>
-    <div id="does" class="cards"></div>
-  </section>
-
-  <section class="blk">
-    <div class="head"><h2>اصول ما</h2><span class="orn"></span></div>
-    <div id="values" class="cards"></div>
+  <section class="sec">
+    <div class="vision">
+      <q id="vision" class="nast"></q>
+      <div><p id="visionText"></p><a class="btn" href="/about.html">بیشتر دربارهٔ ما</a></div>
+    </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span id="footText"></span><a href="contact.html">تماس با ما</a></div></footer>
+<footer id="foot"></footer>
 
-<script src="app.js"></script>
+<script src="/app.js"></script>
 <script>
+chrome('home');
 function render(site) {
   renderChrome(site);
   $('heroTitle').textContent = site.heroTitle;
@@ -66,30 +57,15 @@ function render(site) {
   $('heroText').textContent = site.heroText;
   $('vision').textContent = site.vision;
   $('visionText').textContent = site.visionText;
-  $('doTitle').textContent = site.doTitle || 'چه می‌کنیم؟';
-  $('fields').innerHTML = (site.fields || []).map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('');
-  var cards = function (list, num) {
-    return (list || []).map(function (x, i) {
-      return '<div class="c">' + (num ? '<span class="n">' + fa(i + 1) + '</span>' : '') + '<b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p></div>';
-    }).join('');
-  };
-  $('does').innerHTML = cards(site.does, false);
-  $('values').innerHTML = cards(site.values, true);
-
-  var box = $('planList'); box.innerHTML = '';
-  (site.plans || []).filter(function (p) { return p.status !== 'hidden'; }).forEach(function (p) {
+  $('planList').innerHTML = (site.plans || []).filter(function (p) { return p.status !== 'hidden'; }).map(function (p) {
     var on = p.status === 'live' && p.url;
-    var el = document.createElement(on ? 'a' : 'div');
-    el.className = 'plan' + (on ? '' : ' off');
-    if (on) el.href = p.url;
-    el.innerHTML =
-      '<div class="pic">' + (p.logo ? '<img src="' + esc(p.logo) + '" alt="" loading="lazy">' : '<span class="ph nast">' + esc((p.title || '؟').charAt(0)) + '</span>') +
-      (p.tag ? '<span class="tag' + (on ? '' : ' soon') + '">' + esc(p.tag) + '</span>' : '') + '</div>' +
-      '<div class="body"><h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p><div class="live"></div>' +
-      '<span class="go">' + (on ? 'ورود ←' : 'به‌زودی') + '</span></div>';
-    box.appendChild(el);
-    if (p.live && LIVE[p.live]) LIVE[p.live](el.querySelector('.live'));
-  });
+    return '<article class="plan' + (on ? '' : ' off') + '">' +
+      '<a class="tileimg" href="' + planLink(p) + '" tabindex="-1" aria-hidden="true">' + (p.logo ? '<img src="' + esc(p.logo) + '" alt="" loading="lazy">' : '<span class="ph nast">' + esc((p.title || '؟').charAt(0)) + '</span>') + '</a>' +
+      '<div><h3>' + esc(p.title) + '</h3>' + (p.tag ? '<span class="state' + (on ? '' : ' soon') + '">' + esc(p.tag) + '</span>' : '') +
+      '<p class="short">' + esc(p.desc || '') + '</p></div>' +
+      '<div class="acts">' + (on ? '<a class="btn tile" href="' + esc(p.url) + '" target="_blank" rel="noopener">ورود به طرح ↗</a>' : '') +
+      '<a class="btn line" href="' + planLink(p) + '">دربارهٔ طرح</a></div></article>';
+  }).join('');
 }
 loadSite(render);
 </script>

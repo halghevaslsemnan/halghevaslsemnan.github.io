@@ -29,9 +29,12 @@ var DEFAULT_SITE = {
     { t: 'احترام به استقلال', d: 'از مجموعه‌های مردمی حمایت می‌کنیم، بی‌آنکه هویت و استقلالشان را بگیریم.' }
   ],
   plans: [
-    { id: 'parcham', title: 'قرار پرچم', desc: 'پرچمداران خیابان؛ نوبت پرچمداری خود را ثبت کنید و پرچم ایران را برافراشته نگه داریم.', url: '/gharar-parcham/', logo: '/gharar-parcham/logo.webp', status: 'live', tag: 'در حال اجرا', live: 'parcham', adminUrl: '/gharar-parcham/?page=admin' },
-    { id: 'az', title: 'از شما آموختم', desc: 'جایگاه شنیدن صدای مردم؛ هر هفته یک پرسش و یک تریبون آزاد برای گفت‌وگو.', url: '/az-shoma-amookhtam/', logo: '/az-shoma-amookhtam/logo.png', status: 'live', tag: 'چهارشنبه‌شب‌ها', live: 'az', adminUrl: '/az-shoma-amookhtam/admin.html' },
-    { id: 'aval', title: 'اول تو بگو', desc: 'بازی گفت‌وگومحور برای نوجوانان مدارس.', url: '', logo: '', status: 'soon', tag: 'به‌زودی', live: '', adminUrl: '' }
+    { id: 'parcham', title: 'قرار پرچم', desc: 'پرچمداران خیابان؛ نوبت پرچمداری خود را ثبت کنید و پرچم ایران را برافراشته نگه داریم.',
+      about: 'قرار پرچم دعوتی است به همهٔ مردم سمنان تا هر کس سهمی در برافراشته ماندن پرچم ایران در خیابان‌های شهر داشته باشد. در سایت طرح، روز و ساعتی را که برایتان مناسب است انتخاب می‌کنید و در نوبت خودتان پرچمدار خیابان می‌شوید. هر پرچمداری در جدول افتخار طرح ثبت می‌شود.', url: '/gharar-parcham/', logo: '/gharar-parcham/logo.webp', status: 'live', tag: 'در حال اجرا', live: 'parcham', adminUrl: '/gharar-parcham/?page=admin' },
+    { id: 'az', title: 'از شما آموختم', desc: 'جایگاه شنیدن صدای مردم؛ هر هفته یک پرسش و یک تریبون آزاد برای گفت‌وگو.',
+      about: 'از شما آموختم تریبونی آزاد برای شنیدن صدای مردم است. هر هفته یک پرسش دربارهٔ شهر و زندگی‌مان مطرح می‌شود و هر کس بخواهد، چند دقیقه پشت تریبون نظرش را می‌گوید. برای گرفتن نوبت صحبت، در سایت طرح ثبت‌نام کنید یا در محل برنامه به میز مسئول مراجعه کنید. حرف‌ها شنیده و پیگیری می‌شود.', url: '/az-shoma-amookhtam/', logo: '/az-shoma-amookhtam/logo.png', status: 'live', tag: 'دوشنبه‌شب‌ها', live: 'az', adminUrl: '/az-shoma-amookhtam/admin.html' },
+    { id: 'aval', title: 'اول تو بگو', desc: 'بازی گفت‌وگومحور برای نوجوانان مدارس.',
+      about: 'اول تو بگو یک بازی گفت‌وگومحور برای نوجوانان مدارس است که در حال طراحی است. به‌زودی خبرهایش را همین‌جا می‌گذاریم.', url: '', logo: '', status: 'soon', tag: 'به‌زودی', live: '', adminUrl: '' }
   ],
   contact: {
     intro: 'پیشنهاد، ایده یا آمادگی همکاری دارید؟ خوشحال می‌شویم از شما بشنویم.',
@@ -43,6 +46,24 @@ var DEFAULT_SITE = {
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function fa(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+
+// سربرگ و پانویس مشترک همهٔ صفحه‌ها (لوگوی ثابت حلقه وصل)
+function chrome(active) {
+  var links = [['/', 'خانه', 'home'], ['/#plans', 'طرح‌ها', 'plans'], ['/about.html', 'درباره ما', 'about'], ['/contact.html', 'تماس با ما', 'contact']];
+  var nav = links.map(function (l) { return '<a href="' + l[0] + '"' + (l[2] === active ? ' aria-current="page"' : '') + '>' + l[1] + '</a>'; }).join('') +
+    '<a class="login" href="/admin.html">ورود مدیران</a>';
+  var h = document.getElementById('top');
+  if (h) {
+    h.className = 'top';
+    h.innerHTML = '<div class="wrap"><a class="brand" href="/"><img src="/logo.png" alt=""><b>حلقه وصل</b></a>' +
+      '<button class="menuBtn" aria-expanded="false" aria-controls="nav">منو</button><nav id="nav">' + nav + '</nav></div>';
+    var b = h.querySelector('.menuBtn'), n = h.querySelector('nav');
+    b.onclick = function () { var o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); };
+  }
+  var f = document.getElementById('foot');
+  if (f) f.innerHTML = '<div class="wrap"><span id="footText"></span><nav><a href="/about.html">درباره ما</a><a href="/contact.html">تماس با ما</a><a href="/admin.html">ورود مدیران</a></nav></div>';
+}
+function planLink(p) { return '/plan.html?id=' + encodeURIComponent(p.id || ''); }
 
 function apiReady() { return API_URL.indexOf('script.google.com') > -1; }
 function api(fn) {
@@ -83,19 +104,19 @@ var LIVE = {
   az: function (box) {
     planCall('az', 'getStatus', ['']).then(function (s) {
       if (!s || s.__error || !s.question) return;
-      box.innerHTML = '<div class="meta">پرسش این هفته' +
-        '<span class="st ' + (s.open ? 'open' : 'closed') + '">' + (s.open ? 'ثبت‌نام باز است' : 'ثبت‌نام بسته است') + '</span></div>' +
-        '<div class="q">' + esc(s.question) + '</div>' +
-        '<div class="meta">' + esc([s.dateText, s.timeText, s.location].filter(Boolean).join(' · ')) + '</div>';
+      box.innerHTML = '<h2>پرسش این هفته <span class="st ' + (s.open ? 'open' : 'closed') + '">' + (s.open ? 'ثبت‌نام باز است' : 'ثبت‌نام بسته است') + '</span></h2>' +
+        '<div class="q">' + esc(s.question) + '</div><div class="facts">' +
+        [s.dateText, s.timeText, s.location].filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
+      box.hidden = false;
     }).catch(function () {});
   },
   parcham: function (box) {
     planCall('parcham', 'config').then(function (j) {
       var t = j && j.ok && j.data && j.data.texts; if (!t) return;
-      var line = String(t.intro || '').split(/\n+/).map(function (x) { return x.trim(); })
-        .filter(function (x) { return x && !/^«?\s*(به نام|بسم)/.test(x); })[0] || '';
-      if (line.length > 150) line = line.slice(0, 150) + '…';
-      box.innerHTML = '<div class="q">' + esc(t.title || 'قرار پرچم') + '</div>' + (line ? '<div class="meta">' + esc(line) + '</div>' : '');
+      var paras = String(t.intro || '').split(/\n+/).map(function (x) { return x.trim(); })
+        .filter(function (x) { return x && !/^«?\s*(به نام|بسم)/.test(x); }).slice(0, 3);
+      box.innerHTML = '<h2>' + esc(t.title || 'قرار پرچم') + '</h2><div class="prose">' + paras.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>';
+      box.hidden = false;
     }).catch(function () {});
   }
 };
