@@ -28,6 +28,21 @@
 .msg p{margin:6px 0;white-space:pre-wrap}
 .chks{display:flex;flex-wrap:wrap;gap:6px 18px}.chk{display:flex;align-items:center;gap:6px;font-weight:500;margin:4px 0}.chk input{width:auto}
 .links a{display:inline-block;margin:4px 0 4px 10px;font-weight:700;color:var(--brown-3)}
+
+/* حالت تمرکز: پنل طرح تمام صفحه را می‌گیرد */
+#focusBar{display:none}
+body.focus .top,body.focus .tabs,body.focus #saveBar{display:none!important}
+body.focus #focusBar{display:flex;position:fixed;top:0;inset-inline:0;height:46px;z-index:40;align-items:center;gap:8px;padding:0 12px;background:var(--walnut-d);color:#f3eadb;box-shadow:0 2px 8px #0005}
+#focusBar img{width:30px;height:30px;object-fit:contain}
+#focusBar b{color:var(--saffron-l);font-size:16px;margin-inline-end:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#focusBar button,#focusBar a{font:inherit;font-size:14px;font-weight:600;color:#f3eadb;background:#ffffff14;border:1px solid #ffffff26;border-radius:10px;padding:4px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+#focusBar button:hover,#focusBar a:hover{background:#ffffff26}
+#focusBar .back{background:var(--saffron);color:var(--walnut-d);border-color:transparent}
+body.focus .pane.on .box{border:0;padding:0;background:none}
+body.focus .pane.on .box > :not(iframe){display:none}
+body.focus .pane.on iframe{position:fixed;top:46px;left:0;right:0;bottom:0;width:100%!important;height:calc(100vh - 46px)!important;margin:0!important;border:0!important;border-radius:0!important;z-index:30}
+body.focus{overflow:hidden}
+@media(max-width:620px){#focusBar .opt{display:none}}
 </style>
 </head>
 <body>
@@ -36,6 +51,15 @@
   <nav><a href="./" target="_blank">دیدن سایت</a><a href="#" id="out" hidden>خروج</a></nav>
 </div></header>
 
+<div id="focusBar">
+  <img src="/logo.png" alt="">
+  <b id="fTitle"></b>
+  <button class="back" id="fBack">بازگشت به پنل</button>
+  <a class="opt" id="fPoster" href="/poster.html" target="_blank">پوستر</a>
+  <a class="opt" id="fTimer" href="/timer.html" target="_blank">تایمر ⏱</a>
+  <button class="opt" id="fFull">تمام‌صفحه ⛶</button>
+  <button class="opt" id="fNew">تب جدید ↗</button>
+</div>
 <main class="wrap">
   <section id="login" class="blk" style="max-width:420px;margin:auto">
     <div class="box">
@@ -180,6 +204,7 @@ document.querySelectorAll('.tabs button').forEach(function (b) {
     document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
     document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + b.dataset.t); });
     $('saveBar').hidden = !/texts|plans|contact/.test(b.dataset.t);
+    focusMode(b.dataset.t === 'tools' ? 'az' : b.dataset.t === 'parcham' ? 'parcham' : '');
     if (b.dataset.t === 'tools' && !loaded.az) { loaded.az = 1; openAz(); }
     if (b.dataset.t === 'parcham' && !loaded.pc) { loaded.pc = 1; openParcham(); }
   };
@@ -321,6 +346,27 @@ $('pbtn').onclick = function () {
     PASS.p = a; try { localStorage.setItem('hv_cred', JSON.stringify(PASS)); } catch (e) {} $('np').value = $('np2').value = ''; $('perr').textContent = 'رمز تغییر کرد.';
   }).catch(fail);
 };
+
+/* ---------- حالت تمرکز ---------- */
+var FOCUS = '', lastTab = null;
+function focusMode(key) {
+  FOCUS = key;
+  document.body.classList.toggle('focus', !!key);
+  if (!key) return;
+  $('fTitle').textContent = key === 'az' ? 'از شما آموختم' : 'قرار پرچم';
+  $('fPoster').hidden = $('fTimer').hidden = key !== 'az';
+}
+$('fBack').onclick = function () {
+  if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  var other = [].filter.call(document.querySelectorAll('.tabs button'), function (b) { return !b.hidden && !/tools|parcham/.test(b.dataset.t); })[0];
+  if (other) other.click(); else focusMode('');
+};
+$('fFull').onclick = function () {
+  if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  else document.documentElement.requestFullscreen().catch(function () {});
+};
+document.addEventListener('fullscreenchange', function () { $('fFull').textContent = document.fullscreenElement ? 'خروج از تمام‌صفحه' : 'تمام‌صفحه ⛶'; });
+$('fNew').onclick = function () { openPlanAdmin(FOCUS); };
 </script>
 </body>
 </html>
