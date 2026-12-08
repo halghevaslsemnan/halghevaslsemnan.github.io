@@ -72,7 +72,15 @@
     .tabs button.on { background: var(--gold); color: #04262a; }
     .tabs button:not(.on) { background: var(--card2); color: var(--text); border: 1px solid var(--line); }
     @media (max-width: 480px) { .stats { grid-template-columns: repeat(2, 1fr); } .grid2 { grid-template-columns: 1fr; } }
-  </style>
+  
+.gd{position:fixed;inset:0;z-index:100;background:#020a18d9;display:grid;place-items:center;padding:16px}
+.gdc{width:min(440px,100%);background:#0f2546;color:#eaf4f7;border:1px solid #2b4a74;border-radius:22px;padding:24px 22px 18px;text-align:center;box-shadow:0 20px 60px #000a}
+.gdc .ic{font-size:44px;line-height:1.2}.gdc h3{margin:8px 0 6px;font-size:20px}
+.gdc p{margin:0;line-height:2;font-size:15px;color:#b9d3dd;min-height:110px}
+.gdd{display:flex;gap:6px;justify-content:center;margin:14px 0 12px}.gdd i{width:8px;height:8px;border-radius:50%;background:#2b4a74}.gdd i.on{background:#3fd6e8;width:22px;border-radius:8px}
+.gdr{display:flex;gap:8px;justify-content:center}.gdr button{min-width:96px;width:auto}
+.gdr .gh{background:transparent;color:#b9d3dd;border:1px solid #2b4a74}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -89,17 +97,17 @@
 
   <div id="panel" class="hidden">
     <details class="card help" id="helpBox">
-      <summary>📘 راهنمای پنل (برای باز شدن بزنید)</summary>
+      <summary>📘 راهنمای کامل پنل (برای باز شدن بزنید)</summary>
+      <p><button type="button" onclick="azGuide()" style="width:auto">▶ راهنمای گام‌به‌گام</button></p>
 
       <h4>این پنل برای چیست؟</h4>
       <p>ثبت نوبت افرادی که حضوری مراجعه می‌کنند، دیدن لیست همه‌ی ثبت‌نام‌ها (آنلاین و حضوری)، ویرایش نوبت‌ها و تنظیم اطلاعات برنامه‌ی هر هفته.</p>
 
       <h4>کارهای اول هر هفته</h4>
       <ul>
-        <li>در بخش «اطلاعات برنامه این هفته» پرسش جدید را بنویسید و تاریخ، زمان و مکان را بررسی کنید، سپس «ذخیره» بزنید.</li>
-        <li>لازم نیست کاری برای شروع هفته انجام دهید: از پنجشنبه، سامانه خودکار سراغ چهارشنبه‌ی بعد می‌رود و کدها از A-1 شروع می‌شوند. دیتای هفته‌های قبل پاک نمی‌شود.</li>
-        <li>اگر «تاریخ» را دستی نوشته‌اید، آن را برای هفته‌ی جدید عوض کنید یا خالی بگذارید تا خودکار نوشته شود.</li>
-        <li>اگر نوبتی را حذف کنید، کد آن آزاد می‌شود و به نفر بعدی که ثبت‌نام کند داده می‌شود.</li>
+        <li>در بخش «اطلاعات برنامه این هفته» پرسش جدید را بنویسید و «ذخیره» بزنید. تاریخ و ساعت خودکار است.</li>
+        <li>برنامه هر هفته دوشنبه ساعت ۲۰:۰۰ است. سه‌شنبه ساعت ۲ بامداد، سامانه خودکار سراغ دوشنبه‌ی بعد می‌رود و کدها از A-1 شروع می‌شوند. دیتای هفته‌های قبل پاک نمی‌شود.</li>
+                <li>اگر نوبتی را حذف کنید، کد آن آزاد می‌شود و به نفر بعدی که ثبت‌نام کند داده می‌شود.</li>
         <li>اگر ثبت‌نام آنلاین بسته است، «باز کردن ثبت‌نام آنلاین» را بزنید.</li>
       </ul>
 
@@ -136,14 +144,14 @@
       <label class="f">پرسش این هفته</label>
       <textarea id="setQuestion" maxlength="500"></textarea>
       <div class="grid2">
-        <div><label class="f">تاریخ</label><input id="setDate" maxlength="100" placeholder="مثلاً: چهارشنبه ۱۳ آبان ۱۴۰۵"></div>
-        <div><label class="f">زمان</label><input id="setTime" maxlength="100" placeholder="مثلاً: ساعت ۲۰:۰۰"></div>
+        <div><label class="f">تاریخ</label><input id="setDate" maxlength="100" readonly title="خودکار: دوشنبهٔ پیش رو"></div>
+        <div><label class="f">زمان</label><input id="setTime" maxlength="100" readonly title="ثابت: ساعت ۲۰:۰۰"></div>
       </div>
       <label class="f">مکان</label>
       <input id="setLoc" maxlength="200">
       <button class="full" onclick="saveSettings()">ذخیره اطلاعات برنامه</button>
       <div id="setMsg" class="error"></div>
-      <div class="hint">هر چه اینجا بنویسید، دقیقاً همان در صفحه‌ی ثبت‌نام مردم و روی عکس کد هویتی نمایش داده می‌شود. اگر «تاریخ» را خالی بگذارید، تاریخ چهارشنبه‌ی پیش رو خودکار نوشته می‌شود.</div>
+      <div class="hint">هر چه اینجا بنویسید، دقیقاً همان در صفحه‌ی ثبت‌نام مردم و روی عکس کد هویتی نمایش داده می‌شود. تاریخ (دوشنبهٔ پیش رو) و ساعت (۲۰:۰۰) خودکار است و نیازی به تغییر ندارد.</div>
     </div>
 
     <div class="card">
@@ -301,7 +309,7 @@ window.google = { script: { get run() {
     var st = d.settings || {};
     if (!SETTINGS_LOADED) {
       $('setQuestion').value = st.QUESTION || '';
-      $('setDate').value = st.DATE_TEXT || '';
+      $('setDate').value = 'خودکار: ' + faDate(d.eventDate);
       $('setTime').value = st.TIME_TEXT || '';
       $('setLoc').value = st.LOCATION || '';
       SETTINGS_LOADED = true;
@@ -420,7 +428,7 @@ window.google = { script: { get run() {
     var m = $('setMsg');
     m.style.color = ''; m.textContent = '';
     run('adminSaveSettings', [PASS, {
-      QUESTION: $('setQuestion').value, DATE_TEXT: $('setDate').value,
+      QUESTION: $('setQuestion').value, DATE_TEXT: '',
       TIME_TEXT: $('setTime').value, LOCATION: $('setLoc').value
     }], function () {
       m.style.color = 'var(--ok)'; m.textContent = 'ذخیره شد. صفحه‌ی مردم از همین حالا اطلاعات جدید را نشان می‌دهد.';
@@ -453,6 +461,32 @@ window.google = { script: { get run() {
     $('tabP').classList.toggle('on', t === 'P');
     ['S', 'T', 'P'].forEach(function (k) { if (k === t) show('list' + k); else hide('list' + k); });
   }
+</script>
+
+<script>
+function azGuide(){
+  var steps=[
+    ['📝','اول هر هفته','در «اطلاعات برنامه این هفته» پرسش هفته را بنویسید و «ذخیره» را بزنید. تاریخ (دوشنبهٔ پیش رو) و ساعت ۲۰:۰۰ خودکار است و سه‌شنبه ساعت ۲ بامداد خودش به هفتهٔ بعد می‌رود.'],
+    ['🔓','باز و بسته کردن ثبت‌نام','با دکمهٔ باز/بستن ثبت‌نام آنلاین، ثبت‌نام از سایت را کنترل کنید. ظرفیت نوبت اصلی و سقف کل را هم همین‌جا تنظیم کنید؛ بعد از پر شدن ظرفیت اصلی، نفرات بعدی «رزرو» می‌شوند.'],
+    ['🎟','ثبت نوبت حضوری','برای کسی که حضوری آمده، در «ثبت نوبت حضوری» جنسیت را انتخاب کنید (بقیه اختیاری است) و ثبت کنید. کد بزرگ را روی کارت بنویسید و به او بدهید.'],
+    ['🎤','شب برنامه','فهرست نوبت‌ها به ترتیب است و خودکار به‌روز می‌شود. بعد از صحبت هر نفر «✓ صحبت کرد» و اگر نبود «غایب» را بزنید. برای جابه‌جایی، در «ویرایش» عدد ترتیب را عوض کنید.'],
+    ['📺','پوستر و تایمر','در پنل حلقه وصل، تب «از شما آموختم»: «پوستر» را روی وال نمایش دهید تا مردم QR را اسکن کنند، و «تایمر» ۴ دقیقه و ۳۰ ثانیه‌ای را برای هر سخنران با کلید Space شروع کنید. هر دو دکمهٔ تمام‌صفحه دارند.'],
+    ['✉️','متن‌ها و پیشنهادها','متن‌ها و صداهای ارسالی و پیشنهاد پرسش‌ها پایین همین صفحه می‌آیند. برای دیدن هفته‌های قبل، تاریخ را از فهرست کشویی عوض کنید.']
+  ];
+  var i=0,w=document.createElement('div');w.className='gd';w.innerHTML='<div class="gdc"></div>';document.body.appendChild(w);
+  var c=w.firstChild;function close(){w.remove()}
+  w.onclick=function(e){if(e.target===w)close()};
+  function draw(){
+    var s=steps[i];c.innerHTML='<div class="ic"></div><h3></h3><p></p><div class="gdd"></div><div class="gdr"></div>';
+    c.querySelector('.ic').textContent=s[0];c.querySelector('h3').textContent=s[1];c.querySelector('p').textContent=s[2];
+    var d=c.querySelector('.gdd');steps.forEach(function(_,k){var x=document.createElement('i');if(k===i)x.className='on';d.appendChild(x)});
+    var r=c.querySelector('.gdr');
+    if(i>0){var b=document.createElement('button');b.className='gh';b.textContent='قبلی';b.onclick=function(){i--;draw()};r.appendChild(b)}
+    var n=document.createElement('button');n.textContent=i===steps.length-1?'متوجه شدم':'بعدی';n.onclick=function(){if(i===steps.length-1)close();else{i++;draw()}};r.appendChild(n);
+  }
+  draw();
+}
+(function(){try{if(!localStorage.getItem('az-admin-guide')){localStorage.setItem('az-admin-guide','1');setTimeout(azGuide,800)}}catch(e){}})();
 </script>
 </body>
 </html>
