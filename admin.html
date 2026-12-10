@@ -111,7 +111,11 @@ body.focus{overflow:hidden}
       <label>متن معرفی</label><textarea id="heroText"></textarea>
       <label>جملهٔ چشم‌انداز</label><input id="vision">
       <label>توضیح چشم‌انداز</label><textarea id="visionText"></textarea>
-      <label>عرصه‌ها</label><textarea id="fields" style="min-height:90px"></textarea><p class="hint">هر عرصه در یک خط.</p>
+      <label>متن «چطور کار می‌کنیم؟»</label><textarea id="howIntro"></textarea>
+      <label>راه‌های کار</label><textarea id="ways"></textarea><p class="hint">هر راه در یک خط، به شکل: عنوان | توضیح</p>
+      <label>گام‌های هر برنامه</label><textarea id="steps"></textarea><p class="hint">هر گام در یک خط، به شکل: عنوان | توضیح (به همین ترتیب شماره می‌خورند)</p>
+      <label>متن معرفی حلقه‌های تخصصی</label><textarea id="networksIntro"></textarea>
+      <label>حلقه‌های تخصصی</label><textarea id="networks" style="min-height:220px"></textarea><p class="hint">هر حلقه در یک خط، به شکل: نام | توضیح کوتاه</p>
       <label>عنوان بخش «چه می‌کنیم؟»</label><input id="doTitle">
       <label>کارها</label><textarea id="does"></textarea><p class="hint">هر کار در یک خط، به شکل: عنوان | توضیح</p>
       <label>اصول ما</label><textarea id="values" style="min-height:180px"></textarea><p class="hint">هر اصل در یک خط، به شکل: عنوان | توضیح</p>
@@ -219,7 +223,8 @@ var TXT = ['notice', 'heroTitle', 'heroSub', 'heroText', 'vision', 'visionText',
 var CON = ['intro', 'phone', 'eitaa', 'aparat', 'bale', 'email', 'address', 'hours'];
 function fill() {
   TXT.forEach(function (k) { $(k).value = SITE[k] || ''; });
-  $('fields').value = (SITE.fields || []).join('\n');
+  $('howIntro').value = SITE.howIntro || ''; $('networksIntro').value = SITE.networksIntro || '';
+  $('ways').value = unpairs(SITE.ways); $('steps').value = unpairs(SITE.steps); $('networks').value = unpairs(SITE.networks);
   $('does').value = unpairs(SITE.does); $('values').value = unpairs(SITE.values);
   CON.forEach(function (k) { $('c_' + k).value = SITE.contact[k] || ''; });
   drawPlans();
@@ -255,7 +260,8 @@ function drawPlans() {
 $('addPlan').onclick = function () { SITE.plans.push({ id: 'p' + Date.now(), title: 'طرح جدید', status: 'soon', tag: 'به‌زودی' }); drawPlans(); };
 $('saveBtn').onclick = function () {
   TXT.forEach(function (k) { SITE[k] = $(k).value.trim(); });
-  SITE.fields = lines($('fields').value); SITE.does = pairs($('does').value); SITE.values = pairs($('values').value);
+  SITE.howIntro = $('howIntro').value.trim(); SITE.networksIntro = $('networksIntro').value.trim();
+  SITE.ways = pairs($('ways').value); SITE.steps = pairs($('steps').value); SITE.networks = pairs($('networks').value); SITE.does = pairs($('does').value); SITE.values = pairs($('values').value);
   CON.forEach(function (k) { SITE.contact[k] = $('c_' + k).value.trim(); });
   var b = this; b.disabled = true; $('saveMsg').textContent = 'در حال ذخیره...';
   api('adminSaveSite', PASS, SITE).then(function () {
