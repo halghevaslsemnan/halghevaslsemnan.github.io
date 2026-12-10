@@ -44,7 +44,7 @@ function render(site) {
   if (!p) { $('pTitle').textContent = 'این طرح پیدا نشد'; $('pAbout').innerHTML = '<p>شاید نشانی را اشتباه وارد کرده‌اید. از فهرست طرح‌ها یکی را انتخاب کنید.</p>'; return; }
   document.title = p.title + ' | حلقه وصل سمنان';
   var on = p.status === 'live' && p.url;
-  $('pLogo').innerHTML = p.logo ? '<img src="' + esc(p.logo) + '" alt="">' : '<span class="nast" style="font-size:56px;color:var(--saffron-l)">' + esc(p.title.charAt(0)) + '</span>';
+  $('pLogo').innerHTML = p.logo ? '<img src="' + esc(p.logo) + '" alt="">' : '<span style="font-size:52px;font-weight:800;color:var(--saffron-l)">' + esc(p.title.charAt(0)) + '</span>';
   $('pTitle').textContent = p.title;
   $('pDesc').textContent = p.desc || '';
   $('pActs').innerHTML = on ? '<a class="btn" href="' + esc(p.url) + '" target="_blank" rel="noopener">ورود به سایت طرح ↗</a>' : '<span class="btn line" style="cursor:default">به‌زودی</span>';
