@@ -94,12 +94,18 @@ svg{display:block}
 .go .tag{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--green);background:#e9f2ec;border-radius:99px;padding:0 10px}
 .go .chev{color:var(--gold-d)}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0 0}
-.support{display:flex;align-items:center;gap:12px;margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--deep);box-shadow:var(--shadow)}
-.support .si{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
-.support .si svg{width:22px;height:22px}
-.support b{display:block;font-size:15px}
-.support small{display:block;color:var(--muted);font-size:13px}
-.support .id{margin-inline-start:auto;font-weight:900;color:var(--red);direction:ltr}
+.support{position:relative;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;margin-top:20px;padding:14px 16px;border-radius:18px;text-decoration:none;color:var(--deep);
+ background:linear-gradient(135deg,#fffdf8 0%,#fbf3e2 100%);border:1.5px solid var(--gold-l);box-shadow:var(--shadow);overflow:hidden;transition:transform .15s,border-color .15s}
+.support::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:linear-gradient(#ff7634,#e85d1c)}
+.support:hover{border-color:#ff7634;transform:translateY(-1px)}
+.support .si{width:56px;height:56px;border-radius:16px;overflow:hidden;box-shadow:0 6px 14px -6px rgba(232,93,28,.6)}
+.support .si img{width:100%;height:100%;display:block}
+.support b{display:block;font-size:16px;font-weight:900;line-height:1.5}
+.support small{display:block;color:var(--muted);font-size:13px;line-height:1.6}
+.support .id{display:inline-block;margin-top:2px;font-weight:700;font-size:13.5px;color:#d9581b;direction:ltr;unicode-bidi:isolate}
+.support .cta{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 16px;border-radius:12px;background:#ff7634;color:#fff;font-weight:900;font-size:14px;white-space:nowrap}
+.support .cta svg{width:16px;height:16px}
+@media(max-width:380px){.support{grid-template-columns:48px 1fr}.support .si{width:48px;height:48px}.support .cta{grid-column:1/-1;justify-content:center}}
 .foot a{color:var(--green)}
 
 /* ---------- صفحه‌های داخلی ---------- */
@@ -384,8 +390,10 @@ function topBar() {
 function secHead(h, p) { return '<div class="sec"><h2>' + esc(h) + '</h2>' + ORN + (p ? '<p>' + esc(p) + '</p>' : '') + '</div>'; }
 function supportBox() {
   var id = String(C().support || 'sh_taher').replace(/^@/, '');
-  return '<a class="support" href="https://eitaa.com/' + encodeURIComponent(id) + '" target="_blank" rel="noopener"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></span>' +
-    '<span><b>پشتیبانی در ایتا</b><small>سؤال یا هماهنگی تحویل اقلام</small></span><span class="id">@' + esc(id) + '</span></a>';
+  return '<a class="support" href="https://eitaa.com/' + encodeURIComponent(id) + '" target="_blank" rel="noopener" aria-label="پشتیبانی در ایتا: @' + esc(id) + '">' +
+    '<span class="si"><img src="/eitaa.webp" alt="" width="56" height="56" loading="lazy"></span>' +
+    '<span><b>پشتیبانی در ایتا</b><small>سؤال، هماهنگی تحویل اقلام یا ارسال رسید</small><span class="id">@' + esc(id) + '</span></span>' +
+    '<span class="cta">پیام بدهید<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>';
 }
 function bindMe() { var b = $('meEdit'); if (b) b.onclick = function () { profile(null); }; }
 
