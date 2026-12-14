@@ -163,6 +163,7 @@ body.focus{overflow:hidden}
         <label>یادداشت بخش اقلام (پیشنهاد واریز مبلغ)</label><textarea id="bt-itemsNote"></textarea>
         <label>متن بخش عرصه‌ها</label><textarea id="bt-fieldsIntro"></textarea>
         <label>متن تشکر پایانی</label><textarea id="bt-thanks"></textarea>
+        <label>آیدی پشتیبانی ایتا</label><input id="bt-support" dir="ltr" placeholder="sh_taher">
         <button class="btn dark" id="bSaveTexts" style="margin-top:12px">ذخیرهٔ متن‌ها</button>
       </div>
     </div></div>
@@ -348,7 +349,7 @@ $('saveBtn').onclick = function () {
 
 /* ---------- بانوان مبعوث ---------- */
 var BV = { people: [], pledges: [], state: null }, BFILTER = 'all', BVIEW = 'people';
-var BV_TEXT = ['title', 'intro', 'holder', 'card', 'sheba', 'moneyText', 'itemsTitle', 'itemsGuide', 'itemsNote', 'fieldsIntro', 'thanks'];
+var BV_TEXT = ['title', 'intro', 'holder', 'card', 'sheba', 'moneyText', 'itemsTitle', 'itemsGuide', 'itemsNote', 'fieldsIntro', 'thanks', 'support'];
 function loadBanovan() {
   api('adminBv', PASS).then(function (d) { BV = d; fillBvTexts(); drawBanovan(); }).catch(fail);
 }

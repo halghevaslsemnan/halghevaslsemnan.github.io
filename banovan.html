@@ -94,6 +94,12 @@ svg{display:block}
 .go .tag{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--green);background:#e9f2ec;border-radius:99px;padding:0 10px}
 .go .chev{color:var(--gold-d)}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0 0}
+.support{display:flex;align-items:center;gap:12px;margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--deep);box-shadow:var(--shadow)}
+.support .si{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.support .si svg{width:22px;height:22px}
+.support b{display:block;font-size:15px}
+.support small{display:block;color:var(--muted);font-size:13px}
+.support .id{margin-inline-start:auto;font-weight:900;color:var(--red);direction:ltr}
 .foot a{color:var(--green)}
 
 /* ---------- صفحه‌های داخلی ---------- */
@@ -133,6 +139,16 @@ svg{display:block}
 .it.on{border-color:var(--red);box-shadow:0 0 0 3px rgba(179,38,42,.1)}
 .it.full{opacity:.65}
 .it .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.it .grow{flex:1;min-width:0}
+.iic{flex:none;width:46px;height:46px;border-radius:14px;background:#f4ecd6;border:1.5px solid var(--gold-l);display:grid;place-items:center;color:var(--green)}
+.iic svg{width:28px;height:28px}
+@media(max-width:560px){
+ .it .row{flex-wrap:wrap;row-gap:10px}
+ .it .sw{width:100%;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:10px}
+ .it .sw .u{margin:0;font-size:13px}
+ .it .sw .u::before{content:"تعداد به "}
+}
+.it.on .iic{background:#fbe9e9;border-color:#e9b3b5}
 .it .nm{font-weight:900;color:var(--deep);font-size:16px;line-height:1.5}
 .it .nums{font-size:13px;color:var(--muted);line-height:1.6;margin-top:3px;display:flex;flex-wrap:wrap;gap:0 12px}
 .it .nums span{white-space:nowrap}
@@ -242,7 +258,7 @@ label small{font-weight:400;color:var(--muted)}
 <script>
 var API_URL = 'https://script.google.com/macros/s/AKfycbwbNCuXnyqKQECVikgn_THmzUqxG7VKLB4EobEAL53DZB5skCHYxCDZs6Y9jX8RY4Qi/exec';
 var FIELDS = [{"t": "جهاد فکری", "s": "ایجاد و تکثیر گروه‌های فکر و اندیشه", "b": ["تقویت عقلانیت دینی و انقلابی از طریق سیرهای مطالعاتی", "انتقال گفتمان الگوی سوم زن؛ زن مسلمان انقلابی مبارز در سه ساحت فردی، خانوادگی و اجتماعی", "ایجاد و تکثیر پاتوق‌ها و مواکب گفت‌وگو در میدان‌ها برای تبیین اندیشهٔ رهبری", "تقویت هویت خردمندانه برای خودباوری و دشمن‌شناسی"]}, {"t": "جهاد تبیین", "s": "روایت، هنر و رسانه", "b": ["تبیین پیام‌های رهبری", "روایت فتوحات و پیشرفت", "روایت الگوی زن مسلمان انقلابی مبارز", "روایت شهدای زن، با تأکید بر شهدای خانوادهٔ رهبر شهید و شهدای میناب", "روایت ایستادگی و حماسه‌سرایی: شعرخوانی، موسیقی، مداحی، سرود، تئاتر، رجزخوانی، پرده‌خوانی و...", "روایت مواسات و کمک‌های مؤمنانه", "روایت حضور و نقش‌آفرینی مردم در میدان", "افشای طرح‌ها و نقشه‌های دشمن", "روایت افول آمریکا و اسرائیل", "روشنگری دربارهٔ شبهات"]}, {"t": "جهاد تربیت نسل و تحکیم خانواده", "s": "لشکر حق در برابر لشکر باطل", "b": ["حمایت از ازدواج آسان", "حمایت از راهکارهای تحکیم بنیان خانواده", "حمایت از فرزندآوری", "تربیت کودک و نوجوان آگاه، مسئول و متعهد"]}, {"t": "جهاد حمایت از اقتصاد مقاومتی", "s": "تولید، مصرف و بازار ایرانی", "b": ["مشارکت و سرمایه‌گذاری خرد در تولید محصولات ایرانی (نوشت‌افزار، اسباب‌بازی و...)", "مدیریت اقتصاد خانواده و صرفه‌جویی در مصرف", "تولید و ترویج محصولات خانگی", "برپایی بازارچهٔ تولیدات خانگی در میدان‌ها، هیئت‌ها و...", "معرفی و روایت کالای ایرانی در خانه، میدان، مدرسه و...", "راه‌اندازی تعاونی در مجموعه‌های مردمی، هیئت‌ها و محله‌ها", "معرفی و تحریم کالاهای صهیونیستی در خانه، میدان، مدرسه و..."]}, {"t": "جهاد معنوی در زیست‌بوم تربیتی", "s": "ترویج روایت الهی در تبیین صحنه و تصحیح نگرش", "b": ["ایجاد و تکثیر روضه‌های خانگی", "ایجاد و تکثیر خانه‌های قرآنی", "برگزاری اعتکاف‌های دختران و بانوان", "برگزاری هیئت‌های دختران و بانوان", "دعا و توسل در میدان‌ها: سورهٔ فتح، دعای توسل، دعای چهاردهم صحیفهٔ سجادیه، نماز استغاثه و...", "ایجاد و تکثیر مهدیه‌های خانگی"]}, {"t": "جهاد خدمت و کمک مؤمنانه", "s": "هر ایرانی، یک خدمت", "b": ["حمایت از جبههٔ مقاومت", "تکریم مستمر خانوادهٔ شهدا، ایثارگران و آسیب‌دیدگان جنگ", "آمادگی برای بحران‌ها با آموزش کمک‌های اولیه", "هر ایرانی یک خدمت: به میدان، محله، مسجد، همسایه، مدرسه، اقوام و...", "شناسایی متخصصان محله و فعال کردنشان در مسجد و گروه‌های جهادی برای حل مسائل"]}, {"t": "جهاد دعوت به یاری جبههٔ حق", "s": "دعوت و پیوند", "b": ["دعوت دختران و بانوان مستعد", "معرفی عرصه‌های نبرد بانوان", "اتصال به ظرفیت‌های فعال"]}];
-var DEFAULT_STATE = {"conf": {"title": "بانوان مبعوث، پیشران خط مقدم", "intro": "سه راه برای همراهی داریم. یکی را انتخاب کنید؛ هر کدام فقط یک دقیقه وقت می‌گیرد.", "holder": "جبهه مردمی فرهنگی اجتماعی انقلاب اسلامی استان سمنان", "card": "5892107046924885", "sheba": "IR510150000003120090272312", "moneyText": "هر مبلغی که در توان دارید به این کارت یا شماره شبا واریز کنید. با زدن دکمهٔ «کپی»، شماره کپی می‌شود و می‌توانید آن را در برنامهٔ بانکی بچسبانید.", "itemsTitle": "مواسات بانوان فعال استان سمنان", "itemsGuide": "جلوی هر کالایی که می‌توانید تأمین کنید، تعداد را با دکمه‌های + و − مشخص کنید.|برای هر کالا نوشته‌ایم چقدر لازم است، چقدر تأمین شده و چقدر مانده.|در پایین صفحه «ثبت بانی‌شدن» را بزنید. بعد برای هماهنگی تحویل با شما تماس می‌گیریم.", "itemsNote": "اگر برایتان راحت‌تر است، مبلغ مورد نظرتان را به شماره کارت یا شبای ما واریز کنید تا خرید را خودمان انجام دهیم.", "fieldsIntro": "یک یا چند عرصه را که دوست دارید در آن فعالیت کنید انتخاب کنید و «تأیید» را بزنید.", "thanks": "خدا قبول کند. به‌زودی برای هماهنگی با شما تماس می‌گیریم.", "items": [{"id": "i1", "n": "آب معدنی کوچک", "u": "بطری", "need": 10000, "base": 0, "got": 0}, {"id": "i2", "n": "خشکبار", "u": "کیلو", "need": 100, "base": 0, "got": 0}, {"id": "i3", "n": "پماد گزیدگی", "u": "عدد", "need": 1000, "base": 0, "got": 0}, {"id": "i4", "n": "پشه‌بند یک‌نفره رنگ خاکی", "u": "عدد", "need": 1000, "base": 0, "got": 0}, {"id": "i5", "n": "برنج", "u": "کیلو", "need": 2000, "base": 0, "got": 0}, {"id": "i6", "n": "روغن جامد پنج‌کیلویی", "u": "حلب", "need": 500, "base": 0, "got": 0}, {"id": "i7", "n": "روغن سرخ‌کردنی ۹۰۰ گرمی", "u": "بطری", "need": 1000, "base": 0, "got": 0}, {"id": "i8", "n": "رب گوجه", "u": "قوطی", "need": 250, "base": 0, "got": 0}, {"id": "i9", "n": "شکر", "u": "کیلو", "need": 400, "base": 0, "got": 0}, {"id": "i10", "n": "سویا یک‌کیلویی", "u": "بسته", "need": 1000, "base": 0, "got": 0}, {"id": "i11", "n": "لپه", "u": "کیلو", "need": 150, "base": 0, "got": 0}, {"id": "i12", "n": "لوبیا قرمز", "u": "کیلو", "need": 100, "base": 0, "got": 0}, {"id": "i13", "n": "عدس", "u": "کیلو", "need": 300, "base": 0, "got": 0}, {"id": "i14", "n": "کلمن آب", "u": "عدد", "need": 100, "base": 0, "got": 0}, {"id": "i15", "n": "ماکارونی", "u": "بسته", "need": 500, "base": 0, "got": 0}, {"id": "i16", "n": "زیرانداز حصیری یک‌نفره", "u": "عدد", "need": 1000, "base": 0, "got": 0}, {"id": "i17", "n": "قهوه و نسکافه (برای بیدار ماندن)", "u": "بسته", "need": 0, "base": 0, "got": 0}, {"id": "i18", "n": "پتو", "u": "عدد", "need": 2000, "base": 0, "got": 0}, {"id": "i19", "n": "لباس گرم", "u": "دست", "need": 1000, "base": 0, "got": 0}, {"id": "i20", "n": "دستکش", "u": "جفت", "need": 1000, "base": 0, "got": 0}]}, "recent": [], "fields": ["جهاد فکری", "جهاد تبیین", "جهاد تربیت نسل و تحکیم خانواده", "جهاد حمایت از اقتصاد مقاومتی", "جهاد معنوی در زیست‌بوم تربیتی", "جهاد خدمت و کمک مؤمنانه", "جهاد دعوت به یاری جبههٔ حق"], "donors": 0};
+var DEFAULT_STATE = {"conf": {"title": "بانوان مبعوث، پیشران خط مقدم", "intro": "سه راه برای همراهی داریم. یکی را انتخاب کنید؛ هر کدام فقط یک دقیقه وقت می‌گیرد.", "holder": "جبهه مردمی فرهنگی اجتماعی انقلاب اسلامی استان سمنان", "card": "5892107046924885", "sheba": "IR510150000003120090272312", "moneyText": "هر مبلغی که در توان دارید به این کارت یا شماره شبا واریز کنید. با زدن دکمهٔ «کپی»، شماره کپی می‌شود و می‌توانید آن را در برنامهٔ بانکی بچسبانید.", "itemsTitle": "مواسات بانوان فعال استان سمنان", "itemsGuide": "جلوی هر کالایی که می‌توانید تأمین کنید، تعداد را با دکمه‌های + و − مشخص کنید.|برای هر کالا نوشته‌ایم چقدر لازم است، چقدر تأمین شده و چقدر مانده.|در پایین صفحه «ثبت بانی‌شدن» را بزنید. بعد برای هماهنگی تحویل با شما تماس می‌گیریم.", "itemsNote": "اگر برایتان راحت‌تر است، مبلغ مورد نظرتان را به شماره کارت یا شبای ما واریز کنید تا خرید را خودمان انجام دهیم.", "fieldsIntro": "یک یا چند عرصه را که دوست دارید در آن فعالیت کنید انتخاب کنید و «تأیید» را بزنید.", "thanks": "خدا قبول کند. به‌زودی برای هماهنگی با شما تماس می‌گیریم.", "support": "sh_taher", "items": [{"id": "i1", "n": "آب معدنی کوچک", "u": "بطری", "need": 10000, "base": 0, "got": 0}, {"id": "i2", "n": "خشکبار", "u": "کیلو", "need": 100, "base": 0, "got": 0}, {"id": "i3", "n": "پماد گزیدگی", "u": "عدد", "need": 1000, "base": 0, "got": 0}, {"id": "i4", "n": "پشه‌بند یک‌نفره رنگ خاکی", "u": "عدد", "need": 1000, "base": 0, "got": 0}, {"id": "i5", "n": "برنج", "u": "کیلو", "need": 2000, "base": 0, "got": 0}, {"id": "i6", "n": "روغن جامد پنج‌کیلویی", "u": "حلب", "need": 500, "base": 0, "got": 0}, {"id": "i7", "n": "روغن سرخ‌کردنی ۹۰۰ گرمی", "u": "بطری", "need": 1000, "base": 0, "got": 0}, {"id": "i8", "n": "رب گوجه", "u": "قوطی", "need": 250, "base": 0, "got": 0}, {"id": "i9", "n": "شکر", "u": "کیلو", "need": 400, "base": 0, "got": 0}, {"id": "i10", "n": "سویا یک‌کیلویی", "u": "بسته", "need": 1000, "base": 0, "got": 0}, {"id": "i11", "n": "لپه", "u": "کیلو", "need": 150, "base": 0, "got": 0}, {"id": "i12", "n": "لوبیا قرمز", "u": "کیلو", "need": 100, "base": 0, "got": 0}, {"id": "i13", "n": "عدس", "u": "کیلو", "need": 300, "base": 0, "got": 0}, {"id": "i14", "n": "کلمن آب", "u": "عدد", "need": 100, "base": 0, "got": 0}, {"id": "i15", "n": "ماکارونی", "u": "بسته", "need": 500, "base": 0, "got": 0}, {"id": "i16", "n": "زیرانداز حصیری یک‌نفره", "u": "عدد", "need": 1000, "base": 0, "got": 0}, {"id": "i17", "n": "قهوه و نسکافه (برای بیدار ماندن)", "u": "بسته", "need": 0, "base": 0, "got": 0}, {"id": "i18", "n": "پتو", "u": "عدد", "need": 2000, "base": 0, "got": 0}, {"id": "i19", "n": "لباس گرم", "u": "دست", "need": 1000, "base": 0, "got": 0}, {"id": "i20", "n": "دستکش", "u": "جفت", "need": 1000, "base": 0, "got": 0}]}, "recent": [], "fields": ["جهاد فکری", "جهاد تبیین", "جهاد تربیت نسل و تحکیم خانواده", "جهاد حمایت از اقتصاد مقاومتی", "جهاد معنوی در زیست‌بوم تربیتی", "جهاد خدمت و کمک مؤمنانه", "جهاد دعوت به یاری جبههٔ حق"], "donors": 0};
 
 /* ---------- ابزار ---------- */
 function $(id) { return document.getElementById(id); }
@@ -281,6 +297,40 @@ var ORN = '<img class="orn" src="/bv-divider.webp" alt="" aria-hidden="true" wid
 var ORN_SVG = '<svg class="orn" viewBox="0 0 220 28" aria-hidden="true"><g fill="none" stroke="#c59a3e" stroke-width="1.6" stroke-linecap="round"><path d="M6 14h70M144 14h70"/><path d="M80 14c8-8 16-8 22 0M140 14c-8-8-16-8-22 0"/></g>' +
   '<g fill="#c59a3e"><rect x="72" y="11" width="6" height="6" transform="rotate(45 75 14)"/><rect x="142" y="11" width="6" height="6" transform="rotate(45 145 14)"/><circle cx="6" cy="14" r="2.2"/><circle cx="214" cy="14" r="2.2"/></g>' +
   '<path d="M110 3c-5 4-7 9-5 14 1 3 3 5 5 6 2-1 4-3 5-6 2-5 0-10-5-14z" fill="#b3262a"/><path d="M110 9c-2 3-2 7 0 13" stroke="#8f1c20" stroke-width="1" fill="none"/><path d="M104 22c2 2 4 3 6 3s4-1 6-3" stroke="#114f36" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+/* آیکن کالاها (خطی، رنگ سبز با نقطهٔ قرمز/طلایی) */
+var ITEM_IC = (function () {
+  var S = function (body) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>'; };
+  var R = '#b3262a', G = '#c59a3e';
+  return {
+    water: S('<path d="M10 2.5h4M10.5 2.5v2.2c-1.8.8-3 2.3-3 4.3V20a1.5 1.5 0 0 0 1.5 1.5h6A1.5 1.5 0 0 0 16.5 20V9c0-2-1.2-3.5-3-4.3V2.5"/><path d="M7.5 11h9M7.5 16h9"/><path d="M12 12.6c-.9 1.1-1.3 1.8-1.3 2.3a1.3 1.3 0 0 0 2.6 0c0-.5-.4-1.2-1.3-2.3z" fill="' + G + '" stroke="none"/>'),
+    nuts: S('<path d="M4 13h16l-1.5 6.2A2 2 0 0 1 16.6 21H7.4a2 2 0 0 1-1.9-1.8z"/><ellipse cx="9" cy="10" rx="2.6" ry="1.9" fill="' + G + '" stroke="' + G + '"/><ellipse cx="14.6" cy="9.4" rx="2.3" ry="1.7" transform="rotate(-25 14.6 9.4)" fill="' + R + '" stroke="' + R + '"/><path d="M11.8 6.5c.3-1.3 1.2-2.3 2.5-2.8"/>'),
+    ointment: S('<path d="M5 8l9.5-3.2a1 1 0 0 1 1.3.6l2.3 6.9a1 1 0 0 1-.6 1.3L8 16.8z"/><path d="M5 8l3 8.8M18.3 12.3l2.4-.8M18 7.6l1.6-.6"/><path d="M10.5 10.2h3M12 8.7v3" stroke="' + R + '"/>'),
+    net: S('<path d="M3 20L12 4l9 16z"/><path d="M7.5 12h9M5.3 16h13.4M12 4v16M9.7 8.2l5.8 11.8M14.3 8.2L8.5 20" stroke-width="1"/><circle cx="12" cy="3.5" r="1" fill="' + G + '"/>'),
+    rice: S('<path d="M7 4h10l-1 3c2.2 1.6 3 4 3 7v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5c0-3 .8-5.4 3-7z"/><path d="M8 7h8"/><ellipse cx="10" cy="14" rx=".9" ry="1.6" fill="' + G + '" stroke="none"/><ellipse cx="13.5" cy="15" rx=".9" ry="1.6" transform="rotate(30 13.5 15)" fill="' + G + '" stroke="none"/><ellipse cx="12" cy="11.6" rx=".9" ry="1.6" transform="rotate(-30 12 11.6)" fill="' + G + '" stroke="none"/>'),
+    can5: S('<rect x="5" y="6" width="14" height="15" rx="1.5"/><path d="M9 6V3.5h4V6M15 3.5h2M5 10h14"/><path d="M12 13c-1.2 1.5-1.8 2.5-1.8 3.2a1.8 1.8 0 0 0 3.6 0c0-.7-.6-1.7-1.8-3.2z" fill="' + G + '" stroke="' + G + '"/>'),
+    oil: S('<path d="M10 2.5h4v2l1.5 2.5v13A1.5 1.5 0 0 1 14 21.5h-4A1.5 1.5 0 0 1 8.5 20V7L10 4.5z"/><path d="M8.5 10h7"/><path d="M12 12.5c-1 1.3-1.5 2.1-1.5 2.7a1.5 1.5 0 0 0 3 0c0-.6-.5-1.4-1.5-2.7z" fill="' + G + '" stroke="' + G + '"/>'),
+    paste: S('<path d="M5 7h14v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><ellipse cx="12" cy="7" rx="7" ry="2"/><circle cx="12" cy="14.5" r="3.2" fill="' + R + '" stroke="' + R + '"/><path d="M11 11.3c.5-.6 1.3-.8 2-.5" stroke="#114f36"/>'),
+    sugar: S('<path d="M4 9l5-3 5 3v6l-5 3-5-3z"/><path d="M4 9l5 3 5-3M9 12v6"/><path d="M14 13.5l3.5-2 3.5 2v4l-3.5 2-3.5-2z" fill="' + G + '" fill-opacity=".35"/>'),
+    soy: S('<path d="M5 5h14v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M5 9h14"/><circle cx="9.5" cy="14" r="1.6" fill="' + G + '" stroke="none"/><circle cx="14" cy="13" r="1.6" fill="' + G + '" stroke="none"/><circle cx="12.5" cy="16.8" r="1.6" fill="' + G + '" stroke="none"/>'),
+    peas: S('<path d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><circle cx="9" cy="10" r="1.4" fill="' + G + '" stroke="' + G + '"/><circle cx="12" cy="9" r="1.4" fill="' + G + '" stroke="' + G + '"/><circle cx="15" cy="10" r="1.4" fill="' + G + '" stroke="' + G + '"/>'),
+    beans: S('<path d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><ellipse cx="9" cy="9.6" rx="1.9" ry="1.2" fill="' + R + '" stroke="' + R + '"/><ellipse cx="13" cy="8.8" rx="1.9" ry="1.2" transform="rotate(20 13 8.8)" fill="' + R + '" stroke="' + R + '"/><ellipse cx="16" cy="10.3" rx="1.6" ry="1" fill="' + R + '" stroke="' + R + '"/>'),
+    lentils: S('<path d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><ellipse cx="8.5" cy="10" rx="1.3" ry=".8" fill="#9c7826" stroke="none"/><ellipse cx="11.5" cy="9.2" rx="1.3" ry=".8" fill="#9c7826" stroke="none"/><ellipse cx="14.5" cy="10" rx="1.3" ry=".8" fill="#9c7826" stroke="none"/><ellipse cx="13" cy="7.9" rx="1.3" ry=".8" fill="#9c7826" stroke="none"/>'),
+    cooler: S('<rect x="5" y="6" width="14" height="15" rx="2.5"/><path d="M8 6V4.5a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 1 16 4.5V6M5 11h14"/><path d="M10 15h4v3h-4z" fill="' + R + '" stroke="' + R + '"/>'),
+    pasta: S('<path d="M6 3l2 18M10 3l1 18M14 3l-1 18M18 3l-2 18"/><path d="M5 12h14" stroke="' + G + '" stroke-width="3"/>'),
+    mat: S('<rect x="3" y="7" width="14" height="10" rx="1"/><path d="M3 10h14M3 14h14M7 7v10M11 7v10" stroke-width="1"/><circle cx="19" cy="12" r="2.6" fill="' + G + '" fill-opacity=".4"/>'),
+    coffee: S('<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M3 21h14"/><path d="M8 3c-.8 1 .8 2 0 3M12 3c-.8 1 .8 2 0 3" stroke="' + R + '"/>'),
+    blanket: S('<path d="M4 6h13a3 3 0 0 1 3 3v9H7a3 3 0 0 1-3-3z"/><path d="M17 6a3 3 0 0 0-3 3v9"/><path d="M7 10l3 3 3-3M7 14l3 3 3-3" stroke="' + G + '"/>'),
+    clothes: S('<path d="M8 3l-4.5 2.5L5 11l2-.8V21h10V10.2l2 .8 1.5-5.5L16 3c-.5 1.6-2 2.5-4 2.5S8.5 4.6 8 3z"/><path d="M9 15h6" stroke="' + R + '"/>'),
+    gloves: S('<path d="M8 21v-4.5L5.5 13c-.8-1-.4-2.4.7-2.6.6-.1 1.2.2 1.6.7L8.5 12V5a1.2 1.2 0 0 1 2.4 0v5V3.8a1.2 1.2 0 0 1 2.4 0V10 4.8a1.2 1.2 0 0 1 2.4 0V11 7a1.2 1.2 0 0 1 2.3 0v7.5c0 2-1 3.6-2.5 4.5V21z"/><path d="M8 18h8" stroke="' + R + '"/>'),
+    box: S('<path d="M3.5 8.5 12 4l8.5 4.5v7L12 20l-8.5-4.5z"/><path d="M3.5 8.5 12 13l8.5-4.5M12 13v7"/>')
+  };
+})();
+var ITEM_KEYS = [['آب معدنی', 'water'], ['خشکبار', 'nuts'], ['آجیل', 'nuts'], ['پماد', 'ointment'], ['دارو', 'ointment'], ['پشه', 'net'], ['چادر', 'net'], ['برنج', 'rice'], ['روغن جامد', 'can5'], ['روغن', 'oil'], ['رب', 'paste'], ['کنسرو', 'paste'], ['شکر', 'sugar'], ['قند', 'sugar'], ['سویا', 'soy'], ['لپه', 'peas'], ['نخود', 'peas'], ['لوبیا', 'beans'], ['عدس', 'lentils'], ['کلمن', 'cooler'], ['ماکارونی', 'pasta'], ['زیرانداز', 'mat'], ['حصیر', 'mat'], ['قهوه', 'coffee'], ['نسکافه', 'coffee'], ['چای', 'coffee'], ['پتو', 'blanket'], ['لباس', 'clothes'], ['دستکش', 'gloves']];
+function itemIcon(name) {
+  for (var i = 0; i < ITEM_KEYS.length; i++) if (String(name).indexOf(ITEM_KEYS[i][0]) > -1) return ITEM_IC[ITEM_KEYS[i][1]];
+  return ITEM_IC.box;
+}
+
 var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* ---------- داده ---------- */
@@ -332,6 +382,11 @@ function topBar() {
     '<span class="mini"><img src="/banovan-logo.webp" alt="" width="36" height="36">بانوان مبعوث</span></div>';
 }
 function secHead(h, p) { return '<div class="sec"><h2>' + esc(h) + '</h2>' + ORN + (p ? '<p>' + esc(p) + '</p>' : '') + '</div>'; }
+function supportBox() {
+  var id = String(C().support || 'sh_taher').replace(/^@/, '');
+  return '<a class="support" href="https://eitaa.com/' + encodeURIComponent(id) + '" target="_blank" rel="noopener"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></span>' +
+    '<span><b>پشتیبانی در ایتا</b><small>سؤال یا هماهنگی تحویل اقلام</small></span><span class="id">@' + esc(id) + '</span></a>';
+}
 function bindMe() { var b = $('meEdit'); if (b) b.onclick = function () { profile(null); }; }
 
 /* ---------- شمارهٔ همراه (فقط یک بار؛ نام اختیاری) ---------- */
@@ -393,7 +448,7 @@ function home() {
     opt('money', '#114f36', '#c59a3e', IC.money, 'کمک مالی', 'کارت یا شبا را کپی کنید و هر مبلغی خواستید واریز کنید', 'بدون نیاز به نام و شماره') +
     opt('items', '#b3262a', '#c59a3e', IC.items, 'اهدای اقلام و کالا', 'بانی بخشی از نیازمندی‌های بانوان شوید', '') +
     opt('fields', '#9c7826', '#114f36', IC.fields, 'انتخاب عرصهٔ فعالیت', 'یک یا چند عرصه از هفت عرصهٔ نبرد بانوان', '') +
-    '</div><p class="foot">حلقه وصل · سمنان — <a href="/">halghevaslsemnan</a></p></main>';
+    '</div>' + supportBox() + '<p class="foot">حلقه وصل · سمنان — <a href="/">halghevaslsemnan</a></p></main>';
   bindMe();
   [].forEach.call(document.querySelectorAll('.go'), function (b) {
     b.onclick = function () { var to = b.dataset.to; if (to === 'money' || ME) location.hash = to; else profile(to); };
@@ -423,7 +478,7 @@ function money() {
     '<div class="quick">' +
     '<div class="ticket"><span class="stub">کارت</span><div class="val"><small>شماره کارت</small><span class="ltr">' + esc(group(card, 4)) + '</span></div><button class="cp" data-k="card" aria-label="کپی شماره کارت">' + IC.copy + '<span>کپی</span></button></div>' +
     '<div class="ticket sh"><span class="stub">شبا</span><div class="val"><small>شماره شبا</small><span class="ltr long">' + esc(group(sheba, 4)) + '</span></div><button class="cp" data-k="sheba" aria-label="کپی شماره شبا">' + IC.copy + '<span>کپی</span></button></div>' +
-    '</div><p class="note">به نام: <b>' + esc(c.holder || '') + '</b><br>هر مبلغی، هرچند کم، به کار بانوان فعال استان می‌آید. خدا قبول کند.</p></div></div></main>';
+    '</div><p class="note">به نام: <b>' + esc(c.holder || '') + '</b><br>هر مبلغی، هرچند کم، به کار بانوان فعال استان می‌آید. خدا قبول کند.</p>' + supportBox() + '</div></div></main>';
   bg('bvEvent', who(), 'money');
   [].forEach.call(document.querySelectorAll('.cp'), function (b) {
     b.onclick = function () {
@@ -453,7 +508,7 @@ function items() {
   $('view').innerHTML = '<main class="wrap wide">' + topBar() + secHead(c.itemsTitle || 'اهدای اقلام', 'کالاهایی را که می‌توانید تأمین کنید انتخاب کنید.') +
     '<div class="totals"><div><b>' + fa(t.need) + '</b><small>کل نیاز</small></div><div><b>' + fa(t.got) + '</b><small>تأمین‌شده</small></div><div><b>' + fa(Math.max(0, t.need - t.got)) + '</b><small>مانده</small></div></div>' +
     '<p class="note">' + esc(c.itemsNote || '') + ' <button type="button" id="toMoney">شماره کارت و شبا</button> · <button type="button" id="gHelp">راهنما</button></p>' +
-    '<div class="items" id="items"></div></main>';
+    '<div class="items" id="items"></div>' + supportBox() + '</main>';
   $('gHelp').onclick = function () { guideSheet(true); };
   $('toMoney').onclick = function () { location.hash = 'money'; };
   var box = $('items'), frag = document.createDocumentFragment();
@@ -461,11 +516,11 @@ function items() {
     var got = it.got || 0, rem = it.need ? Math.max(0, it.need - got) : Infinity, full = it.need && rem === 0;
     var d = document.createElement('div'); d.className = 'it' + (full ? ' full' : '');
     var pct = it.need ? Math.min(100, Math.round(got * 100 / it.need)) : 0;
-    d.innerHTML = '<div class="row"><div><div class="nm">' + esc(it.n) + '</div>' +
+    d.innerHTML = '<div class="row"><span class="iic">' + itemIcon(it.n) + '</span><div class="grow"><div class="nm">' + esc(it.n) + '</div>' +
       (it.need ? '<div class="nums"><span>لازم: <b>' + fa(it.need) + '</b></span><span>تأمین‌شده: <b>' + fa(got) + '</b></span>' +
         (full ? '<span class="badge">کامل تأمین شد</span>' : '<span class="rem">مانده: ' + fa(rem) + '</span>') + '</div>'
         : '<div class="nums"><span>هر مقدار که بتوانید</span><span>تأمین‌شده: <b>' + fa(got) + '</b></span></div>') + '</div>' +
-      '<div><div class="step"><button type="button" class="minus" aria-label="کم کردن ' + esc(it.n) + '">−</button><input inputmode="numeric" aria-label="تعداد ' + esc(it.n) + '"><button type="button" class="plus" aria-label="اضافه کردن ' + esc(it.n) + '">+</button></div><div class="u">' + esc(it.u || '') + '</div></div></div>' +
+      '<div class="sw"><div class="step"><button type="button" class="minus" aria-label="کم کردن ' + esc(it.n) + '">−</button><input inputmode="numeric" aria-label="تعداد ' + esc(it.n) + '"><button type="button" class="plus" aria-label="اضافه کردن ' + esc(it.n) + '">+</button></div><div class="u">' + esc(it.u || '') + '</div></div></div>' +
       (it.need ? '<div class="bar"><i style="width:' + pct + '%"></i></div>' : '');
     var inp = d.querySelector('input'), mi = d.querySelector('.minus'), pl = d.querySelector('.plus');
     function set(v) {
@@ -499,7 +554,7 @@ function selList(p) { return '<ul class="sel">' + p.map(function (x) { return '<
 function doneCard(title, body) {
   dock();
   $('view').innerHTML = '<main class="wrap">' + topBar() + '<section class="done"><div class="ok">' + rose('#114f36', '#c59a3e') + IC.check + '</div><h3>' + title + '</h3>' + body +
-    '<button class="btn green wide" onclick="location.hash=\'\'">بازگشت به صفحهٔ اول</button></section></main>';
+    '<button class="btn green wide" onclick="location.hash=\'\'">بازگشت به صفحهٔ اول</button></section>' + supportBox() + '</main>';
   window.scrollTo(0, 0);
 }
 function confirmPledge(p) {
@@ -522,7 +577,7 @@ var FNUM = ['#114f36', '#b3262a'];
 function fields() {
   var mine = read('bv_fields') || [];
   if (!Object.keys(FPICK).length) mine.forEach(function (n) { FPICK[n] = 1; });
-  $('view').innerHTML = '<main class="wrap wide">' + topBar() + secHead('انتخاب عرصهٔ فعالیت', C().fieldsIntro || '') + '<div class="fields" id="fl"></div></main>';
+  $('view').innerHTML = '<main class="wrap wide">' + topBar() + secHead('انتخاب عرصهٔ فعالیت', C().fieldsIntro || '') + '<div class="fields" id="fl"></div>' + supportBox() + '</main>';
   var box = $('fl');
   FIELDS.forEach(function (f, i) {
     var n = i + 1, d = document.createElement('div'); d.className = 'f' + (FPICK[n] ? ' on' : '');
