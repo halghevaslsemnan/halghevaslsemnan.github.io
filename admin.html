@@ -43,6 +43,26 @@ body.focus .pane.on .box > :not(iframe){display:none}
 body.focus .pane.on iframe{position:fixed;top:46px;left:0;right:0;bottom:0;width:100%!important;height:calc(100vh - 46px)!important;margin:0!important;border:0!important;border-radius:0!important;z-index:30}
 body.focus{overflow:hidden}
 @media(max-width:620px){#focusBar .opt{display:none}}
+.bTop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bTop .btn{padding:9px 16px}
+.bStats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.bStats button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;text-align:center;line-height:1.5;color:var(--walnut)}
+.bStats button b{display:block;font-size:18px}
+.bStats button.on{background:var(--walnut);color:#fff;border-color:var(--walnut)}
+.bList table{width:100%;border-collapse:collapse;font-size:14px}
+.bList th{text-align:right;background:var(--paper);padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
+.bList td{padding:8px;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.bList thead{display:none}.bList tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:8px 0}.bList td{border:0;padding:2px 4px;grid-column:1/-1;font-size:13px;color:var(--muted)}.bList td:first-child{grid-column:1;font-size:14px;color:inherit}.bList td:last-child{grid-row:1;grid-column:2;align-self:center}}
+.bSeg{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px;flex-wrap:wrap}
+.bSeg button{flex:1;border:0;background:none;border-radius:9px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer;color:var(--walnut);white-space:nowrap}
+.bSeg button.on{background:var(--walnut);color:#fff}
+.bPeople td small{display:block;color:var(--muted);font-size:12px}
+.bItems{display:grid;gap:6px}
+.bIh,.bIr{display:grid;grid-template-columns:2.4fr 1fr 1fr 1.2fr 1.4fr 36px;gap:6px;align-items:center}
+.bIh{font-size:12.5px;color:var(--muted);font-weight:700}
+.bIr input{padding:7px 9px;min-width:0}
+.bIr .st{font-size:13px;color:var(--walnut)}
+@media(max-width:640px){.bIh{display:none}.bIr{grid-template-columns:1fr 1fr 36px;border-bottom:1px solid var(--line);padding-bottom:8px}.bIr .n{grid-column:1/3}.bIr .st{grid-column:1/-1}.bIr .del{grid-row:1;grid-column:3}}
 </style>
 </head>
 <body>
@@ -73,6 +93,7 @@ body.focus{overflow:hidden}
     <div class="tabs">
       <button data-t="tools" data-perm="az">از شما آموختم</button>
       <button data-t="parcham" data-perm="parcham">قرار پرچم</button>
+      <button data-t="banovan" data-perm="banovan">بانوان مبعوث <span id="bCount"></span></button>
       <button data-t="msgs" data-perm="msgs">پیام‌ها <span id="newCount"></span></button>
       <button data-t="texts" data-perm="texts">متن‌های سایت</button>
       <button data-t="plans" data-perm="plans">طرح‌ها</button>
@@ -96,6 +117,43 @@ body.focus{overflow:hidden}
     <div class="pane" id="p-parcham"><div class="box">
       <h3>قرار پرچم</h3>
       <iframe id="pcFrame" title="پنل قرار پرچم" style="width:100%;height:85vh;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>
+    </div></div>
+
+    <div class="pane" id="p-banovan"><div class="box">
+      <h3>بانوان مبعوث، پیشران خط مقدم</h3>
+      <p class="hint" style="margin-top:0">لینک برای مهمان‌ها: <a href="/banovan.html" target="_blank" dir="ltr">halghevaslsemnan.github.io/banovan</a></p>
+      <div class="bTop">
+        <button class="btn dark" id="bXlsx">خروجی اکسل کامل</button>
+        <button class="btn line" id="bReload" style="color:var(--walnut)">به‌روزرسانی</button>
+      </div>
+      <div class="bSeg" id="bSeg">
+        <button data-v="people" class="on">افراد</button><button data-v="pledges">بانی اقلام</button><button data-v="items">اقلام و نیاز</button><button data-v="texts">متن‌ها و کارت</button>
+      </div>
+      <div id="bv-people">
+        <div id="bStats" class="bStats"></div>
+        <input id="bSearch" placeholder="جست‌وجو: نام یا شماره" style="width:100%;margin-bottom:10px">
+        <div id="bList" class="bList">در حال بارگذاری...</div>
+      </div>
+      <div id="bv-pledges" hidden><div id="bPl" class="bList"></div></div>
+      <div id="bv-items" hidden>
+        <p class="hint">«تأمین خارج از سایت» برای کالاهایی است که از راه دیگری رسیده؛ به عدد تأمین‌شده اضافه می‌شود. برای کالایی که سقف ندارد، «نیاز» را صفر بگذارید.</p>
+        <div id="bItems" class="bItems"></div>
+        <div class="bTop" style="margin-top:10px"><button class="btn line" id="bAdd" style="color:var(--walnut)">+ افزودن کالا</button><button class="btn dark" id="bSaveItems">ذخیرهٔ اقلام</button></div>
+      </div>
+      <div id="bv-texts" hidden>
+        <label>عنوان طرح</label><input id="bt-title">
+        <label>متن صفحهٔ اول</label><textarea id="bt-intro"></textarea>
+        <label>نام صاحب حساب</label><input id="bt-holder">
+        <label>شماره کارت</label><input id="bt-card" dir="ltr">
+        <label>شماره شبا</label><input id="bt-sheba" dir="ltr">
+        <label>متن بخش کمک مالی</label><textarea id="bt-moneyText"></textarea>
+        <label>عنوان بخش اقلام</label><input id="bt-itemsTitle">
+        <label>قدم‌های راهنمای اقلام</label><textarea id="bt-itemsGuide"></textarea><p class="hint">هر قدم در یک خط.</p>
+        <label>یادداشت بخش اقلام (پیشنهاد واریز مبلغ)</label><textarea id="bt-itemsNote"></textarea>
+        <label>متن بخش عرصه‌ها</label><textarea id="bt-fieldsIntro"></textarea>
+        <label>متن تشکر پایانی</label><textarea id="bt-thanks"></textarea>
+        <button class="btn dark" id="bSaveTexts" style="margin-top:12px">ذخیرهٔ متن‌ها</button>
+      </div>
     </div></div>
 
     <div class="pane" id="p-msgs">
@@ -164,7 +222,7 @@ body.focus{overflow:hidden}
 <script src="/app.js"></script>
 <script>
 var PASS = null, ME = null, SITE = null, KEYS = {};
-var PERM_NAMES = { az: 'از شما آموختم', parcham: 'قرار پرچم', msgs: 'پیام‌ها', texts: 'متن‌های سایت', plans: 'طرح‌ها', contact: 'اطلاعات تماس' };
+var PERM_NAMES = { az: 'از شما آموختم', parcham: 'قرار پرچم', banovan: 'بانوان مبعوث', msgs: 'پیام‌ها', texts: 'متن‌های سایت', plans: 'طرح‌ها', contact: 'اطلاعات تماس' };
 try { PASS = JSON.parse(localStorage.getItem('hv_cred') || 'null'); } catch (e) {}
 
 function can(p) { if (!ME) return false; if (ME.super) return true; if (p === 'manage') return (ME.manage || []).length > 0; return p !== 'super' && ME.perms.indexOf(p) > -1; }
@@ -194,9 +252,10 @@ function start(me) {
     if (ok && !first) first = b;
   });
   if (can('texts') || can('plans') || can('contact')) api('adminGetSite', PASS).then(function (s) {
-    SITE = merge(DEFAULT_SITE, s); SITE.contact = merge(DEFAULT_SITE.contact, SITE.contact); fill();
+    SITE = merge(DEFAULT_SITE, s); SITE.contact = merge(DEFAULT_SITE.contact, SITE.contact); SITE.plans = withPinned(SITE.plans); fill();
   }).catch(fail);
   if (can('msgs')) loadMsgs();
+  if (can('banovan')) loadBanovan();
   if (can('manage')) loadUsers();
   planAuth().then(function () { first.click(); });
 }
@@ -267,6 +326,142 @@ $('saveBtn').onclick = function () {
   api('adminSaveSite', PASS, SITE).then(function () {
     $('saveMsg').textContent = 'ذخیره شد. سایت به‌روز است.'; try { localStorage.removeItem('hv_site'); } catch (e) {}
   }).catch(function (x) { $('saveMsg').textContent = ''; fail(x); }).then(function () { b.disabled = false; });
+};
+
+/* ---------- بانوان مبعوث ---------- */
+var BV = { people: [], pledges: [], state: null }, BFILTER = 'all', BVIEW = 'people';
+var BV_TEXT = ['title', 'intro', 'holder', 'card', 'sheba', 'moneyText', 'itemsTitle', 'itemsGuide', 'itemsNote', 'fieldsIntro', 'thanks'];
+function loadBanovan() {
+  api('adminBv', PASS).then(function (d) { BV = d; fillBvTexts(); drawBanovan(); }).catch(fail);
+}
+function bTime(t) { if (!t) return ''; try { return new Date(t).toLocaleString('fa-IR', { timeZone: 'Asia/Tehran', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return t; } }
+function bFieldNames(list) { return (list || []).map(function (n) { return (BANOVAN_FIELDS[n - 1] || {}).t || ''; }).filter(Boolean); }
+function bPledgesOf(phone) { return BV.pledges.filter(function (p) { return p.phone === phone; }); }
+function bPledgeText(phone) { return bPledgesOf(phone).map(function (p) { return p.item + ' ' + p.q + ' ' + p.u; }).join('، '); }
+function bvNum(n) { return Number(n || 0).toLocaleString('fa-IR'); }
+[].forEach.call($('bSeg').querySelectorAll('button'), function (b) {
+  b.onclick = function () {
+    BVIEW = b.dataset.v;
+    [].forEach.call($('bSeg').children, function (x) { x.classList.toggle('on', x === b); });
+    ['people', 'pledges', 'items', 'texts'].forEach(function (v) { $('bv-' + v).hidden = v !== BVIEW; });
+  };
+});
+function drawBanovan() {
+  var P = BV.people;
+  $('bCount').textContent = P.length ? '(' + fa(P.length) + ')' : '';
+  var F = {
+    all: ['همه', function () { return true; }],
+    money: ['وارد بخش مالی شدند', function (p) { return !!p.money; }],
+    copy: ['کارت یا شبا کپی کردند', function (p) { return p.card || p.sheba; }],
+    items: ['بانی اقلام', function (p) { return bPledgesOf(p.phone).length; }],
+    fields: ['عرصه انتخاب کردند', function (p) { return p.fields.length; }]
+  };
+  $('bStats').innerHTML = Object.keys(F).map(function (k) {
+    return '<button data-f="' + k + '" class="' + (BFILTER === k ? 'on' : '') + '"><b>' + fa(P.filter(F[k][1]).length) + '</b>' + F[k][0] + '</button>';
+  }).join('');
+  [].forEach.call($('bStats').querySelectorAll('button'), function (b) { b.onclick = function () { BFILTER = b.dataset.f; drawBanovan(); }; });
+  var q = ($('bSearch').value || '').trim().replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+  var list = P.filter(function (p) { return F[BFILTER][1](p) && (!q || (p.first + ' ' + p.last + ' ' + p.phone).indexOf(q) > -1); }).slice().reverse();
+  $('bList').innerHTML = !list.length ? '<p class="hint">' + (P.length ? 'موردی پیدا نشد.' : 'هنوز کسی وارد نشده است.') + '</p>' :
+    '<table class="bPeople"><thead><tr><th>نام</th><th>شماره</th><th>عرصه‌ها</th><th>بخش مالی</th><th>بانی اقلام</th><th></th></tr></thead><tbody>' +
+    list.map(function (p) {
+      var m = p.money ? 'وارد شد' + (p.card ? ' · کارت ×' + fa(p.card) : '') + (p.sheba ? ' · شبا ×' + fa(p.sheba) : '') : '—';
+      return '<tr><td><b>' + esc(p.first + ' ' + p.last) + '</b><small>' + esc(bTime(p.joined)) + '</small></td><td dir="ltr">' + esc(p.phone) + '</td><td>' + (esc(bFieldNames(p.fields).join('، ')) || '—') +
+        '</td><td>' + m + '</td><td>' + (esc(bPledgeText(p.phone)) || '—') + '</td><td><button class="sm del" data-p="' + esc(p.phone) + '">حذف</button></td></tr>';
+    }).join('') + '</tbody></table>';
+  [].forEach.call($('bList').querySelectorAll('[data-p]'), function (b) {
+    b.onclick = function () { if (!confirm('این شخص و همهٔ بانی‌شدن‌هایش حذف شود؟')) return; b.disabled = true; api('adminBvDeletePerson', PASS, b.dataset.p).then(loadBanovan).catch(fail); };
+  });
+  var pl = BV.pledges.slice().reverse();
+  $('bPl').innerHTML = !pl.length ? '<p class="hint">هنوز کسی بانی کالایی نشده است.</p>' :
+    '<table><thead><tr><th>نام</th><th>شماره</th><th>کالا</th><th>تعداد</th><th>زمان</th><th></th></tr></thead><tbody>' +
+    pl.map(function (p) { return '<tr><td>' + esc(p.name) + '</td><td dir="ltr">' + esc(p.phone) + '</td><td>' + esc(p.item) + '</td><td>' + bvNum(p.q) + ' ' + esc(p.u) + '</td><td>' + esc(bTime(p.time)) + '</td><td><button class="sm del" data-r="' + p.row + '" data-ph="' + esc(p.phone) + '">حذف</button></td></tr>'; }).join('') + '</tbody></table>';
+  [].forEach.call($('bPl').querySelectorAll('[data-r]'), function (b) {
+    b.onclick = function () { if (!confirm('این ردیف حذف شود؟')) return; b.disabled = true; api('adminBvDeletePledge', PASS, Number(b.dataset.r), b.dataset.ph).then(loadBanovan).catch(fail); };
+  });
+  drawBvItems();
+}
+function drawBvItems(items) {
+  items = items || (BV.state && BV.state.conf.items) || [];
+  $('bItems').innerHTML = '<div class="bIh"><span>نام کالا</span><span>واحد</span><span>نیاز</span><span>تأمین خارج از سایت</span><span>تأمین کل / مانده</span><span></span></div>' +
+    items.map(function (it) {
+      var site = BV.pledges.filter(function (p) { return p.id === it.id; }).reduce(function (s, p) { return s + p.q; }, 0), got = site + (Number(it.base) || 0);
+      return '<div class="bIr" data-id="' + esc(it.id) + '"><input class="n" value="' + esc(it.n) + '" aria-label="نام کالا"><input class="u" value="' + esc(it.u || '') + '" aria-label="واحد">' +
+        '<input class="need" inputmode="numeric" value="' + (it.need || 0) + '" aria-label="نیاز"><input class="base" inputmode="numeric" value="' + (it.base || 0) + '" aria-label="تأمین خارج از سایت">' +
+        '<span class="st">' + bvNum(got) + (it.need ? ' / مانده ' + bvNum(Math.max(0, it.need - got)) : '') + '</span><button class="sm del" type="button">×</button></div>';
+    }).join('');
+  [].forEach.call($('bItems').querySelectorAll('.bIr .del'), function (b) { b.onclick = function () { b.parentNode.remove(); }; });
+}
+function readBvItems() {
+  return [].map.call($('bItems').querySelectorAll('.bIr'), function (r) {
+    var n = function (s) { return Number(String(r.querySelector(s).value).replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/\D/g, '')) || 0; };
+    return { id: r.dataset.id, n: r.querySelector('.n').value.trim(), u: r.querySelector('.u').value.trim(), need: n('.need'), base: n('.base') };
+  }).filter(function (x) { return x.n; });
+}
+$('bAdd').onclick = function () {
+  var cur = readBvItems(); cur.push({ id: 'i' + Date.now(), n: '', u: 'عدد', need: 0, base: 0 }); drawBvItems(cur);
+  var rows = $('bItems').querySelectorAll('.bIr'); rows[rows.length - 1].querySelector('.n').focus();
+};
+$('bSaveItems').onclick = function () {
+  var b = this; b.disabled = true;
+  api('adminBvSaveConf', PASS, { items: readBvItems() }).then(function () { b.disabled = false; alert('اقلام ذخیره شد.'); loadBanovan(); }).catch(function (x) { b.disabled = false; fail(x); });
+};
+function fillBvTexts() {
+  var c = (BV.state && BV.state.conf) || {};
+  BV_TEXT.forEach(function (k) { var v = c[k] || ''; if (k === 'itemsGuide') v = String(v).split('|').join('\n'); $('bt-' + k).value = v; });
+}
+$('bSaveTexts').onclick = function () {
+  var b = this, o = {}; b.disabled = true;
+  BV_TEXT.forEach(function (k) { var v = $('bt-' + k).value.trim(); if (k === 'itemsGuide') v = v.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).join('|'); o[k] = v; });
+  api('adminBvSaveConf', PASS, o).then(function () { b.disabled = false; alert('متن‌ها ذخیره شد.'); loadBanovan(); }).catch(function (x) { b.disabled = false; fail(x); });
+};
+$('bSearch').oninput = drawBanovan;
+$('bReload').onclick = loadBanovan;
+function needXlsx() {
+  if (window.XLSX) return Promise.resolve();
+  return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = '/gharar-parcham/xlsx-style.min.js'; s.onload = ok; s.onerror = function () { no(new Error('کتابخانهٔ اکسل بارگذاری نشد.')); }; document.head.appendChild(s); });
+}
+function bvSheet(aoa, widths, tint) {
+  var H = { font: { bold: true, color: { rgb: 'FFFFFF' }, name: 'Vazirmatn' }, fill: { fgColor: { rgb: '114F36' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true, readingOrder: 2 } };
+  var ws = XLSX.utils.aoa_to_sheet(aoa);
+  for (var R = 0; R < aoa.length; R++) for (var c = 0; c < aoa[0].length; c++) {
+    var a = XLSX.utils.encode_cell({ r: R, c: c }); if (!ws[a]) continue;
+    if (R === 0) { ws[a].s = H; continue; }
+    ws[a].s = { font: { name: 'Vazirmatn' }, alignment: { horizontal: 'right', vertical: 'center', wrapText: true, readingOrder: 2 } };
+    if (tint && tint(R)) ws[a].s.fill = { fgColor: { rgb: tint(R) } };
+    if (typeof ws[a].v === 'string' && /^09\d{9}$/.test(ws[a].v)) ws[a].t = 's';
+  }
+  ws['!cols'] = widths.map(function (w) { return { wch: w }; }); ws['!views'] = [{ RTL: true }];
+  return ws;
+}
+$('bXlsx').onclick = function () {
+  if (!BV.people.length) { alert('هنوز کسی وارد نشده است.'); return; }
+  needXlsx().then(function () {
+    var people = BV.people.slice(), items = (BV.state && BV.state.conf.items) || [];
+    var a1 = [['ردیف', 'نام', 'نام خانوادگی', 'شمارهٔ همراه', 'عرصه‌های انتخابی', 'ورود به بخش مالی', 'کپی شماره کارت (بار)', 'کپی شبا (بار)', 'بانی اقلام', 'زمان ورود']];
+    people.forEach(function (p, i) { a1.push([i + 1, p.first, p.last, p.phone, bFieldNames(p.fields).join('، '), p.money ? bTime(p.money) : '', p.card, p.sheba, bPledgeText(p.phone), bTime(p.joined)]); });
+    var money = people.filter(function (p) { return p.money; });
+    var a2 = [['ردیف', 'نام', 'شمارهٔ همراه', 'زمان ورود به بخش مالی', 'کپی شماره کارت (بار)', 'کپی شبا (بار)', 'کپی کرد؟']];
+    money.forEach(function (p, i) { a2.push([i + 1, p.first + ' ' + p.last, p.phone, bTime(p.money), p.card, p.sheba, (p.card || p.sheba) ? 'بله' : 'خیر']); });
+    var a3 = [['ردیف', 'نام', 'شمارهٔ همراه', 'کالا', 'تعداد', 'واحد', 'زمان']];
+    BV.pledges.forEach(function (p, i) { a3.push([i + 1, p.name, p.phone, p.item, p.q, p.u, bTime(p.time)]); });
+    var a4 = [['کالا', 'واحد', 'نیاز', 'تأمین از سایت', 'تأمین خارج از سایت', 'تأمین کل', 'مانده']];
+    items.forEach(function (it) {
+      var site = BV.pledges.filter(function (p) { return p.id === it.id; }).reduce(function (s, p) { return s + p.q; }, 0), base = Number(it.base) || 0;
+      a4.push([it.n, it.u, it.need || 'بدون سقف', site, base, site + base, it.need ? Math.max(0, it.need - site - base) : '']);
+    });
+    var a5 = [['عرصه', 'تعداد', 'افراد']];
+    BANOVAN_FIELDS.forEach(function (f, i) { var ps = people.filter(function (p) { return p.fields.indexOf(i + 1) > -1; }); a5.push([f.t, ps.length, ps.map(function (p) { return p.first + ' ' + p.last + ' ' + p.phone; }).join('\n')]); });
+    var wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
+    var zebra = function (R) { return R % 2 ? '' : 'F6F1E4'; };
+    XLSX.utils.book_append_sheet(wb, bvSheet(a1, [6, 12, 16, 14, 40, 20, 12, 10, 40, 20], zebra), 'همهٔ افراد');
+    XLSX.utils.book_append_sheet(wb, bvSheet(a2, [6, 22, 14, 22, 14, 10, 10], function (R) { return money[R - 1] && (money[R - 1].card || money[R - 1].sheba) ? 'EAF3EE' : 'FBEAEA'; }), 'بخش مالی');
+    XLSX.utils.book_append_sheet(wb, bvSheet(a3, [6, 22, 14, 30, 10, 10, 20], zebra), 'بانی اقلام');
+    XLSX.utils.book_append_sheet(wb, bvSheet(a4, [32, 10, 12, 14, 16, 12, 12], zebra), 'وضعیت اقلام');
+    XLSX.utils.book_append_sheet(wb, bvSheet(a5, [34, 10, 50], zebra), 'عرصه‌ها');
+    var d = new Date().toLocaleDateString('fa-IR-u-nu-latn').replace(/\//g, '-');
+    XLSX.writeFile(wb, 'banovan-' + d + '.xlsx');
+  }).catch(function (x) { alert(x.message); });
 };
 
 /* ---------- پیام‌ها ---------- */
