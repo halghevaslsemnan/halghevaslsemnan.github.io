@@ -131,6 +131,7 @@ body.focus{overflow:hidden}
       </div>
       <div id="bv-people">
         <div id="bStats" class="bStats"></div>
+        <p class="hint" id="bAnon" style="margin:0 0 10px"></p>
         <input id="bSearch" placeholder="جست‌وجو: نام یا شماره" style="width:100%;margin-bottom:10px">
         <div id="bList" class="bList">در حال بارگذاری...</div>
       </div>
@@ -360,13 +361,15 @@ function drawBanovan() {
     return '<button data-f="' + k + '" class="' + (BFILTER === k ? 'on' : '') + '"><b>' + fa(P.filter(F[k][1]).length) + '</b>' + F[k][0] + '</button>';
   }).join('');
   [].forEach.call($('bStats').querySelectorAll('button'), function (b) { b.onclick = function () { BFILTER = b.dataset.f; drawBanovan(); }; });
+  var an = BV.anon || {};
+  $('bAnon').innerHTML = 'بازدید از بخش مالی <b>بدون نام و شماره</b>: ' + fa(an.money || 0) + ' بار · کپی کارت: ' + fa(an.card || 0) + ' · کپی شبا: ' + fa(an.sheba || 0);
   var q = ($('bSearch').value || '').trim().replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
   var list = P.filter(function (p) { return F[BFILTER][1](p) && (!q || (p.first + ' ' + p.last + ' ' + p.phone).indexOf(q) > -1); }).slice().reverse();
   $('bList').innerHTML = !list.length ? '<p class="hint">' + (P.length ? 'موردی پیدا نشد.' : 'هنوز کسی وارد نشده است.') + '</p>' :
     '<table class="bPeople"><thead><tr><th>نام</th><th>شماره</th><th>عرصه‌ها</th><th>بخش مالی</th><th>بانی اقلام</th><th></th></tr></thead><tbody>' +
     list.map(function (p) {
       var m = p.money ? 'وارد شد' + (p.card ? ' · کارت ×' + fa(p.card) : '') + (p.sheba ? ' · شبا ×' + fa(p.sheba) : '') : '—';
-      return '<tr><td><b>' + esc(p.first + ' ' + p.last) + '</b><small>' + esc(bTime(p.joined)) + '</small></td><td dir="ltr">' + esc(p.phone) + '</td><td>' + (esc(bFieldNames(p.fields).join('، ')) || '—') +
+      return '<tr><td><b>' + esc((p.first + ' ' + p.last).trim() || 'بدون نام') + '</b><small>' + esc(bTime(p.joined)) + '</small></td><td dir="ltr">' + esc(p.phone) + '</td><td>' + (esc(bFieldNames(p.fields).join('، ')) || '—') +
         '</td><td>' + m + '</td><td>' + (esc(bPledgeText(p.phone)) || '—') + '</td><td><button class="sm del" data-p="' + esc(p.phone) + '">حذف</button></td></tr>';
     }).join('') + '</tbody></table>';
   [].forEach.call($('bList').querySelectorAll('[data-p]'), function (b) {
@@ -435,7 +438,7 @@ function bvSheet(aoa, widths, tint) {
   return ws;
 }
 $('bXlsx').onclick = function () {
-  if (!BV.people.length) { alert('هنوز کسی وارد نشده است.'); return; }
+  if (!BV.people.length && !(BV.anon && BV.anon.money)) { alert('هنوز کسی وارد نشده است.'); return; }
   needXlsx().then(function () {
     var people = BV.people.slice(), items = (BV.state && BV.state.conf.items) || [];
     var a1 = [['ردیف', 'نام', 'نام خانوادگی', 'شمارهٔ همراه', 'عرصه‌های انتخابی', 'ورود به بخش مالی', 'کپی شماره کارت (بار)', 'کپی شبا (بار)', 'بانی اقلام', 'زمان ورود']];
@@ -443,6 +446,8 @@ $('bXlsx').onclick = function () {
     var money = people.filter(function (p) { return p.money; });
     var a2 = [['ردیف', 'نام', 'شمارهٔ همراه', 'زمان ورود به بخش مالی', 'کپی شماره کارت (بار)', 'کپی شبا (بار)', 'کپی کرد؟']];
     money.forEach(function (p, i) { a2.push([i + 1, p.first + ' ' + p.last, p.phone, bTime(p.money), p.card, p.sheba, (p.card || p.sheba) ? 'بله' : 'خیر']); });
+    var an = BV.anon || {};
+    a2.push(['', 'بدون نام و شماره (ناشناس)', '', 'تعداد بازدید: ' + (an.money || 0), an.card || 0, an.sheba || 0, '']);
     var a3 = [['ردیف', 'نام', 'شمارهٔ همراه', 'کالا', 'تعداد', 'واحد', 'زمان']];
     BV.pledges.forEach(function (p, i) { a3.push([i + 1, p.name, p.phone, p.item, p.q, p.u, bTime(p.time)]); });
     var a4 = [['کالا', 'واحد', 'نیاز', 'تأمین از سایت', 'تأمین خارج از سایت', 'تأمین کل', 'مانده']];

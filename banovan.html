@@ -9,174 +9,242 @@
 <meta property="og:title" content="بانوان مبعوث، پیشران خط مقدم">
 <meta property="og:image" content="/banovan-logo.webp">
 <link rel="icon" href="/banovan-logo.webp">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preload" href="/vz-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vz-arabic-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/banovan-logo.webp" as="image">
 <style>
+@font-face{font-family:Vz;font-weight:400;font-display:swap;src:url(/vz-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Vz;font-weight:700;font-display:swap;src:url(/vz-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Vz;font-weight:900;font-display:swap;src:url(/vz-arabic-900.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Vz;font-weight:400;font-display:swap;src:url(/vz-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Vz;font-weight:700;font-display:swap;src:url(/vz-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Vz;font-weight:900;font-display:swap;src:url(/vz-latin-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
 :root{
- --green:#114f36;--deep:#0d2b21;--red:#b3262a;--red-d:#8f1c20;--gold:#c59a3e;--gold-l:#e6cf96;
- --cream:#f8f3e6;--paper:#fffdf7;--ink:#1d2a23;--muted:#5b6a61;--line:#e4dcc6;
+ /* رنگ‌های لوگو */
+ --green:#114f36;--green-2:#1b6b49;--deep:#0d2b21;--red:#b3262a;--red-d:#8f1c20;--gold:#c59a3e;--gold-d:#9c7826;--gold-l:#ead6a0;
+ --cream:#faf6ec;--paper:#fffdf8;--ink:#1d2a23;--muted:#56655c;--line:#e7dcc2;
+ --r:18px;--shadow:0 1px 0 rgba(197,154,62,.25),0 8px 22px -12px rgba(13,43,33,.28);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.85}
-button,input{font:inherit}
+body{margin:0;font-family:Vz,Tahoma,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.85}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
 [hidden]{display:none!important}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
-.num-en{font-feature-settings:"tnum";direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+svg{display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* سربرگ */
-.head{background:var(--deep);color:var(--paper);position:relative}
-.head::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,var(--red) 0 33%,var(--gold) 33% 66%,var(--green) 66%)}
-.head .wrap{display:flex;align-items:center;gap:14px;padding-top:16px;padding-bottom:20px}
-.head img{width:72px;height:72px;border-radius:50%;background:var(--paper);border:3px solid var(--gold);flex:none;object-fit:cover}
-.head h1{margin:0;font-size:clamp(20px,5.4vw,28px);font-weight:900;line-height:1.4;color:var(--paper)}
-.head .me{margin:2px 0 0;color:var(--gold-l);font-size:14px}
-.head .me button{all:unset;cursor:pointer;text-decoration:underline;margin-inline-start:6px;color:var(--paper);font-size:13px}
-.back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:800;font-size:15px;margin:16px 0 4px;padding:4px 0}
-.back:focus-visible,.go:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
+/* ---------- سربرگ تزئینی ---------- */
+.hero{position:relative;text-align:center;padding:24px 16px 18px;overflow:hidden;background:var(--cream);border-bottom:3px double var(--gold)}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--green) 0 33.3%,var(--gold) 33.3% 66.6%,var(--red) 66.6%)}
+.corner{position:absolute;top:6px;width:min(27vw,130px);height:auto;pointer-events:none;z-index:0}
+.corner.r{right:0;transform:scaleX(-1)}
+.corner.l{left:0}
+.hero > *:not(.corner){position:relative;z-index:1}
+.seal{width:clamp(112px,34vw,150px);height:clamp(112px,34vw,150px);margin:0 auto;border-radius:50%;padding:5px;background:conic-gradient(var(--gold),var(--gold-l),var(--gold),var(--gold-d),var(--gold));box-shadow:0 10px 24px -10px rgba(13,43,33,.45)}
+.seal img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;display:block;border:3px solid var(--green)}
+.hero h1{margin:12px 0 0;font-weight:900;font-size:clamp(23px,6.6vw,32px);line-height:1.45;color:var(--green)}
+.hero h1 span{color:var(--red)}
+.div{display:block;width:150px;height:auto;margin:2px auto 0}
+.hero p{margin:2px auto 0;max-width:34ch;color:var(--muted);font-size:15px}
+.mechip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 6px 3px 14px;font-size:13.5px;color:var(--deep)}
+.mechip button{border:0;background:var(--cream);border-radius:99px;padding:2px 10px;font-size:12.5px;color:var(--red);font-weight:700;min-height:28px}
 
-/* نوار بانی‌ها */
-.ticker{background:var(--paper);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;position:relative;height:42px}
-.ticker .lbl{position:absolute;inset-inline-start:0;top:0;bottom:0;z-index:2;background:var(--red);color:#fff;font-weight:800;font-size:13.5px;display:flex;align-items:center;padding:0 12px}
-.ticker .run{display:inline-flex;gap:34px;padding-inline-start:100%;animation:run var(--dur,40s) linear infinite;line-height:42px;font-size:14px;color:var(--deep)}
-.ticker .run span b{color:var(--red)}
-.ticker .run span::before{content:"◆";color:var(--gold);margin-inline-end:8px;font-size:10px}
-@keyframes run{to{transform:translateX(100%)}}
-@media (prefers-reduced-motion:reduce){.ticker .run{animation:none;padding-inline-start:110px}}
+/* ---------- نوار آمار و بانیان ---------- */
+.proof{margin:6px 0 0;background:var(--deep);border-radius:var(--r);color:#fff;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.proof::before{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c59a3e' stroke-width='1.4'%3E%3Cpath d='M28 6l6.5 15.5L50 28l-15.5 6.5L28 50l-6.5-15.5L6 28l15.5-6.5z'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E")}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.stats div{padding:12px 6px 10px;text-align:center;line-height:1.35}
+.stats div + div{border-inline-start:1px solid rgba(234,214,160,.22)}
+.stats b{display:block;font-weight:900;font-size:clamp(19px,5.6vw,24px);color:var(--gold-l)}
+.stats small{font-size:12.5px;color:#d8e2dc}
+.ticker{position:relative;display:flex;align-items:stretch;background:rgba(0,0,0,.22);border-top:1px solid rgba(234,214,160,.22);height:42px}
+.ticker .lbl{flex:none;display:flex;align-items:center;gap:6px;background:var(--red);padding:0 12px;font-weight:700;font-size:13.5px;z-index:2}
+.ticker .vp{flex:1;overflow:hidden;position:relative}
+.ticker .run{position:absolute;top:0;right:0;display:flex;gap:30px;white-space:nowrap;line-height:42px;font-size:14px;animation:run var(--dur,40s) linear infinite;will-change:transform}
+.ticker:hover .run,.ticker:focus-within .run{animation-play-state:paused}
+.ticker .run span b{color:var(--gold-l);font-weight:700}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .run{animation:none;position:static;padding-inline-start:12px}}
 
-main{padding-bottom:120px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
-.lead{margin:0;color:var(--muted)}
-h2{font-size:20px;color:var(--deep);margin:8px 0 6px;font-weight:900}
+/* ---------- عنوان بخش ---------- */
+.sec{text-align:center;margin:26px 0 6px}
+.sec h2{margin:0;font-size:20px;font-weight:900;color:var(--deep)}
+.sec .div{width:120px;margin-top:0}
+.sec p{margin:0 auto;color:var(--muted);font-size:14.5px;max-width:40ch}
 
-/* سه گزینهٔ صفحهٔ اول */
-.goes{display:grid;gap:12px;margin-top:16px}
-.go{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:56px 1fr 20px;align-items:center;gap:14px;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px}
-.go:active{transform:scale(.99)}
-.go .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff}
-.go .ic svg{width:30px;height:30px}
-.go:nth-child(1) .ic{background:var(--green)}
-.go:nth-child(2) .ic{background:var(--red)}
-.go:nth-child(3) .ic{background:var(--gold);color:var(--deep)}
-.go b{display:block;font-size:18px;color:var(--deep);line-height:1.5}
+/* ---------- سه راه همراهی ---------- */
+.goes{display:grid;gap:12px;margin-top:10px}
+.go{display:grid;grid-template-columns:64px 1fr 24px;align-items:center;gap:14px;width:100%;text-align:right;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 14px 12px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,border-color .15s}
+.go::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--c)}
+.go:hover{border-color:var(--gold)}
+.go:active{transform:scale(.985)}
+.rose{width:64px;height:64px;position:relative;display:grid;place-items:center;color:#fff}
+.rose svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.rose svg.ic{position:relative;width:28px;height:28px}
+.go b{display:block;font-size:18px;font-weight:900;color:var(--deep);line-height:1.5}
 .go small{display:block;font-size:14px;color:var(--muted);line-height:1.6}
-.go .ar{color:var(--gold);font-size:22px;font-weight:900}
+.go .tag{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--green);background:#e9f2ec;border-radius:99px;padding:0 10px}
+.go .chev{color:var(--gold-d)}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0 0}
+.foot a{color:var(--green)}
+
+/* ---------- صفحه‌های داخلی ---------- */
+.dock .wrap{max-width:640px}
+.top{display:flex;align-items:center;gap:10px;padding:12px 0 0}
+.back{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:0 14px;min-height:44px;font-weight:700;color:var(--green)}
+.mini{display:flex;align-items:center;gap:8px;margin-inline-start:auto;font-weight:900;color:var(--green);font-size:15px}
+.mini img{width:36px;height:36px;border-radius:50%;border:2px solid var(--gold)}
+.lead{color:var(--muted);margin:4px 0 0;text-align:center}
 
 /* کارت بانکی */
-.bank{margin-top:16px;background:var(--paper);border-radius:18px;padding:6px;border:2px solid var(--gold)}
-.bank .in{border:1px solid var(--gold-l);border-radius:14px;padding:18px 16px;text-align:center;background:
- radial-gradient(circle at 0 0,rgba(179,38,42,.07) 0 60px,transparent 61px),radial-gradient(circle at 100% 100%,rgba(17,79,54,.08) 0 70px,transparent 71px)}
-.bank .who{font-weight:800;color:var(--green);line-height:1.7;margin:0 0 4px}
-.bank .who small{display:block;color:var(--muted);font-weight:500;font-size:13px}
-.acc{border-top:1px dashed var(--gold-l);margin-top:14px;padding-top:12px}
-.acc .t{color:var(--green);font-weight:800;font-size:15px}
-.acc .v{font-size:clamp(19px,6.2vw,30px);font-weight:900;color:var(--ink);letter-spacing:.5px;margin:2px 0 10px;word-break:break-all}
-.acc .v.sh{font-size:clamp(14px,4.2vw,20px);letter-spacing:.3px}
-.cp{border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:800;padding:10px 22px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
-.cp.ok{background:var(--gold);color:var(--deep)}
-.cp:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cardimg{margin-top:14px;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -14px rgba(13,43,33,.5);border:1px solid var(--gold);background:#f3ead4;aspect-ratio:2576/1449}
+.cardimg img{width:100%;height:100%;display:block;object-fit:cover}
+.quick{margin-top:16px;display:grid;gap:10px}
+.ticket{display:grid;grid-template-columns:auto 1fr auto;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.ticket .stub{align-self:stretch;display:grid;place-items:center;padding:0 12px;background:var(--green);color:var(--gold-l);font-weight:900;font-size:13px;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.5px}
+.ticket.sh .stub{background:var(--red);color:#fff}
+.ticket .val{padding:10px 12px;min-width:0}
+.ticket .val small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+.ticket .val .ltr{display:block;font-weight:900;font-size:clamp(15px,4.6vw,19px);letter-spacing:.6px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.ticket .val .ltr.long{font-size:clamp(13px,3.9vw,16px);letter-spacing:.2px;white-space:normal;overflow:visible;line-height:1.5}
+.cp{margin:8px;display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:76px;justify-content:center;border:1.5px solid var(--gold);background:#fbf5e6;border-radius:12px;color:var(--deep);font-weight:700;font-size:14px;padding:0 12px;transition:background .15s}
+.cp svg{width:18px;height:18px}
+.cp.ok{background:var(--green);border-color:var(--green);color:#fff}
+.ticket::before{content:"";position:absolute;top:-1px;bottom:-1px;inset-inline-end:92px;border-inline-start:2px dashed var(--line)}
 .note{background:#fbf4e3;border:1px solid var(--gold-l);border-radius:14px;padding:12px 14px;font-size:14.5px;color:var(--deep);margin-top:14px}
-.note a,.note button{all:unset;cursor:pointer;color:var(--red);font-weight:800;text-decoration:underline}
+.note button{border:0;background:none;padding:0;color:var(--red);font-weight:700;text-decoration:underline;min-height:24px}
 
 /* اقلام */
 .totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}
 .totals div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 4px;line-height:1.4}
-.totals b{display:block;font-size:20px;color:var(--deep)}
+.totals b{display:block;font-size:19px;font-weight:900;color:var(--deep)}
+.totals div:last-child b{color:var(--red)}
 .totals small{font-size:12.5px;color:var(--muted)}
 .items{display:grid;gap:10px;margin-top:14px}
-.it{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
-.it.on{border-color:var(--red)}
-.it.full{opacity:.7}
-.it .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.it .nm{font-weight:800;color:var(--deep);font-size:16px;line-height:1.5}
-.it .nums{font-size:13px;color:var(--muted);line-height:1.6;margin-top:4px;display:flex;flex-wrap:wrap;gap:2px 12px}
+.it{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;transition:border-color .15s}
+.it.on{border-color:var(--red);box-shadow:0 0 0 3px rgba(179,38,42,.1)}
+.it.full{opacity:.65}
+.it .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.it .nm{font-weight:900;color:var(--deep);font-size:16px;line-height:1.5}
+.it .nums{font-size:13px;color:var(--muted);line-height:1.6;margin-top:3px;display:flex;flex-wrap:wrap;gap:0 12px}
 .it .nums span{white-space:nowrap}
 .it .nums b{color:var(--ink)}
-.it .nums .rem{color:var(--red);font-weight:800}
-.bar{height:7px;border-radius:9px;background:#ece5d2;overflow:hidden;margin:8px 0 2px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#2f7a55);border-radius:9px}
+.it .nums .rem{color:var(--red);font-weight:700}
+.bar{height:6px;border-radius:9px;background:#efe6cf;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:9px}
 .step{display:flex;align-items:center;gap:4px;flex:none}
-.step button{width:38px;height:38px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:22px;font-weight:700;line-height:1;cursor:pointer;color:var(--deep)}
+.step button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:22px;font-weight:700;line-height:1;color:var(--deep);display:grid;place-items:center}
 .step button.plus{background:var(--red);border-color:var(--red);color:#fff}
 .step button:disabled{opacity:.35;cursor:default}
-.step input{width:62px;height:38px;text-align:center;border:1.5px solid var(--line);border-radius:12px;font-weight:800;font-size:16px;padding:0;background:#fff}
+.step input{width:60px;height:44px;text-align:center;border:1.5px solid var(--line);border-radius:12px;font-weight:900;font-size:16px;padding:0;background:#fff}
 .step input:focus{outline:none;border-color:var(--red)}
-.u{font-size:12px;color:var(--muted);text-align:center;margin-top:2px}
-.badge{display:inline-block;background:var(--green);color:#fff;border-radius:99px;font-size:12px;padding:1px 10px;font-weight:700}
+.u{font-size:12px;color:var(--muted);text-align:center;margin-top:1px}
+.badge{display:inline-block;background:var(--green);color:#fff;border-radius:99px;font-size:12px;padding:0 10px;font-weight:700}
 
 /* عرصه‌ها */
 .fields{display:grid;gap:10px;margin-top:14px}
-.f{background:var(--paper);border:2px solid var(--line);border-radius:16px;overflow:hidden}
-.f.on{border-color:var(--green);box-shadow:0 0 0 3px rgba(17,79,54,.14)}
-.pick{all:unset;box-sizing:border-box;display:grid;grid-template-columns:40px 1fr 26px;align-items:center;gap:12px;width:100%;padding:14px 14px 10px;cursor:pointer}
-.pick:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;border-radius:14px}
-.fn{width:40px;height:40px;border-radius:12px;background:var(--green);color:var(--gold-l);display:grid;place-items:center;font-weight:900;font-size:18px}
-.f:nth-child(2n) .fn{background:var(--red);color:#fff}
-.pick b{display:block;font-size:16px;color:var(--deep);line-height:1.5}
+.f{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.f.on{border-color:var(--green);box-shadow:0 0 0 3px rgba(17,79,54,.12)}
+.pick{display:grid;grid-template-columns:42px 1fr 28px;align-items:center;gap:12px;width:100%;padding:14px 14px 8px;border:0;background:none;text-align:right}
+.fn{width:42px;height:42px;display:grid;place-items:center;position:relative;color:#fff;font-weight:900;font-size:17px}
+.fn svg{position:absolute;inset:0;width:100%;height:100%}
+.fn span{position:relative}
+.pick b{display:block;font-size:16px;font-weight:900;color:var(--deep);line-height:1.5}
 .pick small{display:block;color:var(--muted);font-size:13.5px;line-height:1.6}
-.chk{width:24px;height:24px;border-radius:7px;border:2px solid #b9b09a;display:grid;place-items:center;color:#fff;font-size:16px;font-weight:900}
+.chk{width:26px;height:26px;border-radius:8px;border:2px solid #bfb49a;display:grid;place-items:center;color:#fff}
+.chk svg{width:16px;height:16px;opacity:0}
 .f.on .chk{border-color:var(--green);background:var(--green)}
-.more{all:unset;cursor:pointer;display:block;margin:0 14px 12px;font-size:13.5px;color:var(--red);font-weight:700}
+.f.on .chk svg{opacity:1}
+.more{display:block;border:0;background:none;margin:0 14px 10px;padding:0;min-height:32px;font-size:13.5px;color:var(--red);font-weight:700}
 .f ul{margin:0;padding:0 14px 14px;padding-inline-start:68px;list-style:none;display:none}
 .f.open ul{display:block}
 .f li{position:relative;font-size:14.5px;line-height:1.8;padding:3px 0}
-.f li::before{content:"";position:absolute;inset-inline-start:-14px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.f li::before{content:"";position:absolute;inset-inline-start:-14px;top:12px;width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
 
 /* نوار پایین */
-.dock{position:fixed;inset:auto 0 0 0;background:rgba(255,253,247,.97);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+main{padding-bottom:120px}
+.dock{position:fixed;inset:auto 0 0 0;background:rgba(255,253,248,.97);border-top:2px solid var(--gold);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
 .dock .wrap{display:flex;align-items:center;gap:12px}
-.dock .sum{flex:1;font-size:14px;color:var(--muted);line-height:1.5}
+.dock .sum{flex:1;font-size:13.5px;color:var(--muted);line-height:1.5;min-width:0}
 .dock .sum b{display:block;color:var(--deep);font-size:15px}
-.btn{border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:16px;padding:13px 20px;cursor:pointer;flex:none}
+.btn{border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:900;font-size:16px;padding:0 22px;min-height:50px;flex:none}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.green{background:var(--green)}
 .btn.line{background:transparent;color:var(--green);border:2px solid var(--green)}
-.btn.wide{width:100%;margin-top:14px}
-.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.wide{width:100%;margin-top:12px}
 
-/* برگهٔ پایین‌صفحه (پروفایل، راهنما، تأیید) */
+/* برگهٔ پایین‌صفحه */
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(13,43,33,.55);display:flex;align-items:flex-end;justify-content:center}
-.sheet .bx{background:var(--paper);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease-out}
+.sheet .bx{background:var(--paper);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease-out;border-top:4px solid var(--gold)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.sheet .bx{animation:none}}
+@media (prefers-reduced-motion:reduce){.sheet .bx{animation:none}.go{transition:none}}
 @media(min-width:600px){.sheet{align-items:center}.sheet .bx{border-radius:22px}}
-.sheet h3{margin:0 0 4px;font-size:19px;color:var(--deep)}
-.sheet p{margin:0 0 8px;color:var(--muted);font-size:14.5px}
+.sheet h3{margin:0 0 4px;font-size:19px;font-weight:900;color:var(--deep)}
+.sheet p{margin:0 0 6px;color:var(--muted);font-size:14.5px}
 label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 4px;color:var(--deep)}
-.sheet input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+label small{font-weight:400;color:var(--muted)}
+.sheet input{width:100%;padding:0 14px;height:50px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
 .sheet input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(17,79,54,.15)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .err{color:var(--red-d);font-weight:700;font-size:14.5px;min-height:1.4em;margin:8px 0 0}
 .guide{list-style:none;margin:12px 0 0;padding:0;counter-reset:g}
-.guide li{counter-increment:g;display:grid;grid-template-columns:32px 1fr;gap:10px;margin-bottom:10px;font-size:15px;line-height:1.8}
-.guide li::before{content:counter(g,persian);width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900}
+.guide li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;gap:10px;margin-bottom:10px;font-size:15px;line-height:1.8}
+.guide li::before{content:counter(g,persian);width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900}
 .sel{list-style:none;margin:10px 0 0;padding:0}
-.sel li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sel li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .sel li b{color:var(--red);white-space:nowrap}
 
 /* پایان */
-.done{text-align:center;padding:26px 18px}
-.done .ok{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 10px;font-size:34px;font-weight:900}
-.done h3{margin:0 0 8px;font-size:21px;color:var(--deep)}
+.done{text-align:center;padding:26px 18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);margin-top:16px;box-shadow:var(--shadow)}
+.done .ok{width:68px;height:68px;margin:0 auto 6px;color:#fff;position:relative;display:grid;place-items:center}
+.done .ok svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.done .ok svg.ic{position:relative;width:30px;height:30px}
+.done h3{margin:0 0 8px;font-size:21px;font-weight:900;color:var(--deep)}
 .done p{margin:0 0 6px;color:var(--muted)}
 .done .sel{text-align:right}
-.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;z-index:30;font-size:15px}
-.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:26px}
-.foot a{color:var(--green)}
-.load{text-align:center;color:var(--muted);padding:30px 0}
+/* ---------- رایانه و تبلت ---------- */
+@media(min-width:900px){
+ .wrap.wide{max-width:1060px}
+ .corner{width:190px}
+ .hero{padding:30px 16px 24px}
+ .hero p{max-width:52ch}
+ .goes{grid-template-columns:repeat(3,1fr);gap:16px}
+ .go{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 20px 22px;gap:10px;align-content:start}
+ .go::after{inset-block:auto 0;inset-inline:0;width:auto;height:5px}
+ .go .rose{width:84px;height:84px}
+ .go .rose svg.ic{width:36px;height:36px}
+ .go .chev{display:none}
+ .go:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(13,43,33,.4)}
+ .proof .stats b{font-size:28px}
+ .moneygrid{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+ .moneygrid .cardimg{margin-top:0}
+ .moneygrid .sec{margin-top:0!important}
+ .items{grid-template-columns:1fr 1fr}
+ .fields{grid-template-columns:1fr 1fr;align-items:start}
+ .totals{max-width:620px;margin-inline:auto}
+ .dock .wrap{max-width:1060px}
+}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;z-index:30;font-size:15px;border:1px solid var(--gold)}
 </style>
 </head>
 <body>
-<header class="head"><div class="wrap">
-  <img src="/banovan-logo.webp" alt="نشان طرح" width="72" height="72">
-  <div><h1 id="title">بانوان مبعوث، پیشران خط مقدم</h1><p class="me" id="me" hidden></p></div>
-</div></header>
-<div class="ticker" id="ticker" hidden><span class="lbl">بانیان</span><div class="run" id="run"></div></div>
-
-<main class="wrap" id="app"><p class="load">در حال بارگذاری...</p></main>
+<div id="view"></div>
 <div class="dock" id="dock" hidden><div class="wrap"><div class="sum" id="sum"></div><button class="btn" id="dockBtn"></button></div></div>
 
-<script src="/app.js"></script>
 <script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbwbNCuXnyqKQECVikgn_THmzUqxG7VKLB4EobEAL53DZB5skCHYxCDZs6Y9jX8RY4Qi/exec';
+var FIELDS = [{"t": "جهاد فکری", "s": "ایجاد و تکثیر گروه‌های فکر و اندیشه", "b": ["تقویت عقلانیت دینی و انقلابی از طریق سیرهای مطالعاتی", "انتقال گفتمان الگوی سوم زن؛ زن مسلمان انقلابی مبارز در سه ساحت فردی، خانوادگی و اجتماعی", "ایجاد و تکثیر پاتوق‌ها و مواکب گفت‌وگو در میدان‌ها برای تبیین اندیشهٔ رهبری", "تقویت هویت خردمندانه برای خودباوری و دشمن‌شناسی"]}, {"t": "جهاد تبیین", "s": "روایت، هنر و رسانه", "b": ["تبیین پیام‌های رهبری", "روایت فتوحات و پیشرفت", "روایت الگوی زن مسلمان انقلابی مبارز", "روایت شهدای زن، با تأکید بر شهدای خانوادهٔ رهبر شهید و شهدای میناب", "روایت ایستادگی و حماسه‌سرایی: شعرخوانی، موسیقی، مداحی، سرود، تئاتر، رجزخوانی، پرده‌خوانی و...", "روایت مواسات و کمک‌های مؤمنانه", "روایت حضور و نقش‌آفرینی مردم در میدان", "افشای طرح‌ها و نقشه‌های دشمن", "روایت افول آمریکا و اسرائیل", "روشنگری دربارهٔ شبهات"]}, {"t": "جهاد تربیت نسل و تحکیم خانواده", "s": "لشکر حق در برابر لشکر باطل", "b": ["حمایت از ازدواج آسان", "حمایت از راهکارهای تحکیم بنیان خانواده", "حمایت از فرزندآوری", "تربیت کودک و نوجوان آگاه، مسئول و متعهد"]}, {"t": "جهاد حمایت از اقتصاد مقاومتی", "s": "تولید، مصرف و بازار ایرانی", "b": ["مشارکت و سرمایه‌گذاری خرد در تولید محصولات ایرانی (نوشت‌افزار، اسباب‌بازی و...)", "مدیریت اقتصاد خانواده و صرفه‌جویی در مصرف", "تولید و ترویج محصولات خانگی", "برپایی بازارچهٔ تولیدات خانگی در میدان‌ها، هیئت‌ها و...", "معرفی و روایت کالای ایرانی در خانه، میدان، مدرسه و...", "راه‌اندازی تعاونی در مجموعه‌های مردمی، هیئت‌ها و محله‌ها", "معرفی و تحریم کالاهای صهیونیستی در خانه، میدان، مدرسه و..."]}, {"t": "جهاد معنوی در زیست‌بوم تربیتی", "s": "ترویج روایت الهی در تبیین صحنه و تصحیح نگرش", "b": ["ایجاد و تکثیر روضه‌های خانگی", "ایجاد و تکثیر خانه‌های قرآنی", "برگزاری اعتکاف‌های دختران و بانوان", "برگزاری هیئت‌های دختران و بانوان", "دعا و توسل در میدان‌ها: سورهٔ فتح، دعای توسل، دعای چهاردهم صحیفهٔ سجادیه، نماز استغاثه و...", "ایجاد و تکثیر مهدیه‌های خانگی"]}, {"t": "جهاد خدمت و کمک مؤمنانه", "s": "هر ایرانی، یک خدمت", "b": ["حمایت از جبههٔ مقاومت", "تکریم مستمر خانوادهٔ شهدا، ایثارگران و آسیب‌دیدگان جنگ", "آمادگی برای بحران‌ها با آموزش کمک‌های اولیه", "هر ایرانی یک خدمت: به میدان، محله، مسجد، همسایه، مدرسه، اقوام و...", "شناسایی متخصصان محله و فعال کردنشان در مسجد و گروه‌های جهادی برای حل مسائل"]}, {"t": "جهاد دعوت به یاری جبههٔ حق", "s": "دعوت و پیوند", "b": ["دعوت دختران و بانوان مستعد", "معرفی عرصه‌های نبرد بانوان", "اتصال به ظرفیت‌های فعال"]}];
+var DEFAULT_STATE = {"conf": {"title": "بانوان مبعوث، پیشران خط مقدم", "intro": "سه راه برای همراهی داریم. یکی را انتخاب کنید؛ هر کدام فقط یک دقیقه وقت می‌گیرد.", "holder": "جبهه مردمی فرهنگی اجتماعی انقلاب اسلامی استان سمنان", "card": "5892107046924885", "sheba": "IR510150000003120090272312", "moneyText": "هر مبلغی که در توان دارید به این کارت یا شماره شبا واریز کنید. با زدن دکمهٔ «کپی»، شماره کپی می‌شود و می‌توانید آن را در برنامهٔ بانکی بچسبانید.", "itemsTitle": "مواسات بانوان فعال استان سمنان", "itemsGuide": "جلوی هر کالایی که می‌توانید تأمین کنید، تعداد را با دکمه‌های + و − مشخص کنید.|برای هر کالا نوشته‌ایم چقدر لازم است، چقدر تأمین شده و چقدر مانده.|در پایین صفحه «ثبت بانی‌شدن» را بزنید. بعد برای هماهنگی تحویل با شما تماس می‌گیریم.", "itemsNote": "اگر برایتان راحت‌تر است، مبلغ مورد نظرتان را به شماره کارت یا شبای ما واریز کنید تا خرید را خودمان انجام دهیم.", "fieldsIntro": "یک یا چند عرصه را که دوست دارید در آن فعالیت کنید انتخاب کنید و «تأیید» را بزنید.", "thanks": "خدا قبول کند. به‌زودی برای هماهنگی با شما تماس می‌گیریم.", "items": [{"id": "i1", "n": "آب معدنی کوچک", "u": "بطری", "need": 10000, "base": 0, "got": 0}, {"id": "i2", "n": "خشکبار", "u": "کیلو", "need": 100, "base": 0, "got": 0}, {"id": "i3", "n": "پماد گزیدگی", "u": "عدد", "need": 1000, "base": 0, "got": 0}, {"id": "i4", "n": "پشه‌بند یک‌نفره رنگ خاکی", "u": "عدد", "need": 1000, "base": 0, "got": 0}, {"id": "i5", "n": "برنج", "u": "کیلو", "need": 2000, "base": 0, "got": 0}, {"id": "i6", "n": "روغن جامد پنج‌کیلویی", "u": "حلب", "need": 500, "base": 0, "got": 0}, {"id": "i7", "n": "روغن سرخ‌کردنی ۹۰۰ گرمی", "u": "بطری", "need": 1000, "base": 0, "got": 0}, {"id": "i8", "n": "رب گوجه", "u": "قوطی", "need": 250, "base": 0, "got": 0}, {"id": "i9", "n": "شکر", "u": "کیلو", "need": 400, "base": 0, "got": 0}, {"id": "i10", "n": "سویا یک‌کیلویی", "u": "بسته", "need": 1000, "base": 0, "got": 0}, {"id": "i11", "n": "لپه", "u": "کیلو", "need": 150, "base": 0, "got": 0}, {"id": "i12", "n": "لوبیا قرمز", "u": "کیلو", "need": 100, "base": 0, "got": 0}, {"id": "i13", "n": "عدس", "u": "کیلو", "need": 300, "base": 0, "got": 0}, {"id": "i14", "n": "کلمن آب", "u": "عدد", "need": 100, "base": 0, "got": 0}, {"id": "i15", "n": "ماکارونی", "u": "بسته", "need": 500, "base": 0, "got": 0}, {"id": "i16", "n": "زیرانداز حصیری یک‌نفره", "u": "عدد", "need": 1000, "base": 0, "got": 0}, {"id": "i17", "n": "قهوه و نسکافه (برای بیدار ماندن)", "u": "بسته", "need": 0, "base": 0, "got": 0}, {"id": "i18", "n": "پتو", "u": "عدد", "need": 2000, "base": 0, "got": 0}, {"id": "i19", "n": "لباس گرم", "u": "دست", "need": 1000, "base": 0, "got": 0}, {"id": "i20", "n": "دستکش", "u": "جفت", "need": 1000, "base": 0, "got": 0}]}, "recent": [], "fields": ["جهاد فکری", "جهاد تبیین", "جهاد تربیت نسل و تحکیم خانواده", "جهاد حمایت از اقتصاد مقاومتی", "جهاد معنوی در زیست‌بوم تربیتی", "جهاد خدمت و کمک مؤمنانه", "جهاد دعوت به یاری جبههٔ حق"], "donors": 0};
+
 /* ---------- ابزار ---------- */
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 var FA = '۰۱۲۳۴۵۶۷۸۹';
 function fa(n) { return Number(n || 0).toLocaleString('fa-IR'); }
 function faD(s) { return String(s).replace(/\d/g, function (d) { return FA[d]; }); }
@@ -184,130 +252,177 @@ function enDigits(s) { return String(s || '').replace(/[۰-۹]/g, function (d) {
 function normPhone(s) { s = enDigits(s).replace(/\D/g, ''); if (s.indexOf('98') === 0) s = '0' + s.slice(2); if (s.length === 10 && s[0] === '9') s = '0' + s; return s; }
 function store(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function read(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
-var ICON = {
-  money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>',
-  items: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 12 4l8.5 4.5v7L12 20l-8.5-4.5z"/><path d="M3.5 8.5 12 13l8.5-4.5M12 13v7"/></svg>',
-  fields: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2.5 4L16 12H5"/></svg>'
+function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
+function api(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }), keepalive: true })
+    .then(function (r) { return r.json(); }, function () { throw new Error('ارتباط با سرور برقرار نشد. اینترنت را بررسی کنید و دوباره بزنید.'); })
+    .then(function (j) { if (!j.ok) throw new Error(j.error || 'خطا'); return j.data; });
+}
+/* گل هشت‌پر لوگو، پشت آیکن‌ها */
+function rose(fill, stroke) {
+  var p = '';
+  for (var i = 0; i < 8; i++) p += '<ellipse cx="32" cy="15" rx="9.5" ry="13" transform="rotate(' + (i * 45) + ' 32 32)"/>';
+  return '<svg class="bg" viewBox="0 0 64 64" aria-hidden="true"><g fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6">' + p + '</g><circle cx="32" cy="32" r="17" fill="' + fill + '"/></svg>';
+}
+var IC = {
+  money: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>',
+  items: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 12 4l8.5 4.5v7L12 20l-8.5-4.5z"/><path d="M3.5 8.5 12 13l8.5-4.5M12 13v7"/></svg>',
+  fields: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2.5 4L16 12H5"/></svg>',
+  check: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
+  chev: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
 };
+var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* ---------- داده ---------- */
-var ME = read('bv_me'), ST = read('bv_state'), PICK = {}, FPICK = {};
-function C() { return (ST && ST.conf) || {}; }
-function fieldList() { return BANOVAN_FIELDS; }
+var ME = read('bv_me'), ST = read('bv_state') || DEFAULT_STATE, PICK = {}, FPICK = {};
+function C() { return ST.conf || {}; }
+function meName() { return ME ? ((ME.first || '') + ' ' + (ME.last || '')).trim() : ''; }
 function loadState() {
-  return api('bvState').then(function (s) { ST = s; store('bv_state', s); drawTicker(); return s; });
+  return api('bvState').then(function (s) { ST = s; store('bv_state', s); return s; });
 }
-function drawMe() {
-  var m = $('me');
-  if (!ME) { m.hidden = true; return; }
-  m.hidden = false;
-  m.innerHTML = esc(ME.first + ' ' + ME.last) + ' <button id="meEdit" type="button">ویرایش</button>';
-  $('meEdit').onclick = function () { profile(null); };
+function totals() {
+  var need = 0, got = 0;
+  (C().items || []).forEach(function (it) { if (it.need) { need += it.need; got += Math.min(it.got || 0, it.need); } });
+  return { need: need, got: got, pct: need ? Math.round(got * 100 / need) : 0 };
 }
-function drawTicker() {
-  var r = (ST && ST.recent) || [];
-  if (!r.length) { $('ticker').hidden = true; return; }
-  $('ticker').hidden = false;
-  $('run').innerHTML = r.map(function (x) {
-    return '<span><span class="num-en">' + esc(faD(x.m)) + '</span> بانی <b>' + fa(x.q) + ' ' + esc(x.u) + ' ' + esc(x.i) + '</b> شد؛ خدا قبول کند</span>';
-  }).join('');
-  $('run').style.setProperty('--dur', Math.max(25, r.length * 7) + 's');
+/* ثبت پس‌زمینه (اگر اینترنت قطع بود، بعداً دوباره فرستاده می‌شود) */
+function bg(fn, a, b) {
+  var q = read('bv_q') || []; q.push([fn, a, b]); store('bv_q', q); flush();
+}
+var flushing = false;
+function flush() {
+  if (flushing) return; var q = read('bv_q') || []; if (!q.length) return;
+  flushing = true;
+  api.apply(null, q[0]).then(function () { var r = read('bv_q') || []; r.shift(); store('bv_q', r); flushing = false; flush(); },
+    function () { flushing = false; setTimeout(flush, 8000); });
 }
 
-/* ---------- پروفایل (فقط یک بار) ---------- */
+/* ---------- قطعه‌های مشترک ---------- */
+function hero(full) {
+  var t = C().title || 'بانوان مبعوث، پیشران خط مقدم', i = t.indexOf('،');
+  var title = i > 0 ? esc(t.slice(0, i + 1)) + ' <span>' + esc(t.slice(i + 1).trim()) + '</span>' : esc(t);
+  return '<header class="hero"><img class="corner r" src="/bv-corner.webp" alt="" aria-hidden="true"><img class="corner l" src="/bv-corner.webp" alt="" aria-hidden="true">' +
+    '<div class="seal"><img src="/banovan-logo.webp" alt="نشان عرصه‌های نبرد بانوان" width="150" height="150" fetchpriority="high"></div>' +
+    '<h1>' + title + '</h1><img class="div" src="/bv-div.webp" alt="" aria-hidden="true" width="150" height="58">' +
+    '<p>' + esc(C().intro || '') + '</p>' +
+    (ME ? '<div class="mechip"><span>' + esc(meName() || faD(ME.phone)) + '</span><button type="button" id="meEdit">ویرایش</button></div>' : '') +
+    '</header>';
+}
+function proof() {
+  var t = totals(), r = ST.recent || [];
+  var tick = r.length ? '<div class="ticker" tabindex="0" aria-label="آخرین بانیان"><span class="lbl">بانیان</span><div class="vp"><div class="run" style="--dur:' + Math.max(24, r.length * 6) + 's">' +
+    (function () { var one = r.map(function (x) { return '<span><span class="ltr">' + esc(faD(x.m)) + '</span> بانی <b>' + fa(x.q) + ' ' + esc(x.u) + ' ' + esc(x.i) + '</b> شد؛ خدا قبول کند</span>'; }).join(''); return one + one; })() +
+    '</div></div></div>' : '';
+  return '<section class="proof" aria-label="آمار"><div class="stats"><div><b>' + fa(ST.donors || 0) + '</b><small>بانی تا این لحظه</small></div>' +
+    '<div><b>٪' + fa(t.pct) + '</b><small>از نیازها تأمین شد</small></div><div><b>' + fa((C().items || []).length) + '</b><small>قلم نیازمندی</small></div></div>' + tick + '</section>';
+}
+function topBar() {
+  return '<div class="top"><button class="back" type="button" onclick="location.hash=\'\'">' + IC.back + 'بازگشت</button>' +
+    '<span class="mini"><img src="/banovan-logo.webp" alt="" width="36" height="36">بانوان مبعوث</span></div>';
+}
+function secHead(h, p) { return '<div class="sec"><h2>' + esc(h) + '</h2><img class="div" src="/bv-div.webp" alt="" aria-hidden="true" width="120" height="46">' + (p ? '<p>' + esc(p) + '</p>' : '') + '</div>'; }
+function bindMe() { var b = $('meEdit'); if (b) b.onclick = function () { profile(null); }; }
+
+/* ---------- شمارهٔ همراه (فقط یک بار؛ نام اختیاری) ---------- */
 function profile(next) {
   var s = document.createElement('div'); s.className = 'sheet';
-  s.innerHTML = '<div class="bx" role="dialog" aria-modal="true" aria-labelledby="pt"><h3 id="pt">لطفاً اطلاعات خودتان را وارد کنید</h3>' +
-    '<p>فقط همین یک بار. بعد مستقیم وارد بخش انتخابی می‌شوید.</p>' +
-    '<form id="pf" novalidate><label for="pfirst">نام</label><input id="pfirst" autocomplete="given-name" maxlength="40">' +
-    '<label for="plast">نام خانوادگی</label><input id="plast" autocomplete="family-name" maxlength="40">' +
-    '<label for="pphone">شمارهٔ همراه</label><input id="pphone" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxxx" maxlength="14" style="text-align:left">' +
-    '<p class="err" id="perr" role="alert"></p><button class="btn green wide" id="pgo">تأیید و ادامه</button>' +
+  s.innerHTML = '<div class="bx" role="dialog" aria-modal="true" aria-labelledby="pt"><h3 id="pt">شمارهٔ همراه شما</h3>' +
+    '<p>برای هماهنگی، فقط شمارهٔ همراه لازم است. نوشتن نام اختیاری است.</p>' +
+    '<form id="pf" novalidate><label for="pphone">شمارهٔ همراه</label><input id="pphone" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxxx" maxlength="14" style="text-align:left">' +
+    '<div class="two"><div><label for="pfirst">نام <small>(اختیاری)</small></label><input id="pfirst" autocomplete="given-name" maxlength="40"></div>' +
+    '<div><label for="plast">نام خانوادگی <small>(اختیاری)</small></label><input id="plast" autocomplete="family-name" maxlength="40"></div></div>' +
+    '<p class="err" id="perr" role="alert"></p><button class="btn green wide" id="pgo">ادامه</button>' +
     '<button type="button" class="btn line wide" id="pno" style="margin-top:8px">انصراف</button></form></div>';
   document.body.appendChild(s);
-  if (ME) { $('pfirst').value = ME.first; $('plast').value = ME.last; $('pphone').value = ME.phone; }
-  setTimeout(function () { $('pfirst').focus(); }, 50);
+  if (ME) { $('pfirst').value = ME.first || ''; $('plast').value = ME.last || ''; $('pphone').value = ME.phone; }
+  setTimeout(function () { $('pphone').focus(); }, 60);
   function close() { s.remove(); }
   $('pno').onclick = close;
   s.onclick = function (e) { if (e.target === s) close(); };
   $('pf').onsubmit = function (e) {
     e.preventDefault();
-    var first = $('pfirst').value.trim(), last = $('plast').value.trim(), phone = normPhone($('pphone').value), err = $('perr');
-    if (first.length < 2) { err.textContent = 'نام را بنویسید.'; $('pfirst').focus(); return; }
-    if (last.length < 2) { err.textContent = 'نام خانوادگی را بنویسید.'; $('plast').focus(); return; }
-    if (!/^09\d{9}$/.test(phone)) { err.textContent = 'شمارهٔ همراه باید ۱۱ رقم و با ۰۹ شروع شود.'; $('pphone').focus(); return; }
-    $('pgo').disabled = true; $('pgo').textContent = 'در حال ثبت...'; err.textContent = '';
-    api('bvJoin', { first: first, last: last, phone: phone }).then(function (me) {
-      ME = me; store('bv_me', me); drawMe(); close(); if (next) location.hash = next;
-    }).catch(function (x) { err.textContent = x.message; $('pgo').disabled = false; $('pgo').textContent = 'تأیید و ادامه'; });
-  };
-}
-function need(fn) {
-  return function (x) {
-    if (/پیدا نشد/.test(x.message)) { ME = null; store('bv_me', null); drawMe(); toast('یک بار دیگر اطلاعاتتان را وارد کنید'); profile(location.hash); return; }
-    if (fn) fn(x); else toast(x.message);
+    var phone = normPhone($('pphone').value);
+    if (!/^09\d{9}$/.test(phone)) { $('perr').textContent = 'شمارهٔ همراه باید ۱۱ رقم و با ۰۹ شروع شود.'; $('pphone').focus(); return; }
+    ME = { phone: phone, first: $('pfirst').value.trim().slice(0, 40), last: $('plast').value.trim().slice(0, 40) };
+    store('bv_me', ME); bg('bvJoin', ME); close();
+    if (next) location.hash = next; else route();
   };
 }
 
 /* ---------- مسیرها ---------- */
 function dock(sum, label, fn) {
   if (!label) { $('dock').hidden = true; return; }
-  $('dock').hidden = false; $('sum').innerHTML = sum; $('dockBtn').textContent = label; $('dockBtn').onclick = fn;
+  $('dock').hidden = false; $('sum').innerHTML = sum; $('dockBtn').textContent = label; $('dockBtn').onclick = fn; $('dockBtn').disabled = false;
 }
+var CUR = '';
 function route() {
   var h = location.hash.replace('#', '');
-  window.scrollTo(0, 0);
-  if (h && !ME) { location.replace('#'); return; }
+  if ((h === 'items' || h === 'fields') && !ME) { location.replace('#'); return; }
+  if (h !== CUR) window.scrollTo(0, 0);
+  CUR = h;
   if (h === 'money') return money();
   if (h === 'items') return items();
   if (h === 'fields') return fields();
   home();
 }
 window.addEventListener('hashchange', route);
-function backBtn() { return '<button class="back" type="button" onclick="location.hash=\'\'">→ بازگشت</button>'; }
 
 /* ---------- صفحهٔ اول ---------- */
 function home() {
   dock();
-  $('app').innerHTML = '<section class="card"><p class="lead">' + esc(C().intro || '') + '</p></section>' +
+  var opt = function (to, color, stroke, icon, title, sub, tag) {
+    return '<button class="go" data-to="' + to + '" style="--c:' + color + '"><span class="rose">' + rose(color, stroke) + icon + '</span>' +
+      '<span><b>' + title + '</b><small>' + sub + '</small>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '</span><span class="chev">' + IC.chev + '</span></button>';
+  };
+  $('view').innerHTML = hero() + '<main class="wrap wide" style="padding-bottom:30px">' + proof() +
+    secHead('سه راه همراهی', 'یکی را انتخاب کنید؛ هر کدام کمتر از یک دقیقه وقت می‌گیرد.') +
     '<div class="goes">' +
-    '<button class="go" data-to="money"><span class="ic">' + ICON.money + '</span><span><b>کمک مالی</b><small>شماره کارت یا شبا را کپی کنید و مبلغ دلخواه را واریز کنید</small></span><span class="ar">‹</span></button>' +
-    '<button class="go" data-to="items"><span class="ic">' + ICON.items + '</span><span><b>اهدای اقلام و کالا</b><small>بانی بخشی از نیازمندی‌های بانوان شوید</small></span><span class="ar">‹</span></button>' +
-    '<button class="go" data-to="fields"><span class="ic">' + ICON.fields + '</span><span><b>انتخاب عرصهٔ فعالیت</b><small>یک یا چند عرصه از هفت عرصهٔ نبرد بانوان</small></span><span class="ar">‹</span></button>' +
-    '</div><p class="foot">حلقه وصل · سمنان — <a href="/">halghevaslsemnan</a></p>';
+    opt('money', '#114f36', '#c59a3e', IC.money, 'کمک مالی', 'کارت یا شبا را کپی کنید و هر مبلغی خواستید واریز کنید', 'بدون نیاز به نام و شماره') +
+    opt('items', '#b3262a', '#c59a3e', IC.items, 'اهدای اقلام و کالا', 'بانی بخشی از نیازمندی‌های بانوان شوید', '') +
+    opt('fields', '#9c7826', '#114f36', IC.fields, 'انتخاب عرصهٔ فعالیت', 'یک یا چند عرصه از هفت عرصهٔ نبرد بانوان', '') +
+    '</div><p class="foot">حلقه وصل · سمنان — <a href="/">halghevaslsemnan</a></p></main>';
+  bindMe();
   [].forEach.call(document.querySelectorAll('.go'), function (b) {
-    b.onclick = function () { var to = b.dataset.to; if (ME) location.hash = to; else profile(to); };
+    b.onclick = function () { var to = b.dataset.to; if (to === 'money' || ME) location.hash = to; else profile(to); };
   });
 }
 
-/* ---------- کمک مالی ---------- */
+/* ---------- کمک مالی (بدون نیاز به نام و شماره) ---------- */
 function group(s, n) { return s.replace(new RegExp('(.{' + n + '})', 'g'), '$1 ').trim(); }
 function copyText(t) {
-  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(function () { return legacyCopy(t); });
+  return legacyCopy(t);
+}
+function legacyCopy(t) {
   return new Promise(function (ok, no) {
     var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0';
     document.body.appendChild(a); a.select(); try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } a.remove();
   });
 }
+function who() { return ME ? ME : ''; }
 function money() {
   dock();
   var c = C(), card = String(c.card || ''), sheba = String(c.sheba || '').toUpperCase();
   if (sheba && sheba.indexOf('IR') !== 0) sheba = 'IR' + sheba;
-  $('app').innerHTML = backBtn() + '<h2>کمک مالی</h2><p class="lead">' + esc(c.moneyText || '') + '</p>' +
-    '<div class="bank"><div class="in"><p class="who"><small>به نام</small>' + esc(c.holder || '') + '</p>' +
-    '<div class="acc"><div class="t">شماره کارت</div><div class="v num-en">' + esc(group(card, 4)) + '</div><button class="cp" data-k="card">کپی شماره کارت</button></div>' +
-    '<div class="acc"><div class="t">شماره شبا</div><div class="v sh num-en">' + esc(group(sheba, 4)) + '</div><button class="cp" data-k="sheba">کپی شماره شبا</button></div>' +
-    '</div></div><p class="note">خدا قبول کند. هر مبلغی، هرچند کم، به کار بانوان فعال استان می‌آید.</p>';
-  api('bvEvent', ME.phone, 'money').catch(function () {});
+  $('view').innerHTML = '<main class="wrap wide">' + topBar() + secHead('کمک مالی', c.moneyText || '') +
+    '<div class="moneygrid"><div class="cardimg"><img src="/bv-card.webp" alt="کارت حساب: شماره کارت ' + esc(group(card, 4)) + '، شماره شبا ' + esc(group(sheba, 4)) + '، به نام ' + esc(c.holder || '') + '" width="1100" height="619"></div>' +
+    '<div><div class="sec" style="margin-top:20px"><h2 style="font-size:17px">کپی سریع</h2></div>' +
+    '<div class="quick">' +
+    '<div class="ticket"><span class="stub">کارت</span><div class="val"><small>شماره کارت</small><span class="ltr">' + esc(group(card, 4)) + '</span></div><button class="cp" data-k="card" aria-label="کپی شماره کارت">' + IC.copy + '<span>کپی</span></button></div>' +
+    '<div class="ticket sh"><span class="stub">شبا</span><div class="val"><small>شماره شبا</small><span class="ltr long">' + esc(group(sheba, 4)) + '</span></div><button class="cp" data-k="sheba" aria-label="کپی شماره شبا">' + IC.copy + '<span>کپی</span></button></div>' +
+    '</div><p class="note">به نام: <b>' + esc(c.holder || '') + '</b><br>هر مبلغی، هرچند کم، به کار بانوان فعال استان می‌آید. خدا قبول کند.</p></div></div></main>';
+  bg('bvEvent', who(), 'money');
   [].forEach.call(document.querySelectorAll('.cp'), function (b) {
     b.onclick = function () {
-      var k = b.dataset.k, t = k === 'card' ? card : sheba, label = b.textContent;
+      var k = b.dataset.k, t = k === 'card' ? card : sheba, sp = b.querySelector('span');
       copyText(t).then(function () {
-        b.classList.add('ok'); b.textContent = 'کپی شد ✓'; toast((k === 'card' ? 'شماره کارت' : 'شماره شبا') + ' کپی شد');
-        setTimeout(function () { b.classList.remove('ok'); b.textContent = label; }, 2000);
-      }, function () { toast('کپی نشد؛ شماره را نگه دارید و دستی کپی کنید'); });
-      api('bvEvent', ME.phone, k).catch(need(function () {}));
+        b.classList.add('ok'); sp.textContent = 'کپی شد'; toast((k === 'card' ? 'شماره کارت' : 'شماره شبا') + ' کپی شد');
+        setTimeout(function () { b.classList.remove('ok'); sp.textContent = 'کپی'; }, 2000);
+      }, function () { toast('کپی نشد؛ شماره را از روی کارت بردارید'); });
+      bg('bvEvent', who(), k);
     };
   });
 }
@@ -316,33 +431,31 @@ function money() {
 function guideSheet(force) {
   if (!force && read('bv_guide')) return;
   var c = C(), s = document.createElement('div'); s.className = 'sheet';
-  s.innerHTML = '<div class="bx" role="dialog" aria-modal="true"><h3>راهنمای بانی شدن</h3><p>' + esc(c.itemsTitle || '') + '</p>' +
+  s.innerHTML = '<div class="bx" role="dialog" aria-modal="true" aria-labelledby="gt"><h3 id="gt">راهنمای بانی شدن</h3><p>' + esc(c.itemsTitle || '') + '</p>' +
     '<ol class="guide">' + String(c.itemsGuide || '').split('|').filter(Boolean).map(function (t) { return '<li><span>' + esc(t) + '</span></li>'; }).join('') + '</ol>' +
     '<button class="btn green wide" id="gok">متوجه شدم</button></div>';
   document.body.appendChild(s);
+  $('gok').focus();
   $('gok').onclick = function () { store('bv_guide', 1); s.remove(); };
 }
 function items() {
-  var c = C(), list = c.items || [];
-  var totNeed = 0, totGot = 0;
-  list.forEach(function (it) { if (it.need) { totNeed += it.need; totGot += Math.min(it.got || 0, it.need); } });
-  $('app').innerHTML = backBtn() + '<h2>' + esc(c.itemsTitle || 'اهدای اقلام') + '</h2>' +
-    '<p class="lead">کالاهایی را که می‌توانید تأمین کنید انتخاب کنید. <button type="button" class="more" style="display:inline;margin:0" id="gHelp">دیدن راهنما</button></p>' +
-    '<div class="totals"><div><b>' + fa(totNeed) + '</b><small>کل نیاز</small></div><div><b>' + fa(totGot) + '</b><small>تأمین‌شده</small></div><div><b style="color:var(--red)">' + fa(Math.max(0, totNeed - totGot)) + '</b><small>مانده</small></div></div>' +
-    '<p class="note">' + esc(c.itemsNote || '') + ' <button type="button" id="toMoney">شماره کارت و شبا</button></p>' +
-    '<div class="items" id="items"></div>';
+  var c = C(), list = c.items || [], t = totals();
+  $('view').innerHTML = '<main class="wrap wide">' + topBar() + secHead(c.itemsTitle || 'اهدای اقلام', 'کالاهایی را که می‌توانید تأمین کنید انتخاب کنید.') +
+    '<div class="totals"><div><b>' + fa(t.need) + '</b><small>کل نیاز</small></div><div><b>' + fa(t.got) + '</b><small>تأمین‌شده</small></div><div><b>' + fa(Math.max(0, t.need - t.got)) + '</b><small>مانده</small></div></div>' +
+    '<p class="note">' + esc(c.itemsNote || '') + ' <button type="button" id="toMoney">شماره کارت و شبا</button> · <button type="button" id="gHelp">راهنما</button></p>' +
+    '<div class="items" id="items"></div></main>';
   $('gHelp').onclick = function () { guideSheet(true); };
   $('toMoney').onclick = function () { location.hash = 'money'; };
-  var box = $('items');
+  var box = $('items'), frag = document.createDocumentFragment();
   list.forEach(function (it) {
     var got = it.got || 0, rem = it.need ? Math.max(0, it.need - got) : Infinity, full = it.need && rem === 0;
     var d = document.createElement('div'); d.className = 'it' + (full ? ' full' : '');
     var pct = it.need ? Math.min(100, Math.round(got * 100 / it.need)) : 0;
-    d.innerHTML = '<div class="top"><div><div class="nm">' + esc(it.n) + '</div>' +
+    d.innerHTML = '<div class="row"><div><div class="nm">' + esc(it.n) + '</div>' +
       (it.need ? '<div class="nums"><span>لازم: <b>' + fa(it.need) + '</b></span><span>تأمین‌شده: <b>' + fa(got) + '</b></span>' +
         (full ? '<span class="badge">کامل تأمین شد</span>' : '<span class="rem">مانده: ' + fa(rem) + '</span>') + '</div>'
         : '<div class="nums"><span>هر مقدار که بتوانید</span><span>تأمین‌شده: <b>' + fa(got) + '</b></span></div>') + '</div>' +
-      '<div><div class="step"><button type="button" class="minus" aria-label="کم کردن">−</button><input inputmode="numeric" aria-label="تعداد ' + esc(it.n) + '" value=""><button type="button" class="plus" aria-label="اضافه کردن">+</button></div><div class="u">' + esc(it.u || '') + '</div></div></div>' +
+      '<div><div class="step"><button type="button" class="minus" aria-label="کم کردن ' + esc(it.n) + '">−</button><input inputmode="numeric" aria-label="تعداد ' + esc(it.n) + '"><button type="button" class="plus" aria-label="اضافه کردن ' + esc(it.n) + '">+</button></div><div class="u">' + esc(it.u || '') + '</div></div></div>' +
       (it.need ? '<div class="bar"><i style="width:' + pct + '%"></i></div>' : '');
     var inp = d.querySelector('input'), mi = d.querySelector('.minus'), pl = d.querySelector('.plus');
     function set(v) {
@@ -356,8 +469,9 @@ function items() {
     inp.onchange = function () { set(inp.value); };
     inp.onfocus = function () { inp.select(); };
     if (full) { inp.disabled = true; pl.disabled = true; mi.disabled = true; } else set(PICK[it.id] || 0);
-    box.appendChild(d);
+    frag.appendChild(d);
   });
+  box.appendChild(frag);
   itemsDock();
   guideSheet(false);
 }
@@ -368,45 +482,45 @@ function picked() {
 function itemsDock() {
   var p = picked();
   dock(p.length ? '<b>' + fa(p.length) + ' کالا انتخاب شد</b>برای ثبت، دکمه را بزنید' : '<b>هنوز کالایی انتخاب نشده</b>تعداد را با + مشخص کنید',
-    'ثبت بانی‌شدن', function () {
-      if (!p.length) { toast('اول تعداد دست‌کم یک کالا را مشخص کنید'); return; }
-      confirmPledge(p);
-    });
+    'ثبت بانی‌شدن', function () { if (p.length) confirmPledge(p); });
   $('dockBtn').disabled = !p.length;
+}
+function selList(p) { return '<ul class="sel">' + p.map(function (x) { return '<li><span>' + esc(x.it.n) + '</span><b>' + fa(x.q) + ' ' + esc(x.it.u || '') + '</b></li>'; }).join('') + '</ul>'; }
+function doneCard(title, body) {
+  dock();
+  $('view').innerHTML = '<main class="wrap">' + topBar() + '<section class="done"><div class="ok">' + rose('#114f36', '#c59a3e') + IC.check + '</div><h3>' + title + '</h3>' + body +
+    '<button class="btn green wide" onclick="location.hash=\'\'">بازگشت به صفحهٔ اول</button></section></main>';
+  window.scrollTo(0, 0);
 }
 function confirmPledge(p) {
   var s = document.createElement('div'); s.className = 'sheet';
-  s.innerHTML = '<div class="bx" role="dialog" aria-modal="true"><h3>تأیید بانی‌شدن</h3><p>شما بانی این اقلام می‌شوید:</p><ul class="sel">' +
-    p.map(function (x) { return '<li><span>' + esc(x.it.n) + '</span><b>' + fa(x.q) + ' ' + esc(x.it.u || '') + '</b></li>'; }).join('') +
-    '</ul><p class="err" id="cerr" role="alert"></p><button class="btn wide" id="cok">بله، ثبت شود</button><button class="btn line wide" id="cno" style="margin-top:8px">ویرایش انتخاب‌ها</button></div>';
+  s.innerHTML = '<div class="bx" role="dialog" aria-modal="true" aria-labelledby="ct"><h3 id="ct">تأیید بانی‌شدن</h3><p>شما بانی این اقلام می‌شوید:</p>' + selList(p) +
+    '<p class="err" id="cerr" role="alert"></p><button class="btn wide" id="cok">بله، ثبت شود</button><button class="btn line wide" id="cno" style="margin-top:8px">ویرایش انتخاب‌ها</button></div>';
   document.body.appendChild(s);
   $('cno').onclick = function () { s.remove(); };
   $('cok').onclick = function () {
     $('cok').disabled = true; $('cok').textContent = 'در حال ثبت...';
-    api('bvPledge', ME.phone, p.map(function (x) { return { id: x.it.id, q: x.q }; })).then(function (st) {
-      ST = st; store('bv_state', st); drawTicker(); PICK = {}; s.remove(); dock();
-      $('app').innerHTML = '<section class="card done"><div class="ok">✓</div><h3>' + esc(ME.first) + ' عزیز، بانی شدید</h3><p>' + esc(C().thanks || '') + '</p><ul class="sel">' +
-        p.map(function (x) { return '<li><span>' + esc(x.it.n) + '</span><b>' + fa(x.q) + ' ' + esc(x.it.u || '') + '</b></li>'; }).join('') + '</ul>' +
-        '<button class="btn green wide" onclick="location.hash=\'\'">بازگشت به صفحهٔ اول</button></section>';
-      window.scrollTo(0, 0);
-    }).catch(need(function (x) { $('cerr').textContent = x.message; $('cok').disabled = false; $('cok').textContent = 'بله، ثبت شود'; }));
+    api('bvPledge', ME, p.map(function (x) { return { id: x.it.id, q: x.q }; })).then(function (st) {
+      ST = st; store('bv_state', st); PICK = {}; s.remove();
+      doneCard((ME.first ? esc(ME.first) + ' عزیز، ' : '') + 'بانی شدید', '<p>' + esc(C().thanks || '') + '</p>' + selList(p));
+    }).catch(function (x) { $('cerr').textContent = x.message; $('cok').disabled = false; $('cok').textContent = 'بله، ثبت شود'; });
   };
 }
 
 /* ---------- عرصه‌ها ---------- */
+var FNUM = ['#114f36', '#b3262a'];
 function fields() {
   var mine = read('bv_fields') || [];
   if (!Object.keys(FPICK).length) mine.forEach(function (n) { FPICK[n] = 1; });
-  $('app').innerHTML = backBtn() + '<h2>انتخاب عرصهٔ فعالیت</h2><p class="lead">' + esc(C().fieldsIntro || '') + '</p><div class="fields" id="fl"></div>';
+  $('view').innerHTML = '<main class="wrap wide">' + topBar() + secHead('انتخاب عرصهٔ فعالیت', C().fieldsIntro || '') + '<div class="fields" id="fl"></div></main>';
   var box = $('fl');
-  fieldList().forEach(function (f, i) {
+  FIELDS.forEach(function (f, i) {
     var n = i + 1, d = document.createElement('div'); d.className = 'f' + (FPICK[n] ? ' on' : '');
-    d.innerHTML = '<button type="button" class="pick" role="checkbox" aria-checked="' + !!FPICK[n] + '"><span class="fn">' + faD(n) + '</span><span><b>' + esc(f.t) + '</b><small>' + esc(f.s) + '</small></span><span class="chk">' + (FPICK[n] ? '✓' : '') + '</span></button>' +
+    d.innerHTML = '<button type="button" class="pick" role="checkbox" aria-checked="' + !!FPICK[n] + '"><span class="fn">' + rose(FNUM[i % 2], '#c59a3e') + '<span>' + faD(n) + '</span></span><span><b>' + esc(f.t) + '</b><small>' + esc(f.s) + '</small></span><span class="chk">' + CHECK + '</span></button>' +
       '<button type="button" class="more" aria-expanded="false">توضیحات این عرصه ▾</button><ul>' + f.b.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
     d.querySelector('.pick').onclick = function () {
       if (FPICK[n]) delete FPICK[n]; else FPICK[n] = 1;
-      d.classList.toggle('on', !!FPICK[n]); d.querySelector('.chk').textContent = FPICK[n] ? '✓' : '';
-      d.querySelector('.pick').setAttribute('aria-checked', !!FPICK[n]); fieldsDock();
+      d.classList.toggle('on', !!FPICK[n]); d.querySelector('.pick').setAttribute('aria-checked', !!FPICK[n]); fieldsDock();
     };
     var m = d.querySelector('.more');
     m.onclick = function () { var o = d.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.textContent = o ? 'بستن توضیحات ▴' : 'توضیحات این عرصه ▾'; };
@@ -415,30 +529,27 @@ function fields() {
   fieldsDock();
 }
 function fieldsDock() {
-  var k = Object.keys(FPICK).map(Number).sort();
-  dock(k.length ? '<b>' + fa(k.length) + ' عرصه انتخاب شد</b>' + k.map(function (n) { return esc(fieldList()[n - 1].t); }).join('، ') : '<b>هنوز عرصه‌ای انتخاب نشده</b>یک یا چند عرصه را بزنید',
+  var k = Object.keys(FPICK).map(Number).sort(function (a, b) { return a - b; });
+  dock(k.length ? '<b>' + fa(k.length) + ' عرصه انتخاب شد</b>' + k.map(function (n) { return esc(FIELDS[n - 1].t); }).join('، ') : '<b>هنوز عرصه‌ای انتخاب نشده</b>یک یا چند عرصه را بزنید',
     'تأیید', function () {
       var b = $('dockBtn'); b.disabled = true; b.textContent = 'در حال ثبت...';
-      api('bvFields', ME.phone, k).then(function (f) {
-        store('bv_fields', f); dock();
-        $('app').innerHTML = '<section class="card done"><div class="ok">✓</div><h3>' + esc(ME.first) + ' عزیز، ثبت شد</h3><p>عرصه‌های انتخابی شما:</p><ul class="sel">' +
-          f.map(function (n) { return '<li><span>' + esc(fieldList()[n - 1].t) + '</span><b>✓</b></li>'; }).join('') + '</ul><p style="margin-top:10px">' + esc(C().thanks || '') + '</p>' +
-          '<button class="btn green wide" onclick="location.hash=\'\'">بازگشت به صفحهٔ اول</button></section>';
-        window.scrollTo(0, 0);
-      }).catch(need(function (x) { toast(x.message); b.disabled = false; b.textContent = 'تأیید'; }));
+      api('bvFields', ME, k).then(function (f) {
+        store('bv_fields', f);
+        doneCard((ME.first ? esc(ME.first) + ' عزیز، ' : '') + 'ثبت شد', '<p>عرصه‌های انتخابی شما:</p><ul class="sel">' +
+          f.map(function (n) { return '<li><span>' + esc(FIELDS[n - 1].t) + '</span><b>✓</b></li>'; }).join('') + '</ul><p style="margin-top:10px">' + esc(C().thanks || '') + '</p>');
+      }).catch(function (x) { toast(x.message); b.disabled = false; b.textContent = 'تأیید'; });
     });
   $('dockBtn').disabled = !k.length;
 }
 
-/* ---------- شروع ---------- */
-drawMe(); drawTicker();
-if (ST) { $('title').textContent = C().title || $('title').textContent; route(); }
+/* ---------- شروع: صفحه بی‌درنگ از دادهٔ ذخیره‌شده ساخته می‌شود و بعد به‌روز می‌شود ---------- */
+route();
+flush();
 loadState().then(function () {
-  $('title').textContent = C().title || $('title').textContent;
   var h = location.hash.replace('#', '');
-  if (h !== 'items' || !document.querySelector('.it')) route();
-  else if (!Object.keys(PICK).length) route();
-}).catch(function (x) { if (!ST) $('app').innerHTML = '<p class="load">' + esc(x.message) + ' <button class="btn line" onclick="location.reload()">دوباره</button></p>'; });
+  if (!h) home();                                  // آمار و نوار بانیان تازه شود
+  else if (h === 'items' && !Object.keys(PICK).length && !document.querySelector('.sheet')) items();
+}).catch(function () {});
 </script>
 </body>
 </html>
