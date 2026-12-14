@@ -41,15 +41,15 @@ svg{display:block}
 /* ---------- سربرگ تزئینی ---------- */
 .hero{position:relative;text-align:center;padding:24px 16px 18px;overflow:hidden;background:var(--cream);border-bottom:3px double var(--gold)}
 .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--green) 0 33.3%,var(--gold) 33.3% 66.6%,var(--red) 66.6%)}
-.corner{position:absolute;top:6px;width:min(27vw,130px);height:auto;pointer-events:none;z-index:0}
-.corner.r{right:0;transform:scaleX(-1)}
-.corner.l{left:0}
+.corner{position:absolute;top:8px;width:min(30vw,150px);height:auto;pointer-events:none;z-index:0}
+.corner.r{right:4px}
+.corner.l{left:4px;transform:scaleX(-1)}
 .hero > *:not(.corner){position:relative;z-index:1}
 .seal{width:clamp(112px,34vw,150px);height:clamp(112px,34vw,150px);margin:0 auto;border-radius:50%;padding:5px;background:conic-gradient(var(--gold),var(--gold-l),var(--gold),var(--gold-d),var(--gold));box-shadow:0 10px 24px -10px rgba(13,43,33,.45)}
 .seal img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;display:block;border:3px solid var(--green)}
 .hero h1{margin:12px 0 0;font-weight:900;font-size:clamp(23px,6.6vw,32px);line-height:1.45;color:var(--green)}
 .hero h1 span{color:var(--red)}
-.div{display:block;width:150px;height:auto;margin:2px auto 0}
+.orn{display:block;width:min(280px,72vw);height:auto;margin:8px auto 4px}
 .hero p{margin:2px auto 0;max-width:34ch;color:var(--muted);font-size:15px}
 .mechip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 6px 3px 14px;font-size:13.5px;color:var(--deep)}
 .mechip button{border:0;background:var(--cream);border-radius:99px;padding:2px 10px;font-size:12.5px;color:var(--red);font-weight:700;min-height:28px}
@@ -63,30 +63,32 @@ svg{display:block}
 .stats div + div{border-inline-start:1px solid rgba(234,214,160,.22)}
 .stats b{display:block;font-weight:900;font-size:clamp(19px,5.6vw,24px);color:var(--gold-l)}
 .stats small{font-size:12.5px;color:#d8e2dc}
-.ticker{position:relative;display:flex;align-items:stretch;background:rgba(0,0,0,.22);border-top:1px solid rgba(234,214,160,.22);height:42px}
-.ticker .lbl{flex:none;display:flex;align-items:center;gap:6px;background:var(--red);padding:0 12px;font-weight:700;font-size:13.5px;z-index:2}
+.ticker{position:relative;display:flex;align-items:stretch;background:var(--paper);border:1.5px solid var(--gold);border-radius:14px;height:44px;margin-top:10px;overflow:hidden;color:var(--deep)}
+.ticker .lbl{flex:none;display:flex;align-items:center;gap:6px;background:var(--red);color:#fff;padding:0 14px;font-weight:700;font-size:13.5px;z-index:2}
 .ticker .vp{flex:1;overflow:hidden;position:relative}
-.ticker .run{position:absolute;top:0;right:0;display:flex;gap:30px;white-space:nowrap;line-height:42px;font-size:14px;animation:run var(--dur,40s) linear infinite;will-change:transform}
+.ticker .run{position:absolute;top:0;right:0;display:flex;gap:30px;white-space:nowrap;line-height:42px;padding-inline-start:12px;font-size:14px;animation:run var(--dur,40s) linear infinite;will-change:transform}
 .ticker:hover .run,.ticker:focus-within .run{animation-play-state:paused}
-.ticker .run span b{color:var(--gold-l);font-weight:700}
+.ticker .run span b{color:var(--red);font-weight:700}
+.ticker .run > span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin-inline-end:10px;vertical-align:middle}
 @keyframes run{from{transform:translateX(0)}to{transform:translateX(50%)}}
 @media (prefers-reduced-motion:reduce){.ticker .run{animation:none;position:static;padding-inline-start:12px}}
 
 /* ---------- عنوان بخش ---------- */
 .sec{text-align:center;margin:26px 0 6px}
 .sec h2{margin:0;font-size:20px;font-weight:900;color:var(--deep)}
-.sec .div{width:120px;margin-top:0}
+.sec .orn{width:min(220px,60vw);margin:6px auto 6px}
 .sec p{margin:0 auto;color:var(--muted);font-size:14.5px;max-width:40ch}
 
 /* ---------- سه راه همراهی ---------- */
 .goes{display:grid;gap:12px;margin-top:10px}
-.go{display:grid;grid-template-columns:64px 1fr 24px;align-items:center;gap:14px;width:100%;text-align:right;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 14px 12px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,border-color .15s}
+.go{display:grid;grid-template-columns:68px 1fr 24px;align-items:center;gap:14px;width:100%;text-align:right;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 14px 12px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,border-color .15s}
 .go::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--c)}
 .go:hover{border-color:var(--gold)}
 .go:active{transform:scale(.985)}
-.rose{width:64px;height:64px;position:relative;display:grid;place-items:center;color:#fff}
+.rose{width:68px;height:68px;position:relative;display:grid;place-items:center;color:#fff}
 .rose svg.bg{position:absolute;inset:0;width:100%;height:100%}
 .rose svg.ic{position:relative;width:28px;height:28px}
+.rose img{width:100%;height:100%;display:block}
 .go b{display:block;font-size:18px;font-weight:900;color:var(--deep);line-height:1.5}
 .go small{display:block;font-size:14px;color:var(--muted);line-height:1.6}
 .go .tag{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--green);background:#e9f2ec;border-radius:99px;padding:0 10px}
@@ -211,13 +213,13 @@ label small{font-weight:400;color:var(--muted)}
 /* ---------- رایانه و تبلت ---------- */
 @media(min-width:900px){
  .wrap.wide{max-width:1060px}
- .corner{width:190px}
+ .corner{width:230px}
  .hero{padding:30px 16px 24px}
  .hero p{max-width:52ch}
  .goes{grid-template-columns:repeat(3,1fr);gap:16px}
  .go{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 20px 22px;gap:10px;align-content:start}
  .go::after{inset-block:auto 0;inset-inline:0;width:auto;height:5px}
- .go .rose{width:84px;height:84px}
+ .go .rose{width:104px;height:104px}
  .go .rose svg.ic{width:36px;height:36px}
  .go .chev{display:none}
  .go:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(13,43,33,.4)}
@@ -274,10 +276,16 @@ var IC = {
   chev: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
   back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
 };
+/* نقش جداکننده (تصویر اسلیمی با لالهٔ میانی) */
+var ORN = '<img class="orn" src="/bv-divider.webp" alt="" aria-hidden="true" width="520" height="55">';
+var ORN_SVG = '<svg class="orn" viewBox="0 0 220 28" aria-hidden="true"><g fill="none" stroke="#c59a3e" stroke-width="1.6" stroke-linecap="round"><path d="M6 14h70M144 14h70"/><path d="M80 14c8-8 16-8 22 0M140 14c-8-8-16-8-22 0"/></g>' +
+  '<g fill="#c59a3e"><rect x="72" y="11" width="6" height="6" transform="rotate(45 75 14)"/><rect x="142" y="11" width="6" height="6" transform="rotate(45 145 14)"/><circle cx="6" cy="14" r="2.2"/><circle cx="214" cy="14" r="2.2"/></g>' +
+  '<path d="M110 3c-5 4-7 9-5 14 1 3 3 5 5 6 2-1 4-3 5-6 2-5 0-10-5-14z" fill="#b3262a"/><path d="M110 9c-2 3-2 7 0 13" stroke="#8f1c20" stroke-width="1" fill="none"/><path d="M104 22c2 2 4 3 6 3s4-1 6-3" stroke="#114f36" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
 var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* ---------- داده ---------- */
-var ME = read('bv_me'), ST = read('bv_state') || DEFAULT_STATE, PICK = {}, FPICK = {};
+var ME = read('bv_me'); if (ME && (!ME.first || !ME.last)) ME = null;
+var ST = read('bv_state') || DEFAULT_STATE, PICK = {}, FPICK = {};
 function C() { return ST.conf || {}; }
 function meName() { return ME ? ((ME.first || '') + ' ' + (ME.last || '')).trim() : ''; }
 function loadState() {
@@ -304,9 +312,9 @@ function flush() {
 function hero(full) {
   var t = C().title || 'بانوان مبعوث، پیشران خط مقدم', i = t.indexOf('،');
   var title = i > 0 ? esc(t.slice(0, i + 1)) + ' <span>' + esc(t.slice(i + 1).trim()) + '</span>' : esc(t);
-  return '<header class="hero"><img class="corner r" src="/bv-corner.webp" alt="" aria-hidden="true"><img class="corner l" src="/bv-corner.webp" alt="" aria-hidden="true">' +
+  return '<header class="hero"><img class="corner r" src="/bv-corner.webp" alt="" aria-hidden="true" width="420" height="417"><img class="corner l" src="/bv-corner.webp" alt="" aria-hidden="true" width="420" height="417">' +
     '<div class="seal"><img src="/banovan-logo.webp" alt="نشان عرصه‌های نبرد بانوان" width="150" height="150" fetchpriority="high"></div>' +
-    '<h1>' + title + '</h1><img class="div" src="/bv-div.webp" alt="" aria-hidden="true" width="150" height="58">' +
+    '<h1>' + title + '</h1>' + ORN +
     '<p>' + esc(C().intro || '') + '</p>' +
     (ME ? '<div class="mechip"><span>' + esc(meName() || faD(ME.phone)) + '</span><button type="button" id="meEdit">ویرایش</button></div>' : '') +
     '</header>';
@@ -314,39 +322,41 @@ function hero(full) {
 function proof() {
   var t = totals(), r = ST.recent || [];
   var tick = r.length ? '<div class="ticker" tabindex="0" aria-label="آخرین بانیان"><span class="lbl">بانیان</span><div class="vp"><div class="run" style="--dur:' + Math.max(24, r.length * 6) + 's">' +
-    (function () { var one = r.map(function (x) { return '<span><span class="ltr">' + esc(faD(x.m)) + '</span> بانی <b>' + fa(x.q) + ' ' + esc(x.u) + ' ' + esc(x.i) + '</b> شد؛ خدا قبول کند</span>'; }).join(''); return one + one; })() +
+    (function () { var one = r.map(function (x) { return '<span><bdi dir="ltr">' + esc(faD(x.m).replace(/\*+/, function (m) { return '\u200E' + m + '\u200E'; })) + '</bdi> بانی <b>' + fa(x.q) + ' ' + esc(x.u) + ' ' + esc(x.i) + '</b> شد؛ خدا قبول کند</span>'; }).join(''); return one + one; })() +
     '</div></div></div>' : '';
   return '<section class="proof" aria-label="آمار"><div class="stats"><div><b>' + fa(ST.donors || 0) + '</b><small>بانی تا این لحظه</small></div>' +
-    '<div><b>٪' + fa(t.pct) + '</b><small>از نیازها تأمین شد</small></div><div><b>' + fa((C().items || []).length) + '</b><small>قلم نیازمندی</small></div></div>' + tick + '</section>';
+    '<div><b>٪' + fa(t.pct) + '</b><small>از نیازها تأمین شد</small></div><div><b>' + fa((C().items || []).length) + '</b><small>قلم نیازمندی</small></div></div></section>' + tick;
 }
 function topBar() {
   return '<div class="top"><button class="back" type="button" onclick="location.hash=\'\'">' + IC.back + 'بازگشت</button>' +
     '<span class="mini"><img src="/banovan-logo.webp" alt="" width="36" height="36">بانوان مبعوث</span></div>';
 }
-function secHead(h, p) { return '<div class="sec"><h2>' + esc(h) + '</h2><img class="div" src="/bv-div.webp" alt="" aria-hidden="true" width="120" height="46">' + (p ? '<p>' + esc(p) + '</p>' : '') + '</div>'; }
+function secHead(h, p) { return '<div class="sec"><h2>' + esc(h) + '</h2>' + ORN + (p ? '<p>' + esc(p) + '</p>' : '') + '</div>'; }
 function bindMe() { var b = $('meEdit'); if (b) b.onclick = function () { profile(null); }; }
 
 /* ---------- شمارهٔ همراه (فقط یک بار؛ نام اختیاری) ---------- */
 function profile(next) {
   var s = document.createElement('div'); s.className = 'sheet';
-  s.innerHTML = '<div class="bx" role="dialog" aria-modal="true" aria-labelledby="pt"><h3 id="pt">شمارهٔ همراه شما</h3>' +
-    '<p>برای هماهنگی، فقط شمارهٔ همراه لازم است. نوشتن نام اختیاری است.</p>' +
-    '<form id="pf" novalidate><label for="pphone">شمارهٔ همراه</label><input id="pphone" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxxx" maxlength="14" style="text-align:left">' +
-    '<div class="two"><div><label for="pfirst">نام <small>(اختیاری)</small></label><input id="pfirst" autocomplete="given-name" maxlength="40"></div>' +
-    '<div><label for="plast">نام خانوادگی <small>(اختیاری)</small></label><input id="plast" autocomplete="family-name" maxlength="40"></div></div>' +
+  s.innerHTML = '<div class="bx" role="dialog" aria-modal="true" aria-labelledby="pt"><h3 id="pt">لطفاً اطلاعات خودتان را وارد کنید</h3>' +
+    '<p>فقط همین یک بار. بعد مستقیم وارد بخش انتخابی می‌شوید.</p>' +
+    '<form id="pf" novalidate><div class="two"><div><label for="pfirst">نام</label><input id="pfirst" autocomplete="given-name" maxlength="40"></div>' +
+    '<div><label for="plast">نام خانوادگی</label><input id="plast" autocomplete="family-name" maxlength="40"></div></div>' +
+    '<label for="pphone">شمارهٔ همراه</label><input id="pphone" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxxx" maxlength="14" style="text-align:left">' +
     '<p class="err" id="perr" role="alert"></p><button class="btn green wide" id="pgo">ادامه</button>' +
     '<button type="button" class="btn line wide" id="pno" style="margin-top:8px">انصراف</button></form></div>';
   document.body.appendChild(s);
   if (ME) { $('pfirst').value = ME.first || ''; $('plast').value = ME.last || ''; $('pphone').value = ME.phone; }
-  setTimeout(function () { $('pphone').focus(); }, 60);
+  setTimeout(function () { $('pfirst').focus(); }, 60);
   function close() { s.remove(); }
   $('pno').onclick = close;
   s.onclick = function (e) { if (e.target === s) close(); };
   $('pf').onsubmit = function (e) {
     e.preventDefault();
-    var phone = normPhone($('pphone').value);
+    var phone = normPhone($('pphone').value), first = $('pfirst').value.trim().slice(0, 40), last = $('plast').value.trim().slice(0, 40);
+    if (first.length < 2) { $('perr').textContent = 'نام را بنویسید.'; $('pfirst').focus(); return; }
+    if (last.length < 2) { $('perr').textContent = 'نام خانوادگی را بنویسید.'; $('plast').focus(); return; }
     if (!/^09\d{9}$/.test(phone)) { $('perr').textContent = 'شمارهٔ همراه باید ۱۱ رقم و با ۰۹ شروع شود.'; $('pphone').focus(); return; }
-    ME = { phone: phone, first: $('pfirst').value.trim().slice(0, 40), last: $('plast').value.trim().slice(0, 40) };
+    ME = { phone: phone, first: first, last: last };
     store('bv_me', ME); bg('bvJoin', ME); close();
     if (next) location.hash = next; else route();
   };
@@ -374,7 +384,7 @@ window.addEventListener('hashchange', route);
 function home() {
   dock();
   var opt = function (to, color, stroke, icon, title, sub, tag) {
-    return '<button class="go" data-to="' + to + '" style="--c:' + color + '"><span class="rose">' + rose(color, stroke) + icon + '</span>' +
+    return '<button class="go" data-to="' + to + '" style="--c:' + color + '"><span class="rose"><img src="/bv-ic-' + to + '.webp" alt="" width="200" height="200"></span>' +
       '<span><b>' + title + '</b><small>' + sub + '</small>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '</span><span class="chev">' + IC.chev + '</span></button>';
   };
   $('view').innerHTML = hero() + '<main class="wrap wide" style="padding-bottom:30px">' + proof() +

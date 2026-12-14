@@ -63,6 +63,9 @@ body.focus{overflow:hidden}
 .bIr input{padding:7px 9px;min-width:0}
 .bIr .st{font-size:13px;color:var(--walnut)}
 @media(max-width:640px){.bIh{display:none}.bIr{grid-template-columns:1fr 1fr 36px;border-bottom:1px solid var(--line);padding-bottom:8px}.bIr .n{grid-column:1/3}.bIr .st{grid-column:1/-1}.bIr .del{grid-row:1;grid-column:3}}
+.hGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:12px}
+.hGrid button{font:inherit;font-weight:700;font-size:16px;min-height:72px;border:1px solid var(--line);background:var(--paper);color:var(--brown);border-radius:14px;cursor:pointer;padding:10px}
+.hGrid button:hover{border-color:var(--brown);background:#fff}
 </style>
 </head>
 <body>
@@ -91,6 +94,7 @@ body.focus{overflow:hidden}
 
   <section id="panel" hidden>
     <div class="tabs">
+      <button data-t="home">صفحهٔ اصلی پنل</button>
       <button data-t="tools" data-perm="az">از شما آموختم</button>
       <button data-t="parcham" data-perm="parcham">قرار پرچم</button>
       <button data-t="banovan" data-perm="banovan">بانوان مبعوث <span id="bCount"></span></button>
@@ -117,6 +121,12 @@ body.focus{overflow:hidden}
     <div class="pane" id="p-parcham"><div class="box">
       <h3>قرار پرچم</h3>
       <iframe id="pcFrame" title="پنل قرار پرچم" style="width:100%;height:85vh;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>
+    </div></div>
+
+    <div class="pane" id="p-home"><div class="box">
+      <h3 id="hHello">خوش آمدید</h3>
+      <p class="hint" style="margin-top:0">بخشی را که می‌خواهید مدیریت کنید انتخاب کنید.</p>
+      <div class="hGrid" id="hGrid"></div>
     </div></div>
 
     <div class="pane" id="p-banovan"><div class="box">
@@ -252,6 +262,13 @@ function start(me) {
     var ok = !b.dataset.perm || can(b.dataset.perm); b.hidden = !ok;
     if (ok && !first) first = b;
   });
+  // هرکس وارد شود صفحهٔ اصلی پنل را می‌بیند؛ فقط کسی که به یک بخش دسترسی دارد مستقیم وارد همان بخش می‌شود
+  var mine = [].filter.call(document.querySelectorAll('.tabs button'), function (b) { return !b.hidden && b.dataset.perm && b.dataset.perm !== 'manage'; });
+  $('hHello').textContent = 'خوش آمدید، ' + (ME.name || ME.u);
+  $('hGrid').innerHTML = [].filter.call(document.querySelectorAll('.tabs button'), function (b) { return !b.hidden && b.dataset.t !== 'home'; })
+    .map(function (b) { return '<button type="button" data-go="' + b.dataset.t + '">' + esc(b.firstChild.textContent.trim()) + '</button>'; }).join('');
+  [].forEach.call($('hGrid').querySelectorAll('[data-go]'), function (x) { x.onclick = function () { document.querySelector('.tabs button[data-t="' + x.dataset.go + '"]').click(); }; });
+  first = mine.length === 1 ? mine[0] : document.querySelector('.tabs button[data-t="home"]');
   if (can('texts') || can('plans') || can('contact')) api('adminGetSite', PASS).then(function (s) {
     SITE = merge(DEFAULT_SITE, s); SITE.contact = merge(DEFAULT_SITE.contact, SITE.contact); SITE.plans = withPinned(SITE.plans); fill();
   }).catch(fail);
