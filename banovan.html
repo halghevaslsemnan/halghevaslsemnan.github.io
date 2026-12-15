@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>بانوان مبعوث، پیشران خط مقدم</title>
+<title>بانوان مبعوث، پیشران خط مقدم | استان سمنان</title>
 <meta name="theme-color" content="#0d2b21">
-<meta name="description" content="کمک مالی، بانی شدن برای اقلام مورد نیاز و انتخاب عرصهٔ فعالیت بانوان.">
+<meta name="description" content="کمک مالی، بانی شدن برای اقلام مورد نیاز و انتخاب عرصهٔ فعالیت بانوان استان سمنان.">
 <meta property="og:title" content="بانوان مبعوث، پیشران خط مقدم">
 <meta property="og:image" content="/banovan-logo.webp">
 <link rel="icon" href="/banovan-logo.webp">
@@ -49,6 +49,9 @@ svg{display:block}
 .seal img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;display:block;border:3px solid var(--green)}
 .hero h1{margin:12px 0 0;font-weight:900;font-size:clamp(23px,6.6vw,32px);line-height:1.45;color:var(--green)}
 .hero h1 span{color:var(--red)}
+.place{margin-top:6px}
+.place span{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--gold-l);border:1.5px solid var(--gold);border-radius:99px;padding:2px 16px;font-weight:700;font-size:14.5px;line-height:1.9}
+.place span::before,.place span::after{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
 .orn{display:block;width:min(280px,72vw);height:auto;margin:8px auto 4px}
 .hero p{margin:2px auto 0;max-width:34ch;color:var(--muted);font-size:15px}
 .mechip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 6px 3px 14px;font-size:13.5px;color:var(--deep)}
@@ -370,7 +373,7 @@ function hero(full) {
   var title = i > 0 ? esc(t.slice(0, i + 1)) + ' <span>' + esc(t.slice(i + 1).trim()) + '</span>' : esc(t);
   return '<header class="hero"><img class="corner r" src="/bv-corner.webp" alt="" aria-hidden="true" width="420" height="417"><img class="corner l" src="/bv-corner.webp" alt="" aria-hidden="true" width="420" height="417">' +
     '<div class="seal"><img src="/banovan-logo.webp" alt="نشان عرصه‌های نبرد بانوان" width="150" height="150" fetchpriority="high"></div>' +
-    '<h1>' + title + '</h1>' + ORN +
+    '<h1>' + title + '</h1><div class="place"><span>بانوان فعال استان سمنان</span></div>' + ORN +
     '<p>' + esc(C().intro || '') + '</p>' +
     (ME ? '<div class="mechip"><span>' + esc(meName() || faD(ME.phone)) + '</span><button type="button" id="meEdit">ویرایش</button></div>' : '') +
     '</header>';
@@ -385,7 +388,7 @@ function proof() {
 }
 function topBar() {
   return '<div class="top"><button class="back" type="button" onclick="location.hash=\'\'">' + IC.back + 'بازگشت</button>' +
-    '<span class="mini"><img src="/banovan-logo.webp" alt="" width="36" height="36">بانوان مبعوث</span></div>';
+    '<span class="mini"><img src="/banovan-logo.webp" alt="" width="36" height="36">بانوان مبعوث سمنان</span></div>';
 }
 function secHead(h, p) { return '<div class="sec"><h2>' + esc(h) + '</h2>' + ORN + (p ? '<p>' + esc(p) + '</p>' : '') + '</div>'; }
 function supportBox() {
