@@ -61,7 +61,7 @@ function fa(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳
 function chrome(active) {
   var links = [['/', 'خانه', 'home'], ['/#plans', 'طرح‌ها', 'plans'], ['/about.html', 'درباره ما', 'about'], ['/contact.html', 'تماس با ما', 'contact']];
   var nav = links.map(function (l) { return '<a href="' + l[0] + '"' + (l[2] === active ? ' aria-current="page"' : '') + '>' + l[1] + '</a>'; }).join('') +
-    '<a class="login user" href="#" data-hv-account>ورود / ثبت‌نام</a>' +
+    '<a class="login user" href="/me.html" data-hv-account="page">ورود / ثبت‌نام</a>' +
     '<a class="login" href="/admin.html">' + (session() ? 'پنل مدیریت' : 'ورود مدیران') + '</a>';
   var h = document.getElementById('top');
   if (h) {

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حساب من | حلقه وصل سمنان</title>
+<meta name="theme-color" content="#261d15">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&family=Vazirmatn:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+.me-wrap{padding:22px 0 60px}
+.prof{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px}
+.prof .av{width:60px;height:60px;border-radius:50%;background:var(--saffron);color:var(--walnut-d);display:grid;place-items:center;font-weight:800;font-size:26px;flex:none}
+.prof .who{flex:1;min-width:180px}
+.prof .who b{display:block;font-size:20px;color:var(--walnut)}
+.prof .who small{display:block;color:var(--muted);direction:ltr;text-align:right}
+.prof .acts{display:flex;flex-wrap:wrap;gap:8px}
+.prof .acts .btn{min-height:42px;padding:6px 14px;font-size:14.5px}
+.namef{display:none;width:100%;gap:8px;flex-wrap:wrap;align-items:end;margin-top:6px}
+.namef.on{display:flex}
+.namef label{display:block;font-weight:700;font-size:14px;color:var(--walnut)}
+.namef input{height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:#fff;min-width:140px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stats3 div{background:var(--walnut);color:#fff;border-radius:var(--r);padding:12px 8px;text-align:center;line-height:1.4}
+.stats3 b{display:block;font-size:26px;color:var(--saffron-l)}
+.stats3 small{font-size:13px;color:#e3d6c0}
+.plans{display:grid;gap:14px;margin-top:18px}
+@media(min-width:900px){.plans{grid-template-columns:repeat(3,1fr);align-items:start}}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.pc .ph{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#fff}
+.pc .ph img{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none}
+.pc .ph b{display:block;font-size:17px;color:var(--walnut)}
+.pc .ph small{display:block;color:var(--muted);font-size:13px}
+.pc .ph a{margin-inline-start:auto;font-size:13.5px;font-weight:700;color:var(--tile)}
+.pc .pb{padding:14px 16px}
+.pc h4{margin:12px 0 6px;font-size:14.5px;color:var(--walnut)}
+.pc h4:first-child{margin-top:0}
+.kv{display:flex;flex-wrap:wrap;gap:6px}
+.kv span{background:var(--sand);border-radius:99px;padding:2px 12px;font-size:13.5px;color:var(--walnut)}
+.kv span b{color:var(--walnut-d)}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rows li:last-child{border-bottom:0}
+.rows .t{flex:1;min-width:0;line-height:1.6}
+.rows .t b{display:block;font-size:15px}
+.rows .t small{display:block;color:var(--muted);font-size:13px}
+.sm{border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:13.5px;font-weight:700;padding:6px 12px;min-height:38px;cursor:pointer;color:var(--walnut);white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.sm.danger{color:var(--danger);border-color:#e6c3bf}
+.sm:disabled{opacity:.5;cursor:default}
+.big{display:flex;align-items:center;gap:14px;background:var(--sand);border-radius:var(--r);padding:12px 14px}
+.big .code{font-size:30px;font-weight:800;color:var(--walnut);direction:ltr}
+.big small{display:block;color:var(--muted)}
+.empty{color:var(--muted);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#e9f2ec;color:#114f36;border-radius:99px;padding:2px 12px;font-size:13.5px;font-weight:700}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pbtns .btn{min-height:42px;padding:6px 16px;font-size:14.5px}
+.skel{color:var(--muted)}
+.err{color:var(--danger);font-weight:700;font-size:14px}
+.gate{max-width:520px;margin:30px auto;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 20px}
+.gate img{width:72px;height:72px}
+.gate h2{color:var(--walnut);margin:10px 0 6px}
+.gate p{color:var(--muted)}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<section class="pagehead"><div class="wrap"><h1>حساب من</h1><p>همهٔ نوبت‌ها و فعالیت‌های شما در طرح‌های حلقه وصل، در یک جا.</p></div></section>
+<main class="wrap me-wrap" id="app"><p class="skel">در حال بارگذاری...</p></main>
+<footer id="foot"></footer>
+
+<script src="/app.js"></script>
+<script src="/auth.js"></script>
+<script>
+chrome('');
+loadSite(function (site) { renderChrome(site); });
+
+/* ---------- ابزار ---------- */
+var FAD = '۰۱۲۳۴۵۶۷۸۹';
+function faD(s) { return String(s == null ? '' : s).replace(/\d/g, function (d) { return FAD[d]; }); }
+function faN(n) { return Number(n || 0).toLocaleString('fa-IR'); }
+function stampDate(s) { return new Date(String(s).replace(' ', 'T') + ':00+03:30'); }
+function jDay(d) { try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Tehran' }).format(d); } catch (e) { return ''; } }
+function hm(s) { return '<bdi dir="ltr">' + faD(String(s).slice(11, 16)) + '</bdi>'; }
+function timeTxt(t) { return esc(faD(t || '')).replace(/([۰-۹]{1,2}:[۰-۹]{2})/g, '<bdi dir="ltr">$1</bdi>'); }
+function gh(fn) { return HVAuth.call.apply(null, arguments); }
+function az(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return fetch(PLAN_APIS.az, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+    .then(function (r) { return r.json(); }, function () { throw new Error('ارتباط با سرور برقرار نشد.'); })
+    .then(function (j) { if (j && j.__error) throw new Error(j.__error); return j; });
+}
+function hub(fn) { return api.apply(null, arguments); }
+function planLogo(id) { var p = (DEFAULT_SITE.plans || []).filter(function (x) { return x.id === id; })[0]; return (p && p.logo) || '/logo.png'; }
+
+var S = { gh: null, az: null, bv: null };
+
+/* ---------- صفحه ---------- */
+function gate() {
+  $('app').innerHTML = '<div class="gate"><img src="/logo.png" alt=""><h2>وارد حساب خود شوید</h2>' +
+    '<p>با یک حساب حلقه وصل، نوبت‌های قرار پرچم، از شما آموختم و فعالیت‌های بانوان مبعوث را این‌جا می‌بینید و مدیریت می‌کنید.</p>' +
+    '<button class="btn" id="go">ورود / ثبت‌نام</button></div>';
+  $('go').onclick = function () { HVAuth.require().then(start, function () {}); };
+}
+function start() {
+  var u = HVAuth.user();
+  if (!u || !u.first) { gate(); return; }
+  var name = (u.first + ' ' + u.last).trim();
+  $('app').innerHTML =
+    '<section class="prof"><span class="av">' + esc(u.first.charAt(0)) + '</span><div class="who"><b id="pName">' + esc(name) + '</b><small>' + esc(faD(u.mobile)) + (u.username ? ' · ' + esc(u.username) : '') + '</small></div>' +
+    '<div class="acts"><button class="btn line" id="eName">ویرایش نام</button><button class="btn line" id="eLogin">' + (u.username ? 'نام کاربری و رمز' : 'ساخت نام کاربری و رمز') + '</button><button class="btn line" id="out" style="color:var(--danger)">خروج</button></div>' +
+    '<form class="namef" id="nameF"><div><label for="nF">نام</label><input id="nF" value="' + esc(u.first) + '"></div><div><label for="nL">نام خانوادگی</label><input id="nL" value="' + esc(u.last) + '"></div>' +
+    '<button class="btn" id="nSave">ذخیره</button><span class="err" id="nErr"></span></form></section>' +
+    '<div class="stats3"><div><b id="stUp">…</b><small>نوبت پیش رو</small></div><div><b id="stHr">…</b><small>ساعت پرچمداری</small></div><div><b id="stBv">…</b><small>بانی اقلام</small></div></div>' +
+    '<div class="plans"><article class="pc" id="cGh"></article><article class="pc" id="cAz"></article><article class="pc" id="cBv"></article></div>';
+  $('eName').onclick = function () { $('nameF').classList.toggle('on'); };
+  $('eLogin').onclick = function () { HVAuth.account().then(function () { if (HVAuth.user()) start(); else gate(); }); };
+  $('out').onclick = function () { HVAuth.logout(); gate(); };
+  $('nameF').onsubmit = function (e) {
+    e.preventDefault(); var b = $('nSave'); b.disabled = true; $('nErr').textContent = '';
+    gh('setMyName', HVAuth.token(), $('nF').value.trim(), $('nL').value.trim()).then(function () { return gh('myProfile', HVAuth.token()); })
+      .then(function (p) { localStorage.setItem('hv-user', JSON.stringify({ mobile: p.mobile, first: p.first, last: p.last, username: p.username, code: p.code })); $('pName').textContent = p.first + ' ' + p.last; $('nameF').classList.remove('on'); })
+      .catch(function (x) { $('nErr').textContent = x.message; }).then(function () { b.disabled = false; });
+  };
+  head('cGh', 'parcham', 'قرار پرچم', 'نوبت‌های پرچمداری', '/gharar-parcham/');
+  head('cAz', 'az', 'از شما آموختم', 'نوبت صحبت دوشنبه‌شب', '/az-shoma-amookhtam/');
+  head('cBv', 'banovan', 'بانوان مبعوث', 'عرصه‌ها و بانی‌شدن‌ها', '/banovan.html');
+  loadGh(); loadAz(); loadBv();
+}
+function head(id, plan, title, sub, url) {
+  $(id).innerHTML = '<div class="ph"><img src="' + planLogo(plan) + '" alt=""><div><b>' + title + '</b><small>' + sub + '</small></div><a href="' + url + '" target="_blank" rel="noopener">رفتن به سایت ↗</a></div><div class="pb"><p class="skel">در حال بارگذاری...</p></div>';
+}
+function bodyOf(id) { return $(id).querySelector('.pb'); }
+function fail(id, x) { bodyOf(id).innerHTML = '<p class="err">' + esc(x.message) + '</p><button class="sm" onclick="reload(\'' + id + '\')">تلاش دوباره</button>'; }
+function reload(id) { ({ cGh: loadGh, cAz: loadAz, cBv: loadBv })[id](); }
+function totals() {
+  var up = (S.gh ? S.gh.upcoming.length : 0) + (S.az && S.az.current ? 1 : 0);
+  $('stUp').textContent = (S.gh || S.az) ? faN(up) : '…';
+  $('stHr').textContent = S.gh ? faN(S.gh.hours) : '…';
+  $('stBv').textContent = S.bv ? faN(S.bv.pledges.length) : '…';
+}
+
+/* قرار پرچم */
+function loadGh() {
+  bodyOf('cGh').innerHTML = '<p class="skel">در حال بارگذاری...</p>';
+  gh('myOverview', HVAuth.token()).then(function (d) { S.gh = d; drawGh(); totals(); }, function (x) { fail('cGh', x); });
+}
+function drawGh() {
+  var d = S.gh, b = bodyOf('cGh');
+  b.innerHTML = '<div class="kv"><span>کد پرچمدار: <b>' + esc(faD(d.code)) + '</b></span><span>رتبه: <b>' + (d.rank ? faN(d.rank) + ' از ' + faN(d.total) : '—') + '</b></span><span>نوبت انجام‌شده: <b>' + faN(d.sessions) + '</b></span></div>' +
+    '<h4>نوبت‌های پیش رو</h4>' +
+    (d.upcoming.length ? '<ul class="rows">' + d.upcoming.map(function (x) {
+      return '<li><div class="t"><b>' + esc(jDay(stampDate(x.start))) + '</b><small>ساعت ' + hm(x.start) + ' تا ' + hm(x.end) + '</small></div>' +
+        (x.editable ? '<a class="sm" href="/gharar-parcham/" target="_blank" rel="noopener">تغییر</a><button class="sm danger" data-s="' + esc(x.start) + '">لغو</button>' : '<small class="skel">قطعی</small>') + '</li>';
+    }).join('') + '</ul><p class="skel" style="font-size:13px;margin:6px 0 0">تغییر یا لغو تا ساعت ۱۱ صبح همان روز ممکن است.</p>' : '<p class="empty">نوبت پیش رویی ندارید.</p>') +
+    '<div class="pbtns"><a class="btn tile" href="/gharar-parcham/" target="_blank" rel="noopener">گرفتن نوبت تازه</a></div>';
+  [].forEach.call(b.querySelectorAll('[data-s]'), function (btn) {
+    btn.onclick = function () {
+      if (!confirm('این نوبت پرچمداری لغو شود؟')) return;
+      btn.disabled = true;
+      gh('cancelMine', HVAuth.token(), btn.dataset.s).then(loadGh, function (x) { alert(x.message); btn.disabled = false; });
+    };
+  });
+}
+
+/* از شما آموختم */
+function loadAz() {
+  bodyOf('cAz').innerHTML = '<p class="skel">در حال بارگذاری...</p>';
+  az('myAz', HVAuth.token()).then(function (d) { S.az = d; drawAz(); totals(); }, function (x) { fail('cAz', x); });
+}
+function drawAz() {
+  var d = S.az, b = bodyOf('cAz'), c = d.current, when = esc(jDay(new Date(d.eventDate + 'T12:00:00+03:30'))) + '، ' + timeTxt(d.timeText);
+  b.innerHTML = '<h4>برنامهٔ پیش رو: ' + when + '</h4>' +
+    (c ? '<div class="big"><span class="code">' + esc(c.code) + '</span><div><b>' + (c.status === 'رزرو' ? 'رزرو' : 'نوبت اصلی') + '</b><small>وضعیت: ' + esc(c.state || 'در انتظار') + '</small></div></div>' +
+      '<p class="skel" style="font-size:13px;margin:8px 0 0">این کد را در محل برنامه به مسئول نشان دهید.</p>' +
+      (c.state === 'در انتظار' ? '<div class="pbtns"><button class="sm danger" id="azCancel">لغو نوبت این هفته</button></div>' : '')
+      : '<p class="empty">برای این هفته نوبت صحبت ندارید.</p><div class="pbtns"><a class="btn tile" href="/az-shoma-amookhtam/" target="_blank" rel="noopener">گرفتن نوبت</a></div>') +
+    (d.question ? '<h4>پرسش این هفته</h4><p style="margin:0;font-size:14.5px">' + esc(d.question) + '</p>' : '') +
+    (d.history.length ? '<h4>سابقه</h4><div class="kv"><span>صحبت کرده: <b>' + faN(d.spoke) + ' بار</b></span></div><ul class="rows">' + d.history.slice(0, 5).map(function (h) {
+      return '<li><div class="t"><b>' + esc(jDay(new Date(h.eventDate + 'T12:00:00+03:30'))) + '</b><small>کد ' + esc(h.code) + ' · ' + esc(h.state) + '</small></div></li>';
+    }).join('') + '</ul>' : '');
+  var x = $('azCancel');
+  if (x) x.onclick = function () {
+    if (!confirm('نوبت صحبت این هفته لغو شود؟')) return;
+    x.disabled = true;
+    az('cancelMyAz', HVAuth.token()).then(function (r) { if (r && r.ok === false) { alert(r.msg); x.disabled = false; } else loadAz(); }, function (e) { alert(e.message); x.disabled = false; });
+  };
+}
+
+/* بانوان مبعوث */
+function loadBv() {
+  bodyOf('cBv').innerHTML = '<p class="skel">در حال بارگذاری...</p>';
+  hub('bvMine', { token: HVAuth.token() }).then(function (d) { S.bv = d; drawBv(); totals(); }, function (x) { fail('cBv', x); });
+}
+function drawBv() {
+  var d = S.bv, b = bodyOf('cBv');
+  b.innerHTML = '<h4>عرصه‌های انتخابی</h4>' +
+    (d.fieldNames.length ? '<div class="chips">' + d.fieldNames.map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') + '</div>' : '<p class="empty">هنوز عرصه‌ای انتخاب نکرده‌اید.</p>') +
+    '<div class="pbtns"><a class="sm" href="/banovan.html#fields" target="_blank" rel="noopener">' + (d.fieldNames.length ? 'تغییر عرصه‌ها' : 'انتخاب عرصه') + '</a></div>' +
+    '<h4>بانی اقلام</h4>' +
+    (d.pledges.length ? '<ul class="rows">' + d.pledges.slice().reverse().map(function (p) {
+      return '<li><div class="t"><b>' + esc(p.item) + '</b><small>' + faN(p.q) + ' ' + esc(p.u) + (p.time ? ' · ' + esc(jDay(new Date(p.time))) : '') + '</small></div><button class="sm danger" data-r="' + p.row + '">انصراف</button></li>';
+    }).join('') + '</ul>' : '<p class="empty">هنوز بانی کالایی نشده‌اید.</p>') +
+    '<div class="pbtns"><a class="btn tile" href="/banovan.html#items" target="_blank" rel="noopener">بانی کالای دیگر</a><a class="sm" href="/banovan.html#money" target="_blank" rel="noopener">کمک مالی</a></div>';
+  [].forEach.call(b.querySelectorAll('[data-r]'), function (btn) {
+    btn.onclick = function () {
+      if (!confirm('از بانی‌شدن این کالا انصراف می‌دهید؟')) return;
+      btn.disabled = true;
+      hub('bvCancelPledge', { token: HVAuth.token() }, Number(btn.dataset.r)).then(function (d2) { S.bv = d2; drawBv(); totals(); }, function (x) { alert(x.message); btn.disabled = false; });
+    };
+  });
+}
+
+window.addEventListener('hv-auth', function (e) { if (!e.detail) gate(); });
+if (HVAuth.user() && HVAuth.user().first) start(); else gate();
+</script>
+</body>
+</html>

@@ -356,11 +356,21 @@ window.google = { script: { get run() {
         '<div class="row" style="margin-top:8px"><button class="danger" style="flex:0" onclick="del(\'' + o.id + '\')">حذف</button></div></div>';
     }).join('') : '<div class="muted">متنی ارسال نشده است.</div>';
     var sg = d.suggestions || [];
-    $('listP').innerHTML = (sg.length ? '<div class="muted" style="margin-bottom:8px">همه‌ی پیشنهادهای پرسش و موضوع (جدیدترین بالا)</div>' + sg.map(function (o) {
-      return '<div class="item"><div class="item-body"><span style="white-space:pre-wrap">' + esc(o.message) + '</span>' +
-        '<br><span class="muted">' + (o.name ? esc(o.name) + ' | ' : '') + esc(o.createdAt) + '</span></div>' +
-        '<div class="row" style="margin-top:8px"><button class="danger" style="flex:0" onclick="del(\'' + o.id + '\')">حذف</button></div></div>';
-    }).join('') : '<div class="muted">پیشنهادی ثبت نشده است.</div>');
+    // دسته‌بندی پیشنهادها بر اساس دوشنبه‌ای که برایش پیشنهاد شده (نزدیک‌ترین اول)
+    var groups = {}, order = [];
+    sg.forEach(function (o) { var k = o.eventDate || ''; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(o); });
+    var nowEv = d.eventDate || '';
+    order.sort(function (a, b) { var fa = a >= nowEv, fb = b >= nowEv; if (fa !== fb) return fa ? -1 : 1; return fa ? a.localeCompare(b) : b.localeCompare(a); });
+    $('listP').innerHTML = sg.length ? '<div class="muted" style="margin-bottom:8px">پیشنهادها بر اساس دوشنبه‌ای که برایش پیشنهاد شده‌اند؛ دوشنبه‌های پیش رو بالاتر.</div>' + order.map(function (k) {
+      var occ = (groups[k].filter(function (o) { return o.summary; })[0] || {}).summary || '';
+      return '<h3 style="margin:14px 0 6px;font-size:16px">' + (k ? faDate(k) : 'بدون تاریخ') + (k && k < nowEv ? ' <span class="muted">(گذشته)</span>' : '') + ' · ' + groups[k].length + ' پیشنهاد</h3>' +
+        (occ ? '<div class="muted" style="margin:-2px 0 8px;font-size:13px">مناسبت‌ها: ' + esc(occ) + '</div>' : '') +
+        groups[k].map(function (o) {
+          return '<div class="item"><div class="item-body"><span style="white-space:pre-wrap">' + esc(o.message) + '</span>' +
+            '<br><span class="muted">' + (o.name ? esc(o.name) + ' | ' : '') + (o.phone ? esc(o.phone) + ' | ' : '') + esc(o.createdAt) + '</span></div>' +
+            '<div class="row" style="margin-top:8px"><button class="danger" style="flex:0" onclick="del(\'' + o.id + '\')">حذف</button></div></div>';
+        }).join('');
+    }).join('') : '<div class="muted">پیشنهادی ثبت نشده است.</div>';
   }
 
   function itemHtml(o) {

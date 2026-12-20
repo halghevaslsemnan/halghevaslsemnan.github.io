@@ -27,7 +27,9 @@
       .then(function (j) { if (!j.ok) throw new Error(j.error || 'خطا'); return j.data; });
   }
   function token() { return read(TOKEN_KEY) || ''; }
-  function cached() { try { var u = JSON.parse(read(USER_KEY) || 'null'); return u && u.mobile && token() ? u : null; } catch (e) { return null; } }
+  function raw() { try { return JSON.parse(read(USER_KEY) || 'null'); } catch (e) { return null; } }
+  // فقط حسابی که نام و نام خانوادگی دارد «واردشده» حساب می‌شود
+  function cached() { var u = raw(); return u && u.mobile && u.first && token() ? u : null; }
   function saveUser(p) {
     var u = { mobile: p.mobile, first: p.first || '', last: p.last || '', username: p.username || '', code: p.code || '' };
     write(USER_KEY, JSON.stringify(u)); u.token = token(); return u;
@@ -91,7 +93,7 @@
   }
 
   /* ---------- پنجره ---------- */
-  var box = null, resolveFn = null, rejectFn = null, why = '', mobile = '', mode = 'phone', timer = null;
+  var box = null, resolveFn = null, rejectFn = null, why = '', mobile = '', mode = 'phone', timer = null, mustName = false;
   function open() {
     injectCss();
     if (box) return;
@@ -110,8 +112,12 @@
     if (box) { box.remove(); box = null; }
     document.removeEventListener('keydown', onKey);
   }
-  function cancel() { close(); var r = rejectFn; resolveFn = rejectFn = null; if (r) r(new Error('cancelled')); }
-  function done(u) { close(); var r = resolveFn; resolveFn = rejectFn = null; changed(); if (r) r(u); }
+  function cancel() {
+    // ثبت‌نام بدون نام و نام خانوادگی کامل نمی‌شود: اگر در این مرحله بسته شود، ورود هم لغو می‌شود
+    if (mustName) { mustName = false; write(USER_KEY, JSON.stringify({ mobile: mobile || '?', first: '', pendingName: true })); changed(); }
+    close(); var r = rejectFn; resolveFn = rejectFn = null; if (r) r(new Error('cancelled'));
+  }
+  function done(u) { mustName = false; close(); var r = resolveFn; resolveFn = rejectFn = null; changed(); if (r) r(u); }
   function body(html) {
     var b = document.getElementById('hvaB');
     b.innerHTML = (why ? '<p class="hva-why">' + esc(why) + '</p>' : '') + html;
@@ -188,13 +194,15 @@
     return call('myProfile', r.token).then(function (p) { done(saveUser(p)); }, function () { stepName(); });
   }
   function stepName() {
-    var b = body('<h3>تکمیل ثبت‌نام</h3><p class="hva-sub">فقط همین یک بار. با این حساب در همهٔ طرح‌های حلقه وصل وارد می‌شوید.</p>' +
+    mustName = true;
+    var b = body('<h3>تکمیل ثبت‌نام</h3><p class="hva-sub">برای ساخت حساب، نام و نام خانوادگی لازم است. فقط همین یک بار؛ با این حساب در همهٔ طرح‌های حلقه وصل وارد می‌شوید.</p>' +
       '<form novalidate><div class="hva-two"><div><label for="hvaF">نام</label><input id="hvaF" autocomplete="given-name" maxlength="40"></div>' +
       '<div><label for="hvaL">نام خانوادگی</label><input id="hvaL" autocomplete="family-name" maxlength="40"></div></div>' +
       '<details><summary>ساخت نام کاربری و رمز <small>(اختیاری؛ برای ورود بدون پیامک)</small></summary>' +
       '<label for="hvaNU">نام کاربری (حروف انگلیسی)</label><input id="hvaNU" class="ltr" autocomplete="username" autocapitalize="none">' +
       '<label for="hvaNP">رمز عبور <small>(حداقل ۶ نویسه)</small></label><input id="hvaNP" class="ltr" type="password" autocomplete="new-password"></details>' +
-      '<p class="hva-err" role="alert"></p><button class="hva-btn">ثبت و ادامه</button></form>');
+      '<p class="hva-err" role="alert"></p><button class="hva-btn">ثبت و ادامه</button></form>' +
+      '<p class="hva-note">بدون نام و نام خانوادگی، ثبت‌نام انجام نمی‌شود.</p>');
     bind(b.querySelector('form'), function () {
       var f = document.getElementById('hvaF').value.trim(), l = document.getElementById('hvaL').value.trim();
       var nu = document.getElementById('hvaNU').value.trim(), np = document.getElementById('hvaNP').value;
@@ -212,6 +220,7 @@
     var nm = ((u.first || '') + ' ' + (u.last || '')).trim();
     var b = body('<h3>حساب من</h3><div class="hva-me"><span class="hva-av">' + esc((u.first || '؟').charAt(0)) + '</span><div><b>' + esc(nm || 'کاربر حلقه وصل') + '</b>' +
       '<small>' + esc(faD(u.mobile || '')) + (u.username ? ' · ' + esc(u.username) : '') + '</small></div></div>' +
+      '<a class="hva-btn" href="/me.html" style="text-decoration:none;display:grid;place-items:center">داشبورد من: نوبت‌ها و فعالیت‌ها</a>' +
       '<p class="hva-note">با همین حساب در این طرح‌ها وارد هستید:</p><ul class="hva-sites"><li>حلقه وصل</li><li>قرار پرچم</li><li>از شما آموختم</li><li>بانوان مبعوث</li></ul>' +
       '<details' + (u.username ? '' : ' open') + '><summary>' + (u.username ? 'تغییر نام کاربری و رمز' : 'ساخت نام کاربری و رمز (برای ورود بدون پیامک)') + '</summary>' +
       '<form novalidate><label for="hvaNU">نام کاربری (حروف انگلیسی)</label><input id="hvaNU" class="ltr" autocomplete="username" autocapitalize="none" value="' + esc(u.username || '') + '">' +
@@ -239,7 +248,8 @@
       return new Promise(function (ok, no) {
         resolveFn = ok; rejectFn = no; why = (opts && opts.reason) || ''; mode = 'phone';
         open();
-        if (token() && u && !u.first) stepName(); else stepStart();
+        var r = raw();
+        if (token() && r && r.pendingName) stepName(); else stepStart();
       });
     },
     account: function () {
@@ -261,7 +271,11 @@
       el.setAttribute('aria-label', u ? 'حساب من' : 'ورود یا ثبت‌نام');
       if (!el.dataset.hvBound) {
         el.dataset.hvBound = '1';
-        el.addEventListener('click', function (e) { e.preventDefault(); if (api.user()) api.account(); else api.require().catch(function () {}); });
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (api.user()) { if (el.getAttribute('data-hv-account') === 'page') location.href = '/me.html'; else api.account(); }
+          else api.require().catch(function () {});
+        });
       }
     });
   }
@@ -270,7 +284,7 @@
     var t = token(); if (!t) { if (read(USER_KEY)) write(USER_KEY, null); return; }
     call('myProfile', t).then(function (p) { saveUser(p); changed(); }, function (x) {
       if (/وارد شوید/.test(x.message)) { api.logout(); }
-      else if (/مشخصات/.test(x.message)) { write(USER_KEY, JSON.stringify({ mobile: '?', first: '' })); changed(); }
+      else if (/مشخصات/.test(x.message)) { write(USER_KEY, JSON.stringify({ mobile: '?', first: '', pendingName: true })); changed(); }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mountButtons(); refresh(); });
