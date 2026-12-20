@@ -61,6 +61,7 @@ function fa(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳
 function chrome(active) {
   var links = [['/', 'خانه', 'home'], ['/#plans', 'طرح‌ها', 'plans'], ['/about.html', 'درباره ما', 'about'], ['/contact.html', 'تماس با ما', 'contact']];
   var nav = links.map(function (l) { return '<a href="' + l[0] + '"' + (l[2] === active ? ' aria-current="page"' : '') + '>' + l[1] + '</a>'; }).join('') +
+    '<a class="login user" href="#" data-hv-account>ورود / ثبت‌نام</a>' +
     '<a class="login" href="/admin.html">' + (session() ? 'پنل مدیریت' : 'ورود مدیران') + '</a>';
   var h = document.getElementById('top');
   if (h) {
@@ -70,6 +71,8 @@ function chrome(active) {
     var b = h.querySelector('.menuBtn'), n = h.querySelector('nav');
     b.onclick = function () { var o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); };
   }
+  // حساب یکپارچهٔ کاربران (ورود و ثبت‌نام مشترک همهٔ طرح‌ها)
+  if (!window.HVAuth && !document.getElementById('hvAuthJs')) { var sc = document.createElement('script'); sc.id = 'hvAuthJs'; sc.src = '/auth.js'; document.head.appendChild(sc); }
   var f = document.getElementById('foot');
   if (f) f.innerHTML = '<div class="wrap"><span id="footText"></span><nav><a href="https://eitaa.com/halghevaslsemnan" target="_blank" rel="noopener">کانال ایتا</a><a href="https://www.aparat.com/halghevaslsemnan" target="_blank" rel="noopener">آپارات</a><a href="/about.html">درباره ما</a><a href="/contact.html">تماس با ما</a></nav></div>';
 }

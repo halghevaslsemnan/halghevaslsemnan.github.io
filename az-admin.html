@@ -287,10 +287,36 @@ window.google = { script: { get run() {
   }
 
   // دریافت دیتا
+  var LOADING = false, LAST = 0;
   function loadData(ev) {
+    LOADING = true;
     run('adminGetData', [PASS, ev || (DATA && DATA.eventDate) || ''], function (d) {
-      DATA = d; render();
+      LOADING = false; LAST = Date.now(); DATA = d; render(); stamp();
+    }, function (m) { LOADING = false; alertErr(m); });
+  }
+  // نشانگر آخرین به‌روزرسانی
+  function stamp() {
+    var el = $('liveStamp');
+    if (!el) { el = document.createElement('div'); el.id = 'liveStamp'; el.className = 'muted'; el.style.cssText = 'font-size:13px;margin:4px 0 8px'; var c = $('counterInfo'); c.parentNode.insertBefore(el, c.nextSibling); }
+    el.textContent = 'به‌روز شده: ' + new Date(LAST).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' · فهرست هر ۱۵ ثانیه خودکار تازه می‌شود';
+  }
+  // تازه‌سازی خودکار (وقتی صفحه باز است و چیزی در حال ویرایش نیست)
+  setInterval(function () {
+    if (!PASS || LOADING || document.hidden || !DATA) return;
+    var a = document.activeElement;
+    if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+    if (document.querySelector('.edit:not(.hidden)')) return;
+    if (Date.now() - LAST < 14000) return;
+    loadData();
+  }, 3000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && DATA && Date.now() - LAST > 5000) loadData(); });
+  // تغییر فوری روی صفحه، ذخیره در پس‌زمینه
+  function local(id, patch) {
+    if (!DATA) return;
+    ['speakers', 'texts', 'suggestions'].forEach(function (k) {
+      DATA[k] = (DATA[k] || []).map(function (o) { return o.id === id ? (patch ? Object.assign({}, o, patch) : null) : o; }).filter(Boolean);
     });
+    render();
   }
 
   function render() {
@@ -383,7 +409,8 @@ window.google = { script: { get run() {
   function toggleEdit(id) { $('ed-' + id).classList.toggle('hidden'); }
 
   function quickState(id, state) {
-    run('adminUpdate', [PASS, id, { state: state }], function (r) { if (r.ok) loadData(); });
+    local(id, { state: state });
+    run('adminUpdate', [PASS, id, { state: state }], function (r) { if (!r.ok) { alertErr(r.msg); } loadData(); }, function (m) { alertErr(m); loadData(); });
   }
 
   function saveEdit(id) {
@@ -393,14 +420,18 @@ window.google = { script: { get run() {
       gender: $('e-gender-' + id).value, name: $('e-name-' + id).value,
       phone: $('e-phone-' + id).value, summary: $('e-summary-' + id).value
     };
+    var patch = Object.assign({}, d, { order: Number(d.order) || 0 });
+    local(id, patch);
     run('adminUpdate', [PASS, id, d], function (r) {
-      if (r.ok) loadData(); else $('e-err-' + id).textContent = r.msg;
-    }, function (m) { $('e-err-' + id).textContent = m; });
+      if (!r.ok) alertErr(r.msg);
+      loadData();
+    }, function (m) { alertErr(m); loadData(); });
   }
 
   function del(id) {
     if (!confirm('این مورد حذف شود؟')) return;
-    run('adminDelete', [PASS, id], function () { loadData(); });
+    local(id, null);
+    run('adminDelete', [PASS, id], function () { loadData(); }, function (m) { alertErr(m); loadData(); });
   }
 
   // ثبت حضوری
@@ -426,12 +457,13 @@ window.google = { script: { get run() {
 
   function saveSettings() {
     var m = $('setMsg');
-    m.style.color = ''; m.textContent = '';
+    m.style.color = ''; m.textContent = 'در حال ذخیره…';
     run('adminSaveSettings', [PASS, {
       QUESTION: $('setQuestion').value, DATE_TEXT: '',
       TIME_TEXT: $('setTime').value, LOCATION: $('setLoc').value
     }], function () {
       m.style.color = 'var(--ok)'; m.textContent = 'ذخیره شد. صفحه‌ی مردم از همین حالا اطلاعات جدید را نشان می‌دهد.';
+      if (DATA) DATA.settings = Object.assign({}, DATA.settings, { QUESTION: $('setQuestion').value, LOCATION: $('setLoc').value });
     }, function (e) { m.textContent = e; });
   }
 

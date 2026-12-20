@@ -262,6 +262,7 @@ label small{font-weight:400;color:var(--muted)}
 </head>
 <body>
 <div id="view"></div>
+<script src="/auth.js"></script>
 <div class="dock" id="dock" hidden><div class="wrap"><div class="sum" id="sum"></div><button class="btn" id="dockBtn"></button></div></div>
 
 <script>
@@ -343,10 +344,11 @@ function itemIcon(name) {
 var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* ---------- داده ---------- */
-var ME = read('bv_me'); if (ME && (!ME.first || !ME.last)) ME = null;
+/* حساب یکپارچهٔ حلقه وصل (auth.js) */
+function ME_() { return window.HVAuth ? HVAuth.user() : null; }
 var ST = read('bv_state') || DEFAULT_STATE, PICK = {}, FPICK = {};
 function C() { return ST.conf || {}; }
-function meName() { return ME ? ((ME.first || '') + ' ' + (ME.last || '')).trim() : ''; }
+function meName() { var u = ME_(); return u ? ((u.first || '') + ' ' + (u.last || '')).trim() : ''; }
 function loadState() {
   return api('bvState').then(function (s) { ST = s; store('bv_state', s); return s; });
 }
@@ -375,7 +377,8 @@ function hero(full) {
     '<div class="seal"><img src="/banovan-logo.webp" alt="نشان عرصه‌های نبرد بانوان" width="150" height="150" fetchpriority="high"></div>' +
     '<h1>' + title + '</h1><div class="place"><span>بانوان فعال استان سمنان</span></div>' + ORN +
     '<p>' + esc(C().intro || '') + '</p>' +
-    (ME ? '<div class="mechip"><span>' + esc(meName() || faD(ME.phone)) + '</span><button type="button" id="meEdit">ویرایش</button></div>' : '') +
+    (ME_() && ME_().first ? '<div class="mechip"><span>' + esc(meName()) + '</span><button type="button" id="meEdit">حساب من</button></div>' :
+      '<div class="mechip"><span>حساب حلقه وصل</span><button type="button" id="meEdit">ورود / ثبت‌نام</button></div>') +
     '</header>';
 }
 function proof() {
@@ -398,35 +401,9 @@ function supportBox() {
     '<span><b>پشتیبانی در ایتا</b><small>سؤال، هماهنگی تحویل اقلام یا ارسال رسید</small><span class="id">@' + esc(id) + '</span></span>' +
     '<span class="cta">پیام بدهید<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>';
 }
-function bindMe() { var b = $('meEdit'); if (b) b.onclick = function () { profile(null); }; }
-
-/* ---------- شمارهٔ همراه (فقط یک بار؛ نام اختیاری) ---------- */
-function profile(next) {
-  var s = document.createElement('div'); s.className = 'sheet';
-  s.innerHTML = '<div class="bx" role="dialog" aria-modal="true" aria-labelledby="pt"><h3 id="pt">لطفاً اطلاعات خودتان را وارد کنید</h3>' +
-    '<p>فقط همین یک بار. بعد مستقیم وارد بخش انتخابی می‌شوید.</p>' +
-    '<form id="pf" novalidate><div class="two"><div><label for="pfirst">نام</label><input id="pfirst" autocomplete="given-name" maxlength="40"></div>' +
-    '<div><label for="plast">نام خانوادگی</label><input id="plast" autocomplete="family-name" maxlength="40"></div></div>' +
-    '<label for="pphone">شمارهٔ همراه</label><input id="pphone" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxxx" maxlength="14" style="text-align:left">' +
-    '<p class="err" id="perr" role="alert"></p><button class="btn green wide" id="pgo">ادامه</button>' +
-    '<button type="button" class="btn line wide" id="pno" style="margin-top:8px">انصراف</button></form></div>';
-  document.body.appendChild(s);
-  if (ME) { $('pfirst').value = ME.first || ''; $('plast').value = ME.last || ''; $('pphone').value = ME.phone; }
-  setTimeout(function () { $('pfirst').focus(); }, 60);
-  function close() { s.remove(); }
-  $('pno').onclick = close;
-  s.onclick = function (e) { if (e.target === s) close(); };
-  $('pf').onsubmit = function (e) {
-    e.preventDefault();
-    var phone = normPhone($('pphone').value), first = $('pfirst').value.trim().slice(0, 40), last = $('plast').value.trim().slice(0, 40);
-    if (first.length < 2) { $('perr').textContent = 'نام را بنویسید.'; $('pfirst').focus(); return; }
-    if (last.length < 2) { $('perr').textContent = 'نام خانوادگی را بنویسید.'; $('plast').focus(); return; }
-    if (!/^09\d{9}$/.test(phone)) { $('perr').textContent = 'شمارهٔ همراه باید ۱۱ رقم و با ۰۹ شروع شود.'; $('pphone').focus(); return; }
-    ME = { phone: phone, first: first, last: last };
-    store('bv_me', ME); bg('bvJoin', ME); close();
-    if (next) location.hash = next; else route();
-  };
-}
+function bindMe() { var b = $('meEdit'); if (b) b.onclick = function () { if (ME_()) HVAuth.account(); else HVAuth.require().catch(function () {}); }; }
+window.addEventListener('hv-auth', function () { if (!location.hash.replace('#', '')) home(); });
+function needAccount(reason) { return HVAuth.require({ reason: reason }); }
 
 /* ---------- مسیرها ---------- */
 function dock(sum, label, fn) {
@@ -436,7 +413,6 @@ function dock(sum, label, fn) {
 var CUR = '';
 function route() {
   var h = location.hash.replace('#', '');
-  if ((h === 'items' || h === 'fields') && !ME) { location.replace('#'); return; }
   if (h !== CUR) window.scrollTo(0, 0);
   CUR = h;
   if (h === 'money') return money();
@@ -462,7 +438,7 @@ function home() {
     '</div>' + supportBox() + '<p class="foot">حلقه وصل · سمنان — <a href="/">halghevaslsemnan</a></p></main>';
   bindMe();
   [].forEach.call(document.querySelectorAll('.go'), function (b) {
-    b.onclick = function () { var to = b.dataset.to; if (to === 'money' || ME) location.hash = to; else profile(to); };
+    b.onclick = function () { location.hash = b.dataset.to; };
   });
 }
 
@@ -478,7 +454,7 @@ function legacyCopy(t) {
     document.body.appendChild(a); a.select(); try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } a.remove();
   });
 }
-function who() { return ME ? ME : ''; }
+function who() { var u = ME_(); return u ? { token: u.token } : ''; }
 function money() {
   dock();
   var c = C(), card = String(c.card || ''), sheba = String(c.sheba || '').toUpperCase();
@@ -575,11 +551,20 @@ function confirmPledge(p) {
   document.body.appendChild(s);
   $('cno').onclick = function () { s.remove(); };
   $('cok').onclick = function () {
-    $('cok').disabled = true; $('cok').textContent = 'در حال ثبت...';
-    api('bvPledge', ME, p.map(function (x) { return { id: x.it.id, q: x.q }; })).then(function (st) {
-      ST = st; store('bv_state', st); PICK = {}; s.remove();
-      doneCard((ME.first ? esc(ME.first) + ' عزیز، ' : '') + 'بانی شدید', '<p>' + esc(C().thanks || '') + '</p>' + selList(p));
-    }).catch(function (x) { $('cerr').textContent = x.message; $('cok').disabled = false; $('cok').textContent = 'بله، ثبت شود'; });
+    s.style.display = 'none';
+    needAccount('برای ثبت بانی‌شدن، وارد حساب حلقه وصل شوید. اگر حساب ندارید، با شمارهٔ همراه ساخته می‌شود.').then(function (u) {
+      s.style.display = '';
+      $('cok').disabled = true; $('cok').textContent = 'در حال ثبت...';
+      return api('bvPledge', { token: u.token }, p.map(function (x) { return { id: x.it.id, q: x.q }; })).then(function (st) {
+        ST = st; store('bv_state', st); PICK = {}; s.remove();
+        doneCard((u.first ? esc(u.first) + ' عزیز، ' : '') + 'بانی شدید', '<p>' + esc(C().thanks || '') + '</p>' + selList(p));
+      });
+    }).catch(function (x) {
+      s.style.display = '';
+      if (x && x.message === 'cancelled') return;
+      if (/وارد حساب/.test(x.message)) HVAuth.logout();
+      $('cerr').textContent = x.message; $('cok').disabled = false; $('cok').textContent = 'بله، ثبت شود';
+    });
   };
 }
 
@@ -608,12 +593,15 @@ function fieldsDock() {
   var k = Object.keys(FPICK).map(Number).sort(function (a, b) { return a - b; });
   dock(k.length ? '<b>' + fa(k.length) + ' عرصه انتخاب شد</b>' + k.map(function (n) { return esc(FIELDS[n - 1].t); }).join('، ') : '<b>هنوز عرصه‌ای انتخاب نشده</b>یک یا چند عرصه را بزنید',
     'تأیید', function () {
-      var b = $('dockBtn'); b.disabled = true; b.textContent = 'در حال ثبت...';
-      api('bvFields', ME, k).then(function (f) {
+      var b = $('dockBtn');
+      needAccount('برای ثبت عرصه‌های انتخابی، وارد حساب حلقه وصل شوید. اگر حساب ندارید، با شمارهٔ همراه ساخته می‌شود.').then(function (u) {
+      b.disabled = true; b.textContent = 'در حال ثبت...';
+      return api('bvFields', { token: u.token }, k).then(function (f) {
         store('bv_fields', f);
-        doneCard((ME.first ? esc(ME.first) + ' عزیز، ' : '') + 'ثبت شد', '<p>عرصه‌های انتخابی شما:</p><ul class="sel">' +
+        doneCard((u.first ? esc(u.first) + ' عزیز، ' : '') + 'ثبت شد', '<p>عرصه‌های انتخابی شما:</p><ul class="sel">' +
           f.map(function (n) { return '<li><span>' + esc(FIELDS[n - 1].t) + '</span><b>✓</b></li>'; }).join('') + '</ul><p style="margin-top:10px">' + esc(C().thanks || '') + '</p>');
-      }).catch(function (x) { toast(x.message); b.disabled = false; b.textContent = 'تأیید'; });
+      });
+      }).catch(function (x) { if (x && x.message === 'cancelled') return; if (/وارد حساب/.test(x.message)) HVAuth.logout(); toast(x.message); b.disabled = false; b.textContent = 'تأیید'; });
     });
   $('dockBtn').disabled = !k.length;
 }
