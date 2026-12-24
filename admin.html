@@ -40,7 +40,7 @@ body.focus #focusBar{display:flex;position:fixed;top:0;inset-inline:0;height:46p
 #focusBar .back{background:var(--saffron);color:var(--walnut-d);border-color:transparent}
 body.focus .pane.on .box{border:0;padding:0;background:none}
 body.focus .pane.on .box > :not(iframe){display:none}
-body.focus .pane.on iframe{position:fixed;top:46px;left:0;right:0;bottom:0;width:100%!important;height:calc(100vh - 46px)!important;margin:0!important;border:0!important;border-radius:0!important;z-index:30}
+body.focus .pane.on iframe{position:fixed;top:46px;left:0;right:0;bottom:0;width:100%!important;height:calc(100vh - 46px)!important;height:calc(100dvh - 46px)!important;margin:0!important;border:0!important;border-radius:0!important;z-index:30}
 body.focus{overflow:hidden}
 @media(max-width:620px){#focusBar .opt{display:none}}
 .bTop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
@@ -77,7 +77,7 @@ body.focus{overflow:hidden}
 <div id="focusBar">
   <img src="/logo.png" alt="">
   <b id="fTitle"></b>
-  <button class="back" id="fBack">بازگشت به پنل</button>
+  <button class="back" id="fBack">پنل اصلی</button>
   <a class="opt" id="fPoster" href="/poster.html" target="_blank">پوستر</a>
   <a class="opt" id="fTimer" href="/timer.html" target="_blank">تایمر ⏱</a>
   <button class="opt" id="fFull">تمام‌صفحه ⛶</button>
